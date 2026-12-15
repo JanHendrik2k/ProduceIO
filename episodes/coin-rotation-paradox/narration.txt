@@ -1,0 +1,9 @@
+Roll one coin around another coin of the same size. Keep the middle coin still, and don't let the edges slip. How many times does the moving coin spin?
+
+Watch the gold arrow. It starts pointing left. Halfway around, it points left again. That's one full spin, and we've only gone half a lap. Keep going. Back where we started, the arrow has made two full turns.
+
+Where does the extra turn come from? Add a blue arrow that always points toward the fixed coin. Follow it for one lap. Even this blue arrow turns all the way around once.
+
+Now compare the gold arrow to the blue one. Without slipping, the same length of each rim passes through the point where the coins touch. A full blue rim matches a full gold rim, so gold turns once more relative to blue.
+
+Both turns go the same way. The blue arrow turns once, and the gold arrow adds one more. That's two spins in one lap. Try it with two matching coins.

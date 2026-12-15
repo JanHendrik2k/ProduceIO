@@ -1,0 +1,3 @@
+Singular value decomposition reveals how a matrix moves every point. Watch a circle turn into an ellipse, then find the two perpendicular directions that stay perpendicular. Once those directions line up with the axes, all that’s left is to scale each one and turn them into place. Those scale factors are the singular values.
+
+#ScienceVisualized #SingularValueDecomposition #LinearAlgebra #MathVisualization #MathExplained

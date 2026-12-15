@@ -1,0 +1,77 @@
+{
+  "$schema": "../../schemas/episode.schema.json",
+  "schemaVersion": 1,
+  "id": "rope-around-earth",
+  "title": "How High Does the Rope Float?",
+  "pipeline": "manim-remotion",
+  "format": {"width": 1080, "height": 1920, "fps": 30, "minSeconds": 60, "maxSeconds": 120},
+  "script": "narration.txt",
+  "captionPhrases": "captions.txt",
+  "socialCaption": "post-caption.txt",
+  "voice": "daniel",
+  "character": "sigma",
+  "manim": {"source": "manim/rope.py", "scene": "RopeAroundEarth", "width": 900, "height": 940},
+  "board": "remotion/Diagram.tsx",
+  "layout": "remotion/Layout.tsx",
+  "math": {
+    "statement": "Adding 1 meter to the circumference of any circle increases its radius by 1 / (2π) ≈ 0.159 meters (about 16 centimeters), independent of the starting radius.",
+    "assumptions": [
+      "The Earth's equator is modeled as a circle of radius r (circumference about 40,075 km), and the lengthened rope forms a concentric circle of radius r + h."
+    ],
+    "reasoning": [
+      "The original circumference is C = 2πr. Adding 1 meter gives C + 1 = 2π(r + h) = 2πr + 2πh.",
+      "Subtracting 2πr from both sides eliminates r completely, leaving 2πh = 1 meter.",
+      "Geometrically, offsetting a square outward by distance h keeps all four straight edge lengths unchanged and adds four quarter-circle corner arcs of radius h that join into one circle of circumference 2πh.",
+      "Solving 2πh = 1 yields h = 1 / (2π) ≈ 0.159 meters (nearly 16 centimeters) for a basketball, Earth, or the Sun alike."
+    ]
+  },
+  "timing": {"leadSeconds": 0.16, "draftTailSeconds": 1.85, "cueFrames": 15, "speechMotion": true},
+  "cues": [
+    {"id": "splice", "phrase": "splice in just one extra meter"},
+    {"id": "lift", "phrase": "lift the rope evenly"},
+    {"id": "predict", "phrase": "How big is the gap"},
+    {"id": "follow-pause", "phrase": "big enough for a cat", "anchor": "last-word", "offsetSeconds": 1.10},
+    {"id": "reveal", "phrase": "Almost sixteen centimeters", "minPauseBeforeSeconds": 2.35},
+    {"id": "basketball", "phrase": "around a basketball"},
+    {"id": "square", "phrase": "Test it on a square"},
+    {"id": "push-out", "phrase": "Push every side outward"},
+    {"id": "round-corners", "phrase": "rounding the corners"},
+    {"id": "straight-edges", "phrase": "The four straight edges"},
+    {"id": "four-corners", "phrase": "into the four corners"},
+    {"id": "assemble-circle", "phrase": "Slide those four quarter circles"},
+    {"id": "back-circle", "phrase": "A circle works"},
+    {"id": "two-pi-r", "phrase": "two pi R"},
+    {"id": "two-pi-h", "phrase": "becomes two pi H"},
+    {"id": "solve-h", "phrase": "Set two pi H equal to one meter"},
+    {"id": "compare-three", "phrase": "Basketball, Earth, or the Sun"},
+    {"id": "outro-move", "phrase": "exact same lift", "offsetSeconds": 0.0},
+    {"id": "follow-outro", "phrase": "Follow for more!"}
+  ],
+  "shots": [
+    {"id": "hook", "cue": "open", "title": "Rope around the Earth", "pose": "curious", "direction": "Open on Earth wrapped by a tight gold rope. Splice in 1 meter and lift the rope evenly into a hovering ring."},
+    {"id": "prediction", "cue": "predict", "title": "How big is the gap?", "pose": "curious", "direction": "Hold the ? gap marker while Sigma looks to the viewer and shows the first Soft Pop during the speech pause."},
+    {"id": "surprise", "cue": "reveal", "title": "Almost 16 cm", "pose": "presenting", "direction": "Reveal the 16 cm gap, then shrink Earth to a basketball while preserving the exact same gap thickness."},
+    {"id": "square-test", "cue": "square", "title": "Test a square first", "pose": "pointing", "direction": "Push all four square sides outward by h, round the corners with quarter circles, and slide the four arcs into one circle of radius h."},
+    {"id": "algebra", "cue": "back-circle", "title": "Why size cancels", "pose": "pointing", "direction": "Show 2πr + 2πh = 2πr + 1 m, cancel 2πr, and solve h = 1 / 2π ≈ 16 cm."},
+    {"id": "scale-check", "cue": "compare-three", "title": "Same 16 cm lift", "pose": "presenting", "direction": "Compare Basketball, Earth, and Sun side by side with identical 16 cm gaps."},
+    {"id": "close", "cue": "follow-outro", "title": "Follow for more", "pose": "presenting", "direction": "Center and enlarge the lip-synced Sigma with the second Soft Pop beside it."}
+  ],
+  "chimes": {"follow-pause": 987.77, "follow-outro": 987.77},
+  "review": {
+    "samples": [
+      {"name": "Opening Earth", "seconds": 0.8},
+      {"name": "Splice 1 m", "cue": "splice", "offsetFrames": 20},
+      {"name": "First Soft Pop", "cue": "follow-pause", "offsetFrames": 10},
+      {"name": "Reveal 16 cm", "cue": "reveal", "offsetFrames": 20},
+      {"name": "Basketball gap", "cue": "basketball", "offsetFrames": 28},
+      {"name": "Square pushed out", "cue": "round-corners", "offsetFrames": 24},
+      {"name": "Quarter circles joined", "cue": "assemble-circle", "offsetFrames": 46},
+      {"name": "Cancel 2pi r", "cue": "solve-h", "offsetFrames": 54},
+      {"name": "Three objects compared", "cue": "compare-three", "offsetFrames": 24},
+      {"name": "Outro Soft Pop", "cue": "follow-outro", "offsetFrames": 12},
+      {"name": "Final hold", "framesFromEnd": 4}
+    ],
+    "minimumHold": {"cue": "follow-outro", "seconds": 1.70, "settleFrames": 4},
+    "checker": "review_math.py"
+  }
+}

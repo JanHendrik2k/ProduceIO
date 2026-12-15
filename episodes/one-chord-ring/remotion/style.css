@@ -1,0 +1,82 @@
+.chord-ring {
+  --ink: #0a0d12;
+  --white: #f6f8fc;
+  --muted: #a7b5c5;
+  --mint: #75d6bb;
+  --gold: #ffd17a;
+  background: var(--ink);
+  color: var(--white);
+  font-family: 'Inter Display', sans-serif;
+}
+
+.chord-ring-brand {
+  position: absolute;
+  top: 148px;
+  width: 100%;
+  color: var(--muted);
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: .10em;
+  text-align: center;
+}
+
+.chord-ring-heading {
+  position: absolute;
+  top: 218px;
+  left: 90px;
+  width: 900px;
+  font-size: 96px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -.05em;
+  text-align: center;
+}
+
+.chord-ring-heading span {
+  color: var(--gold);
+}
+
+.chord-ring-sigma {
+  position: absolute;
+  aspect-ratio: 160 / 180;
+  transform: translateX(-50%);
+}
+
+.chord-ring-diagram {
+  position: absolute;
+  left: 64px;
+  top: 520px;
+  width: 952px;
+  aspect-ratio: 900 / 800;
+  mix-blend-mode: lighten;
+  mask-image: linear-gradient(to right, transparent, #000 3%, #000 97%, transparent),
+    linear-gradient(to bottom, transparent, #000 3%, #000 97%, transparent);
+  mask-composite: intersect;
+}
+
+.chord-ring-diagram video,
+.chord-ring-diagram img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.chord-ring-captions {
+  position: absolute;
+  top: 1432px;
+  left: 50%;
+  min-height: 132px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  line-height: 1.08;
+  text-align: center;
+  white-space: pre;
+}
+
+.chord-ring-captions .active-word {
+  color: var(--mint);
+}

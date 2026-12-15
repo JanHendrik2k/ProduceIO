@@ -1,0 +1,3 @@
+100 closed lockers sit in a hallway. Student 1 opens all of them, Student 2 flips every 2nd, Student 3 flips every 3rd, and so on up to Student 100. How many stay open at the end? Exactly 10—the perfect squares (1, 4, 9, 16, ..., 100), because every non-square's factors pair up into rectangles, while only square numbers have an unpaired middle factor and an odd number of flips.
+
+#ScienceVisualized #MathPuzzle #NumberTheory #VisualProof

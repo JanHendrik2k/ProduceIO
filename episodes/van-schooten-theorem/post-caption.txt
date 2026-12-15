@@ -1,0 +1,3 @@
+Van Schooten’s theorem hides an addition problem inside a circle. Put a dot on the arc opposite one corner of an equilateral triangle. The distance to that corner always equals the other two distances added together. Turn a copy of the small triangle by 60° and the two shorter lengths fit end to end along a copy of the longest one.
+
+#ScienceVisualized #Geometry #MathPuzzle #VisualProof

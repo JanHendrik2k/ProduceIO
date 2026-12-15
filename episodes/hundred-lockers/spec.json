@@ -1,0 +1,87 @@
+{
+  "$schema": "../../schemas/episode.schema.json",
+  "schemaVersion": 1,
+  "id": "hundred-lockers",
+  "title": "How Many Lockers Stay Open?",
+  "pipeline": "manim-remotion",
+  "format": {"width": 1080, "height": 1920, "fps": 30, "minSeconds": 60, "maxSeconds": 120},
+  "script": "narration.txt",
+  "captionPhrases": "captions.txt",
+  "socialCaption": "post-caption.txt",
+  "voice": "daniel",
+  "character": "sigma",
+  "manim": {"source": "manim/lockers.py", "scene": "HundredLockers", "width": 900, "height": 940},
+  "board": "remotion/Diagram.tsx",
+  "layout": "remotion/Layout.tsx",
+  "math": {
+    "statement": "Starting with 100 closed lockers numbered 1 through 100, if student k toggles every multiple of k for k = 1, 2, ..., 100, exactly 10 lockers remain open at the end: the perfect squares 1, 4, 9, 16, 25, 36, 49, 64, 81, and 100.",
+    "assumptions": [
+      "All 100 lockers start closed, and each toggle switches a closed locker open or an open locker closed."
+    ],
+    "reasoning": [
+      "Student k toggles locker n if and only if k divides n, so locker n is toggled once for each of its positive divisors.",
+      "Starting closed, a locker finishes open if and only if it is toggled an odd number of times.",
+      "Divisors of n pair up as (a, b) with a * b = n, corresponding to an a-by-b rectangle of n unit tiles. Whenever a != b, the pair contributes two distinct divisors.",
+      "Only when n = k^2 is a perfect square does one divisor pair with itself (k * k = n) to form a square, contributing a single unpaired divisor and leaving an odd divisor count.",
+      "From 1 through 100, the perfect squares are 1, 4, 9, 16, 25, 36, 49, 64, 81, and 100—ten open lockers."
+    ]
+  },
+  "timing": {"leadSeconds": 0.16, "draftTailSeconds": 1.85, "cueFrames": 15, "speechMotion": true},
+  "cues": [
+    {"id": "s1", "phrase": "Student one walks by"},
+    {"id": "s2", "phrase": "Student two flips"},
+    {"id": "s3", "phrase": "Student three flips"},
+    {"id": "predict", "phrase": "how many lockers stay open?"},
+    {"id": "follow-pause", "phrase": "stay open?", "anchor": "last-word", "offsetSeconds": 1.05},
+    {"id": "reveal", "phrase": "Just ten!", "minPauseBeforeSeconds": 2.45},
+    {"id": "squares", "phrase": "Perfect squares!"},
+    {"id": "one-locker", "phrase": "watch just one locker"},
+    {"id": "flip-one", "phrase": "One flip opens it"},
+    {"id": "flip-two", "phrase": "Two closes it"},
+    {"id": "odd-rule", "phrase": "an odd number of times"},
+    {"id": "twelve", "phrase": "touch locker twelve?"},
+    {"id": "rect-1", "phrase": "one by twelve"},
+    {"id": "rect-2", "phrase": "two by six"},
+    {"id": "rect-3", "phrase": "three by four"},
+    {"id": "twelve-closed", "phrase": "locker twelve ends closed"},
+    {"id": "sixteen", "phrase": "Now try locker sixteen"},
+    {"id": "sq-1", "phrase": "One by sixteen"},
+    {"id": "sq-2", "phrase": "two by eight"},
+    {"id": "sq-4", "phrase": "four by four"},
+    {"id": "self-pair", "phrase": "Four pairs with itself"},
+    {"id": "sixteen-open", "phrase": "locker sixteen stays open!"},
+    {"id": "generalize", "phrase": "Any number that isn't a square"},
+    {"id": "ten-open", "phrase": "leaving ten open lockers"},
+    {"id": "outro-move", "phrase": "out of one hundred", "anchor": "last-word", "offsetSeconds": 0.25},
+    {"id": "follow-outro", "phrase": "Follow for more!", "minPauseBeforeSeconds": 0.75}
+  ],
+  "shots": [
+    {"id": "hook", "cue": "open", "title": "100 closed lockers", "pose": "curious", "direction": "Open on the 10x10 grid of 100 closed lockers as students 1, 2, and 3 sweep through their multiples."},
+    {"id": "prediction", "cue": "predict", "title": "How many stay open?", "pose": "curious", "direction": "Hold the ? counter while Sigma looks to the viewer and shows the first Soft Pop during the speech pause."},
+    {"id": "surprise", "cue": "reveal", "title": "Just 10 perfect squares", "pose": "presenting", "direction": "Fast-forward students 4 through 100 until only the 10 perfect squares glow open."},
+    {"id": "parity", "cue": "one-locker", "title": "Watch just one locker", "pose": "pointing", "direction": "Focus on a single locker toggling closed, open, closed to show odd flips end open."},
+    {"id": "twelve-rects", "cue": "twelve", "title": "Locker 12: 6 factors", "pose": "pointing", "direction": "Rearrange 12 tiles into 1x12, 2x6, and 3x4 rectangles so every factor pairs up and leaves 12 closed."},
+    {"id": "sixteen-square", "cue": "sixteen", "title": "Locker 16: 4 x 4 square", "pose": "presenting", "direction": "Rearrange 16 tiles into 1x16, 2x8, and a 4x4 square where 4 pairs with itself for 5 flips and stays open."},
+    {"id": "summary", "cue": "generalize", "title": "Only squares stay open", "pose": "presenting", "direction": "Return to the 10x10 hallway with only the 10 perfect squares glowing open."},
+    {"id": "close", "cue": "follow-outro", "title": "Follow for more", "pose": "presenting", "direction": "Center and enlarge the lip-synced Sigma with the second Soft Pop beside it."}
+  ],
+  "chimes": {"follow-pause": 987.77, "follow-outro": 987.77},
+  "review": {
+    "samples": [
+      {"name": "Opening grid", "seconds": 0.8},
+      {"name": "Student 2 flips evens", "cue": "s2", "offsetFrames": 24},
+      {"name": "First Soft Pop", "cue": "follow-pause", "offsetFrames": 10},
+      {"name": "Reveal 10 squares", "cue": "reveal", "offsetFrames": 30},
+      {"name": "Single locker toggle", "cue": "odd-rule", "offsetFrames": 18},
+      {"name": "12 as 2x6 rectangle", "cue": "rect-2", "offsetFrames": 26},
+      {"name": "12 ends closed", "cue": "twelve-closed", "offsetFrames": 22},
+      {"name": "16 as 4x4 square", "cue": "sq-4", "offsetFrames": 26},
+      {"name": "16 stays open", "cue": "sixteen-open", "offsetFrames": 20},
+      {"name": "10 open squares", "cue": "ten-open", "offsetFrames": 20},
+      {"name": "Outro Soft Pop", "cue": "follow-outro", "offsetFrames": 12},
+      {"name": "Final hold", "framesFromEnd": 4}
+    ],
+    "minimumHold": {"cue": "follow-outro", "seconds": 1.70, "settleFrames": 4},
+    "checker": "review_math.py"
+  }
+}

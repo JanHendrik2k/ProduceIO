@@ -1,0 +1,5 @@
+The one-chord ring puzzle gives you a 10 cm line that just touches the hole. How much gold is in the ring?
+
+The answer is 25π cm². Half the line makes a right triangle with the two radii. Pythagoras gives the difference of their squares, and multiplying by π gives the shaded area.
+
+#ScienceVisualized #MathPuzzle #Geometry #PythagoreanTheorem

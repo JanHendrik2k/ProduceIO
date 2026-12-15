@@ -1,0 +1,104 @@
+.viviani {
+  /* Match the dark background of the decoded Manim clip. */
+  --ink: #060b10;
+  --white: #f6f8fc;
+  --muted: #a7b5c5;
+  --mint: #75d6bb;
+  --gold: #ffd17a;
+  --lavender: #b7abf5;
+  --blue: #75c8f3;
+  background: var(--ink);
+  color: var(--white);
+  font-family: 'Inter Display', sans-serif;
+}
+
+.viviani-brand {
+  position: absolute;
+  top: 163px;
+  left: 91px;
+  color: var(--muted);
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: .10em;
+}
+
+.viviani-title {
+  position: absolute;
+  left: 87px;
+  top: 230px;
+  z-index: 1;
+  font-size: 84px;
+  font-weight: 800;
+  line-height: .96;
+  letter-spacing: -.04em;
+}
+
+.viviani-sigma {
+  position: absolute;
+  left: 720px;
+  top: 207px;
+  width: 172px;
+  aspect-ratio: 160 / 180;
+}
+
+.viviani-diagram {
+  position: absolute;
+  left: 70px;
+  top: 465px;
+  width: 900px;
+  height: 800px;
+}
+
+.viviani-height {
+  position: absolute;
+  left: 915px;
+  top: 789px;
+  font-size: 41px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.viviani-formula {
+  position: absolute;
+  left: 87px;
+  top: 1147px;
+  width: 856px;
+  text-align: center;
+  white-space: pre;
+  font-size: 70px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -.035em;
+}
+
+.viviani-pieces {
+  display: inline-flex;
+  gap: 74px;
+}
+
+.viviani-factor {color: var(--muted);}
+.viviani-cancelled {
+  text-decoration: line-through;
+  text-decoration-color: var(--white);
+  text-decoration-thickness: 4px;
+}
+.viviani-gold {color: var(--gold);}
+.viviani-lavender {color: var(--lavender);}
+.viviani-blue {color: var(--blue);}
+
+.viviani-captions {
+  position: absolute;
+  top: 1360px;
+  left: 514px;
+  transform: translateX(-50%);
+  display: flex;
+  min-height: 128px;
+  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+  font-weight: 700;
+  line-height: 1.08;
+  text-align: center;
+  white-space: pre;
+}
+.viviani-captions .active-word {color: var(--mint);}

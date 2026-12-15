@@ -1,0 +1,13 @@
+Take a chessboard and remove two opposite corners. Can thirty-one dominoes cover what's left?
+
+Sixty-two squares, two per domino. The numbers fit. Try laying the tiles across the first row, then turning one to fit along the edge. Does a different arrangement solve it?
+
+Here's the clue. Bring back the checkerboard colors. Look at the missing corners. They're both gold.
+
+Now watch a single domino. Lay it across a row and it covers one gold square and one blue square. Turn it down a column and the same thing happens. Every domino uses one of each color.
+
+A full board has thirty-two squares of each color. We took away two gold squares, so now there are thirty gold and thirty-two blue. Pair each gold with a blue. At least two blue squares must be left over.
+
+But move one cut up to the top row. Now the missing corners are different colors. Tile each row in pairs, and every square is covered.
+
+Same number of squares. The colors decide whether the dominoes fit.

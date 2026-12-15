@@ -1,0 +1,77 @@
+{
+  "$schema": "../../schemas/episode.schema.json",
+  "schemaVersion": 1,
+  "id": "van-schooten-theorem",
+  "title": "Can Two Strings Equal One?",
+  "pipeline": "manim-remotion",
+  "format": {"width": 1080, "height": 1920, "fps": 30, "minSeconds": 60, "maxSeconds": 120},
+  "script": "narration.txt",
+  "captionPhrases": "captions.txt",
+  "socialCaption": "post-caption.txt",
+  "voice": "daniel",
+  "character": "sigma",
+  "manim": {"source": "manim/strings.py", "scene": "VanSchooten", "width": 900, "height": 860},
+  "board": "remotion/Diagram.tsx",
+  "layout": "remotion/Layout.tsx",
+  "math": {
+    "statement": "For an equilateral triangle ABC inscribed in a circle and P on the minor arc BC, PA = PB + PC.",
+    "assumptions": [
+      "ABC is nondegenerate, with A at the top and B, C on the left and right respectively. The rotation proof uses a point in the open minor arc BC. At either endpoint one summand vanishes and the remaining two distances are equal sides."
+    ],
+    "reasoning": [
+      "Rotate triangle ABP clockwise by 60° about B. This sends A to C and P to P′, so PA = P′C because rotation preserves length.",
+      "BP = BP′ and angle PBP′ = 60°, so BPP′ is equilateral and PP′ = PB.",
+      "The three equal sides of ABC cut the circle into three 120° arcs. Angle BPC intercepts the major arc BC through A, which measures 240°, so the inscribed angle BPC is 120°.",
+      "For P in the open minor arc BC, P′ and C lie on opposite sides of line BP. Angles P′PB and BPC total 60° + 120° = 180°, so P lies on segment P′C.",
+      "Therefore PA = P′C = P′P + PC = PB + PC. The same statement holds on the other arcs by renaming the vertices."
+    ]
+  },
+  "timing": {"leadSeconds": 0.14, "draftTailSeconds": 1.6, "cueFrames": 18, "speechMotion": true},
+  "cues": [
+    {"id": "slide", "phrase": "If I slide the dot"},
+    {"id": "question", "phrase": "What stays true"},
+    {"id": "follow-think", "phrase": "the longest string?", "anchor": "last-word", "offsetSeconds": 0.65},
+    {"id": "reveal", "phrase": "It always equals", "minPauseBeforeSeconds": 2.13},
+    {"id": "names", "phrase": "Call it P"},
+    {"id": "copy", "phrase": "Make a copy"},
+    {"id": "rotate", "phrase": "turn it sixty degrees"},
+    {"id": "land", "phrase": "A lands on C"},
+    {"id": "transfer", "phrase": "The long string now runs"},
+    {"id": "equilateral", "phrase": "The turn makes"},
+    {"id": "blue", "phrase": "as long as the blue string"},
+    {"id": "circle-angle", "phrase": "And the circle gives us"},
+    {"id": "half-angle", "phrase": "The angle at P is half"},
+    {"id": "straight", "phrase": "Add the little triangle’s"},
+    {"id": "sum", "phrase": "So the long string"},
+    {"id": "follow-outro", "phrase": "Follow for more!"}
+  ],
+  "shots": [
+    {"id": "puzzle", "cue": "open", "title": "Three strings. One circle.", "pose": "curious", "direction": "Open on a centered inscribed triangle and three colored strings. Slide the dot along the bottom arc and let Sigma follow it."},
+    {"id": "prediction", "cue": "question", "title": "What stays true?", "pose": "curious", "direction": "Hold the colored lengths and turn Sigma toward the viewer for the prediction pause and first Follow pop."},
+    {"id": "answer", "cue": "reveal", "title": "One equals the other two", "pose": "presenting", "direction": "Show the color-coded claim and introduce the point and corner labels."},
+    {"id": "turn", "cue": "copy", "title": "Turn a copy by 60°", "pose": "pointing", "direction": "Lift out a copy of ABP, rotate it about B, and trace the original and moved gold lengths."},
+    {"id": "matching-lengths", "cue": "equilateral", "title": "Two equal blue lengths", "pose": "pointing", "direction": "Show equilateral BPP′ and match PP′ to PB in blue."},
+    {"id": "angle", "cue": "circle-angle", "title": "The circle fixes the angle", "pose": "pointing", "direction": "Trace the 240° major arc through A and show its 120° angle at P."},
+    {"id": "line", "cue": "straight", "title": "The two pieces line up", "pose": "presenting", "direction": "Join the 60° and 120° angles, then emphasize the straight segment with its two colors."},
+    {"id": "solution", "cue": "sum", "title": "The two lengths add up", "pose": "presenting", "direction": "Hold the straight segment and its color-coded equation as Sigma looks from the proof to the viewer."},
+    {"id": "close", "cue": "follow-outro", "title": "Follow for more", "pose": "presenting", "direction": "Clear the diagram as Sigma moves to the center, increases in size, and lip-syncs beside the final Follow pop."}
+  ],
+  "chimes": {"follow-think": 987.77, "follow-outro": 987.77},
+  "review": {
+    "samples": [
+      {"name": "Three strings at opening", "seconds": 0.3},
+      {"name": "Dot slides", "cue": "slide", "offsetFrames": 36},
+      {"name": "Follow during prediction", "cue": "follow-think", "offsetFrames": 9},
+      {"name": "Claim reveal", "cue": "reveal", "offsetFrames": 24},
+      {"name": "Labeled setup", "cue": "names", "offsetFrames": 24},
+      {"name": "Rotated copy", "cue": "transfer", "offsetFrames": 23},
+      {"name": "Two equal blue segments", "cue": "blue", "offsetFrames": 27},
+      {"name": "Major arc and inscribed angle", "cue": "half-angle", "offsetFrames": 38},
+      {"name": "Straight angle", "cue": "straight", "offsetFrames": 28},
+      {"name": "Final equation", "cue": "sum", "offsetFrames": 30},
+      {"name": "Centered Sigma with Follow", "cue": "follow-outro", "offsetFrames": 14},
+      {"name": "Closing hold", "framesFromEnd": 5}
+    ],
+    "checker": "review_math.py"
+  }
+}

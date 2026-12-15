@@ -1,0 +1,62 @@
+{
+  "$schema": "../../schemas/episode.schema.json",
+  "schemaVersion": 1,
+  "id": "sigma-narrator",
+  "title": "Meet Sigma",
+  "pipeline": "manim-remotion",
+  "format": {"width": 1080, "height": 1920, "fps": 30, "minSeconds": 15, "maxSeconds": 25},
+  "script": "narration.txt",
+  "captionPhrases": "captions.txt",
+  "voice": "daniel",
+  "character": "sigma",
+  "manim": {"source": "manim/sum.py", "scene": "SigmaSum", "width": 900, "height": 640},
+  "board": "remotion/Diagram.tsx",
+  "layout": "remotion/Layout.tsx",
+  "math": {
+    "statement": "The sum of the integers from one through four is ten, and ∑ notation can express the entire addition.",
+    "assumptions": ["The index k takes integer values from the lower limit through the upper limit, inclusive."],
+    "reasoning": [
+      "The lower limit k = 1 and upper limit 4 specify the terms 1, 2, 3, and 4.",
+      "The summand k means use the value of the index itself in each term.",
+      "Adding 1 + 2 + 3 + 4 gives 10."
+    ]
+  },
+  "timing": {"leadSeconds": 0.17, "draftTailSeconds": 1.2, "cueFrames": 12, "speechMotion": true},
+  "cues": [
+    {"id": "one", "phrase": "One plus"},
+    {"id": "two", "phrase": "plus two", "anchor": "last-word"},
+    {"id": "three", "phrase": "plus three", "anchor": "last-word"},
+    {"id": "four", "phrase": "plus four", "anchor": "last-word"},
+    {"id": "question", "phrase": "What do you get"},
+    {"id": "guess", "phrase": "Take a guess"},
+    {"id": "answer", "phrase": "Ten"},
+    {"id": "intro", "phrase": "I'm Sigma"},
+    {"id": "notation", "phrase": "add a list"},
+    {"id": "lower", "phrase": "Start at one"},
+    {"id": "upper", "phrase": "Stop at four"},
+    {"id": "term", "phrase": "Add each number"}
+  ],
+  "shots": [
+    {"id": "ask", "cue": "open", "title": "What’s the total?", "pose": "pointing", "direction": "Sigma looks from term to term as the four numbers appear."},
+    {"id": "think", "cue": "question", "title": "What’s the total?", "pose": "curious", "direction": "Sigma looks out toward the viewer, tilts, then blinks during the thinking beat."},
+    {"id": "result", "cue": "answer", "title": "The total is ten", "pose": "presenting", "direction": "Sigma anticipates, then perks up as the answer appears."},
+    {"id": "read", "cue": "notation", "title": "How to read a sum", "pose": "pointing", "direction": "Move the mascot left and let its eyes follow the lower limit, upper limit, and summand."}
+  ],
+  "chimes": {"answer": 554.37, "notation": 329.63},
+  "review": {
+    "samples": [
+      {"name": "Quiet smile", "seconds": 0.03},
+      {"name": "Talking", "cue": "question", "offsetFrames": 1},
+      {"name": "Gaze toward terms", "cue": "four", "offsetFrames": 12},
+      {"name": "Blink", "cue": "guess", "offsetFrames": 10},
+      {"name": "Eyes reopened", "cue": "guess", "offsetFrames": 15},
+      {"name": "Answer appears", "cue": "answer", "offsetFrames": 16},
+      {"name": "Lower limit", "cue": "lower", "offsetFrames": 17},
+      {"name": "Upper limit", "cue": "upper", "offsetFrames": 17},
+      {"name": "Every term", "cue": "term", "offsetFrames": 17},
+      {"name": "Final hold", "framesFromEnd": 3}
+    ],
+    "minimumHold": {"cue": "term", "seconds": 2.0, "settleFrames": 16},
+    "checker": "review_math.py"
+  }
+}

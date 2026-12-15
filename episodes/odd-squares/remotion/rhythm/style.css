@@ -1,0 +1,249 @@
+.rhythm {
+  --paper: #fff3d9;
+  --ink: #171d31;
+  --blue: #2548ee;
+  --red: #eb502d;
+  --yellow: #ffd656;
+  overflow: hidden;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: 'Inter Display', sans-serif;
+}
+
+.rhythm.rh-closing { background: var(--blue); color: var(--paper); }
+.rh-paper-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(currentColor 1px, transparent 1px) 2px 2px / 24px 24px;
+  opacity: .11;
+  mask-image: linear-gradient(90deg, black, transparent 65%, #0006);
+}
+
+.rh-brand {
+  position: absolute;
+  top: 116px;
+  left: 75px;
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  font-weight: 800;
+  font-size: 25px;
+  letter-spacing: .08em;
+}
+.rh-brand span { background: var(--red); width: 17px; height: 17px; transform: rotate(-14deg); }
+.rh-brand i { height: 21px; border-left: 2px solid currentColor; transform: skew(-18deg); }
+.rh-closing .rh-brand span { background: var(--yellow); }
+
+.rh-heading {
+  position: absolute;
+  top: 207px;
+  left: 70px;
+  width: 940px;
+  font-size: 103px;
+  font-weight: 800;
+  letter-spacing: -.065em;
+  line-height: .98;
+  z-index: 1;
+}
+
+.rh-opening, .rh-answer { position: absolute; inset: 0; }
+.rh-number-field, .rh-answer-panel {
+  position: absolute;
+  left: -40px;
+  right: -40px;
+  top: 413px;
+  height: 775px;
+  transform: rotate(-3deg);
+  overflow: hidden;
+  border-top: 7px solid var(--ink);
+  border-bottom: 7px solid var(--ink);
+  box-shadow: 0 18px 0 var(--ink);
+}
+.rh-halftone {
+  position: absolute;
+  inset: 0;
+  opacity: .28;
+  background-image: radial-gradient(#171d31 2px, transparent 2.75px);
+  background-size: 13px 13px;
+  mask-image: linear-gradient(120deg, transparent 40%, black 90%);
+}
+.rh-digit, .rh-answer-number {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 650px;
+  font-weight: 800;
+  line-height: .85;
+  letter-spacing: -.085em;
+  padding-right: .085em;
+  text-shadow: 10px 11px 0 #171d3135;
+}
+.rh-count-line {
+  position: absolute;
+  left: 174px;
+  top: 100px;
+  bottom: 104px;
+  width: 50px;
+  opacity: .53;
+  background: repeating-linear-gradient(to bottom, var(--paper) 0 3px, transparent 3px 26px);
+  transform-origin: left center;
+}
+.rh-streak {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -64px;
+  width: 46px;
+  background: var(--paper);
+  opacity: .82;
+}
+.rh-running-sum {
+  position: absolute;
+  left: 83px;
+  top: 1241px;
+  display: flex;
+  gap: 28px;
+  font-size: 78px;
+  font-weight: 800;
+  letter-spacing: -.045em;
+}
+.rh-running-sum i { margin-right: 28px; font-style: normal; color: var(--red); }
+
+.rh-answer-panel { background: var(--blue); }
+.rh-question .rh-answer-panel {
+  background: var(--yellow);
+  transform: rotate(2deg);
+}
+.rh-answer-number { color: var(--paper); font-size: 480px; }
+.rh-question .rh-answer-number { color: var(--ink); }
+.rh-preview-grid {
+  position: absolute;
+  left: 302px;
+  top: 117px;
+  display: grid;
+  grid-template: repeat(4, 116px) / repeat(4, 116px);
+  gap: 12px;
+}
+.rh-preview-grid span { background: var(--paper); border: 5px solid var(--ink); }
+.rh-answer-strip {
+  position: absolute;
+  top: 1240px;
+  left: 76px;
+  width: 913px;
+  display: flex;
+  gap: 36px;
+  font-size: 64px;
+  letter-spacing: -.06em;
+  line-height: 1.27;
+  font-weight: 800;
+}
+.rh-answer-strip strong { color: var(--blue); border-bottom: 7px solid var(--red); }
+
+.rh-board-label {
+  position: absolute;
+  left: 72px;
+  right: 72px;
+  top: 429px;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-weight: 800;
+  font-size: 35px;
+  letter-spacing: -.045em;
+  color: var(--blue);
+}
+.rh-board-label strong { font-size: 42px; color: var(--ink); }
+.rh-proof-viewport {
+  position: absolute;
+  left: 68px;
+  top: 490px;
+  width: 944px;
+  height: 700px;
+  background: var(--paper);
+  border: 5px solid var(--ink);
+  overflow: hidden;
+  box-shadow: 11px 13px 0 var(--ink);
+}
+.rh-proof-video { position: absolute; inset: 0; width: 100%; height: 100%; }
+.rh-closing .rh-proof-viewport { box-shadow: 14px 18px 0 var(--ink); }
+
+.rh-border-equation { position: absolute; left: 74px; top: 1248px; font-weight: 800; }
+.rh-border-label { color: var(--blue); font-size: 31px; letter-spacing: -.02em; }
+.rh-equation-beats { display: flex; gap: 21px; font-size: 88px; letter-spacing: -.057em; }
+.rh-equation-beats span:last-child { color: var(--blue); }
+.rh-identity {
+  position: absolute;
+  top: 1052px;
+  left: 73px;
+  right: 73px;
+  font-weight: 800;
+}
+.rh-series { font-size: 60px; letter-spacing: -.043em; }
+.rh-result {
+  margin-top: 2px;
+  color: var(--yellow);
+  font-size: 205px;
+  line-height: 1;
+  letter-spacing: -.077em;
+  transform-origin: left center;
+}
+.rh-result sup { font-size: .53em; position: relative; top: -.045em; margin-left: .085em; }
+
+.rh-reaction {
+  position: absolute;
+  width: 318px;
+  height: 410px;
+  top: 1298px;
+  right: 43px;
+}
+.rh-reaction.rh-curious { top: 1284px; }
+.rh-reaction.rh-presenting { top: 1320px; }
+.rh-reaction-disc {
+  position: absolute;
+  top: 60px;
+  left: 17px;
+  width: 285px;
+  height: 271px;
+  border-radius: 50%;
+  background: repeating-linear-gradient(-35deg, #ffce40 0 11px, #ffd964 11px 20px);
+  border: 4px solid var(--ink);
+  box-shadow: 8px 10px 0 var(--ink);
+}
+.rh-reaction img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom;
+  mask-image: linear-gradient(black 83%, transparent 100%);
+  filter: drop-shadow(3px 5px 0 #171d3155);
+}
+.rh-caption {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  left: 76px;
+  top: 1470px;
+  height: 178px;
+  font-size: 56px;
+  font-weight: 800;
+  line-height: 1.1;
+  white-space: pre;
+}
+.rh-caption .active-word { color: var(--blue); text-decoration: underline; text-decoration-thickness: 5px; text-underline-offset: 9px; }
+.rh-closing .rh-caption .active-word { color: var(--yellow); }
+
+.rh-progress {
+  position: absolute;
+  left: 75px;
+  right: 75px;
+  top: 1751px;
+  height: 6px;
+  background: color-mix(in srgb, currentColor 25%, transparent);
+}
+.rh-progress div { height: 100%; background: currentColor; }
+.rh-wipe { position: absolute; top: -250px; bottom: -250px; left: 0; width: 530px; background: var(--red); z-index: 4; }

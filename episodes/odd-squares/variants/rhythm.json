@@ -1,0 +1,58 @@
+{
+  "title": "Why odd numbers build squares — Rhythm cut",
+  "layout": "remotion/rhythm/Layout.tsx",
+  "manim": {"source": "manim/proof.py", "scene": "OddSquareRhythmProof", "width": 944, "height": 700},
+  "cues": [
+    {"id": "beat-one", "phrase": "One plus"},
+    {"id": "beat-three", "phrase": "One plus three", "anchor": "last-word"},
+    {"id": "beat-five", "phrase": "three plus five", "anchor": "last-word"},
+    {"id": "beat-seven", "phrase": "five plus seven", "anchor": "last-word"},
+    {"id": "answer", "phrase": "sixteen"},
+    {"id": "question", "phrase": "Why does"},
+    {"id": "square", "phrase": "make a square", "anchor": "last-word"},
+    {"id": "build", "phrase": "Start with"},
+    {"id": "one", "phrase": "one tile", "anchor": "last-word"},
+    {"id": "three", "phrase": "Add three", "anchor": "last-word"},
+    {"id": "five", "phrase": "Add five", "anchor": "last-word"},
+    {"id": "seven", "phrase": "then seven", "anchor": "last-word"},
+    {"id": "row", "phrase": "a row", "anchor": "last-word"},
+    {"id": "column", "phrase": "a column", "anchor": "last-word"},
+    {"id": "corner", "phrase": "shared corner", "anchor": "last-word"},
+    {"id": "restore", "phrase": "So the first N", "anchor": "last-word"},
+    {"id": "formula", "phrase": "N squared", "anchor": "last-word"}
+  ],
+  "shots": [
+    {"id": "hook", "cue": "open", "title": "Add these.", "pose": "curious", "direction": "Cut through four oversized digits at their spoken beats. Accumulate the sum on a paper strip."},
+    {"id": "answer", "cue": "answer", "title": "That makes 16.", "pose": "curious", "direction": "Replace the digits with a giant 16 and a reaction insert."},
+    {"id": "question", "cue": "question", "title": "Why a square?", "pose": "curious", "direction": "Match the silhouette of the result to a four-by-four grid when the narrator says square."},
+    {"id": "build", "cue": "build", "title": "Build the square.", "pose": "pointing", "direction": "Cut into the Manim board. Pull the camera back in four steps as the colored layers arrive."},
+    {"id": "explain", "cue": "row", "title": "Count the border.", "pose": "presenting", "direction": "Punch in toward the raised row and column. Build 4 + 4 − 1 on successive narration phrases."},
+    {"id": "recap", "cue": "restore", "title": "Same rule. Any size.", "pose": "presenting", "direction": "Invert the page to cobalt. Shrink the square into a proof stamp and cue the general series."},
+    {"id": "formula", "cue": "formula", "title": "The first n odds.", "pose": "presenting", "direction": "Resolve the series to a cream n squared and hold long enough to read it."}
+  ],
+  "chimes": {
+    "beat-one": 262, "beat-three": 330, "beat-five": 392, "beat-seven": 494,
+    "answer": 659.25, "one": 349, "three": 440, "five": 523.25, "seven": 659.25,
+    "corner": 587, "formula": 880
+  },
+  "review": {
+    "samples": [
+      {"name": "First beat", "seconds": 0.4},
+      {"name": "Second beat", "cue": "beat-three", "offsetFrames": 11},
+      {"name": "Third beat", "cue": "beat-five", "offsetFrames": 11},
+      {"name": "Fourth beat", "cue": "beat-seven", "offsetFrames": 11},
+      {"name": "Sixteen", "cue": "answer", "offsetFrames": 16},
+      {"name": "Match cut", "cue": "square", "offsetFrames": 18},
+      {"name": "1 × 1", "cue": "one", "offsetFrames": 16},
+      {"name": "2 × 2", "cue": "three", "offsetFrames": 16},
+      {"name": "3 × 3", "cue": "five", "offsetFrames": 16},
+      {"name": "4 × 4", "cue": "seven", "offsetFrames": 16},
+      {"name": "Shared corner", "cue": "corner", "offsetFrames": 16},
+      {"name": "Recap", "cue": "restore", "offsetFrames": 18},
+      {"name": "Formula", "cue": "formula", "offsetFrames": 16},
+      {"name": "End", "framesFromEnd": 2}
+    ],
+    "minimumHold": {"cue": "formula", "seconds": 2.4, "settleFrames": 12},
+    "checker": "review_rhythm.py"
+  }
+}

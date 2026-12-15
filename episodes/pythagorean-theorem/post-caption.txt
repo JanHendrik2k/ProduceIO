@@ -1,0 +1,3 @@
+Can two slides prove the Pythagorean theorem? Four identical right triangles leave one square-shaped gap. Slide two triangles and the gap becomes two squares, with the same total area. That’s why a² + b² = c² for every right triangle.
+
+#ScienceVisualized #PythagoreanTheorem #Geometry #MathPuzzle

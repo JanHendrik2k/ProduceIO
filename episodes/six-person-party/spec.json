@@ -1,0 +1,80 @@
+{
+  "$schema": "../../schemas/episode.schema.json",
+  "schemaVersion": 1,
+  "id": "six-person-party",
+  "title": "What Always Happens at a Party of Six?",
+  "pipeline": "manim-remotion",
+  "format": {"width": 1080, "height": 1920, "fps": 30, "minSeconds": 60, "maxSeconds": 120},
+  "script": "narration.txt",
+  "captionPhrases": "captions.txt",
+  "socialCaption": "post-caption.txt",
+  "voice": "daniel",
+  "character": "sigma",
+  "manim": {"source": "manim/party.py", "scene": "SixPersonParty", "width": 900, "height": 760},
+  "board": "remotion/Diagram.tsx",
+  "layout": "remotion/Layout.tsx",
+  "math": {
+    "statement": "Six is the smallest number of guests that guarantees three mutual acquaintances or three mutual strangers.",
+    "assumptions": ["Every unordered pair of guests has either met before or never met. Each drawn vertex represents a guest, and a crossing between edges adds no vertex."],
+    "reasoning": [
+      "Pick any guest. Among their five incident edges at least three have the same color. Retain three such edges.",
+      "If any pair of the three retained endpoints is joined by an edge of the retained color, those endpoints form a triangle with the original guest. Otherwise every edge between the three endpoints has the other color, so those endpoints form a triangle of that color.",
+      "With five guests around a table, color neighboring pairs mint and all other pairs gold. The mint pentagon and gold star are both five-cycles and neither contains a triangle. Restrict the example to fewer guests to get the same obstruction."
+    ]
+  },
+  "timing": {"leadSeconds": 0.13, "draftTailSeconds": 1.8, "cueFrames": 12, "speechMotion": true},
+  "cues": [
+    {"id": "pairs", "phrase": "Some pairs have met"},
+    {"id": "predict", "phrase": "Can you arrange it"},
+    {"id": "follow-mid", "phrase": "Let's draw it", "offsetSeconds": -1.81, "minPauseBeforeSeconds": 2.18},
+    {"id": "legend", "phrase": "draw it"},
+    {"id": "mint-key", "phrase": "Mint means"},
+    {"id": "gold-key", "phrase": "Gold means"},
+    {"id": "pick", "phrase": "Pick any guest"},
+    {"id": "five-links", "phrase": "five connections"},
+    {"id": "three-links", "phrase": "at least three of those lines"},
+    {"id": "mint", "phrase": "Say it's mint"},
+    {"id": "endpoints", "phrase": "Look at the three people"},
+    {"id": "case-one", "phrase": "If any two of them"},
+    {"id": "close-mint", "phrase": "their mint line closes"},
+    {"id": "case-two", "phrase": "Otherwise"},
+    {"id": "close-gold", "phrase": "between them are gold"},
+    {"id": "swap", "phrase": "If we started with three gold lines"},
+    {"id": "five-guests", "phrase": "What about five people"},
+    {"id": "neighbors", "phrase": "only their two neighbors"},
+    {"id": "pentagon", "phrase": "make a pentagon"},
+    {"id": "star", "phrase": "make a star"},
+    {"id": "no-triangle", "phrase": "Neither has a triangle"},
+    {"id": "verdict", "phrase": "So six is the smallest"},
+    {"id": "follow-outro", "phrase": "Follow for more", "minPauseBeforeSeconds": 0.95}
+  ],
+  "shots": [
+    {"id": "question", "cue": "open", "title": "Six people at a party", "pose": "curious", "direction": "Open on six guests. Show a few sample pairings, then hold the visual question for a prediction."},
+    {"id": "relationships", "cue": "legend", "title": "Two kinds of connection", "pose": "pointing", "direction": "Draw the relationships on the six guests using color and line style. Reveal the two legend entries in speech order."},
+    {"id": "focus", "cue": "pick", "title": "Pick one guest", "pose": "pointing", "direction": "Keep their five connections and then retain three mint spokes. Recenter the four active guests."},
+    {"id": "first-case", "cue": "case-one", "title": "If two have met", "pose": "pointing", "direction": "Close one triangle with the starting guest and one new mint edge."},
+    {"id": "second-case", "cue": "case-two", "title": "If none have met", "pose": "curious", "direction": "Reset to three spokes before drawing a gold triangle between their endpoints. Show that reversing the colors preserves the argument."},
+    {"id": "counterexample", "cue": "five-guests", "title": "What about five?", "pose": "pointing", "direction": "Seat five guests around a circle, then draw the mint pentagon and gold star and separate their color classes."},
+    {"id": "result", "cue": "verdict", "title": "Six is the minimum", "pose": "presenting", "direction": "Hold the counterexample and contrast the five-person result with the guarantee at six."},
+    {"id": "closing", "cue": "follow-outro", "title": "Follow for more", "pose": "presenting", "direction": "Clear the proof and center the enlarged, speaking Sigma beside the Soft Pop."}
+  ],
+  "chimes": {"follow-mid": 987.77, "follow-outro": 987.77},
+  "review": {
+    "samples": [
+      {"name": "Six guests", "seconds": 0.6},
+      {"name": "Mid Follow", "cue": "follow-mid", "offsetFrames": 15},
+      {"name": "Relationship key", "cue": "gold-key", "offsetFrames": 23},
+      {"name": "Five connections", "cue": "five-links", "offsetFrames": 21},
+      {"name": "Three mint spokes", "cue": "endpoints", "offsetFrames": 21},
+      {"name": "Acquaintance trio", "cue": "close-mint", "offsetFrames": 27},
+      {"name": "Stranger trio", "cue": "close-gold", "offsetFrames": 25},
+      {"name": "Colors swapped", "cue": "swap", "offsetFrames": 80},
+      {"name": "Pentagon and star", "cue": "no-triangle", "offsetFrames": 27},
+      {"name": "6 is the minimum", "cue": "verdict", "offsetFrames": 30},
+      {"name": "Speaking outro", "cue": "follow-outro", "offsetFrames": 16},
+      {"name": "End frame", "framesFromEnd": 3}
+    ],
+    "minimumHold": {"cue": "follow-outro", "seconds": 1.50, "settleFrames": 10},
+    "checker": "review_math.py"
+  }
+}

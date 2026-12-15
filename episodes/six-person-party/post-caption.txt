@@ -1,0 +1,5 @@
+The six-person party problem has a surprising guarantee. Either three guests all know each other, or three are all strangers to one another.
+
+Pick one guest. At least three of their five connections are the same kind. Look at the connections between those three guests and a matching triangle has to appear. With five guests, a pentagon of acquaintances and a star of strangers can avoid both triangles.
+
+#ScienceVisualized #MathPuzzle #RamseyTheory #GraphTheory

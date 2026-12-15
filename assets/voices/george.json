@@ -1,0 +1,7 @@
+{
+  "name": "George",
+  "provider": "elevenlabs",
+  "voiceId": "JBFqnCBsd6RMkjVDRZzb",
+  "model": "eleven_multilingual_v2",
+  "settings": {"speed": 1.05}
+}

@@ -1,0 +1,82 @@
+{
+  "$schema": "../../schemas/episode.schema.json",
+  "schemaVersion": 1,
+  "id": "difference-of-squares",
+  "title": "Can You Multiply 47 × 53 in Your Head?",
+  "pipeline": "manim-remotion",
+  "format": {"width": 1080, "height": 1920, "fps": 30, "minSeconds": 60, "maxSeconds": 120},
+  "script": "narration.txt",
+  "captionPhrases": "captions.txt",
+  "socialCaption": "post-caption.txt",
+  "voice": "daniel",
+  "character": "sigma",
+  "manim": {"source": "manim/dissection.py", "scene": "DifferenceOfSquares", "width": 900, "height": 770},
+  "board": "remotion/Diagram.tsx",
+  "layout": "remotion/Layout.tsx",
+  "math": {
+    "statement": "(a − b)(a + b) = a² − b². In particular, 47 × 53 = 50² − 3² = 2,491, and 98 × 102 = 100² − 2² = 9,996.",
+    "assumptions": [
+      "The visual dissection uses lengths with 0 < b < a. If b = 0 the original square stays intact, and if b = a both areas are zero.",
+      "For arbitrary real a and b the identity follows by distribution, since the cross terms ab and −ab cancel."
+    ],
+    "reasoning": [
+      "Start with a square of side a. Cut off a strip of height b at the bottom, leaving a top rectangle of width a and height a − b.",
+      "Split the strip into a rectangle of width a − b and height b and a corner square of side b. Set aside the corner square.",
+      "Rotate the remaining strip by a quarter turn and attach it to the right of the top rectangle. Its new height is a − b and it adds b to the width.",
+      "The finished rectangle has area (a + b)(a − b). The dissection preserves area except for the discarded b² corner, so the rectangle also has area a² − b².",
+      "The pairs 47 and 53 and 98 and 102 are equally spaced around 50 and 100, with offsets of 3 and 2, respectively."
+    ]
+  },
+  "timing": {"leadSeconds": 0.2, "draftTailSeconds": 2, "cueFrames": 12, "speechMotion": true},
+  "cues": [
+    {"id": "midpoint", "phrase": "Both numbers are three steps from fifty"},
+    {"id": "start-square", "phrase": "Start with a square", "minPauseBeforeSeconds": 0.9},
+    {"id": "cut-strip", "phrase": "Slice a strip"},
+    {"id": "spot-corner", "phrase": "See the three-by-three corner"},
+    {"id": "remove-corner", "phrase": "Set that little square aside"},
+    {"id": "rotate-strip", "phrase": "Turn the rest of the strip"},
+    {"id": "dimensions", "phrase": "The height is still forty-seven"},
+    {"id": "side-width", "phrase": "The width went from fifty"},
+    {"id": "area", "phrase": "We started with twenty-five hundred"},
+    {"id": "area-removed", "phrase": "and took away nine"},
+    {"id": "answer", "phrase": "So forty-seven times fifty-three"},
+    {"id": "general", "phrase": "This is called the difference of squares"},
+    {"id": "same-cut", "phrase": "the same cut works"},
+    {"id": "rule", "phrase": "Square the middle number"},
+    {"id": "subtract", "phrase": "then subtract the square"},
+    {"id": "challenge", "phrase": "Try ninety-eight times"},
+    {"id": "challenge-distance", "phrase": "Both numbers are two steps"},
+    {"id": "challenge-answer", "phrase": "Four. So the answer", "minPauseBeforeSeconds": 1.35}
+  ],
+  "shots": [
+    {"id": "ask", "cue": "open", "title": "Can you multiply these in your head?", "pose": "curious", "direction": "Present the factors as the concrete puzzle. Sigma looks at the viewer and then at the number line."},
+    {"id": "square", "cue": "start-square", "title": "Start with 50 × 50", "pose": "pointing", "direction": "Replace the number line with a centered square whose side lengths are labeled fifty."},
+    {"id": "cut", "cue": "cut-strip", "title": "Slice off three rows", "pose": "pointing", "direction": "Separate the bottom amber strip. Mark and lift out the coral three-by-three corner."},
+    {"id": "move", "cue": "rotate-strip", "title": "Turn and slide", "pose": "pointing", "direction": "Rotate the amber strip a quarter turn, slide it flush to the main shape’s right edge and recenter the result. Sigma follows the strip."},
+    {"id": "count", "cue": "area", "title": "The area that’s left", "pose": "presenting", "direction": "Show the area arithmetic. Retain the coral corner as a ghost so its nine units are still visible. Sigma reacts to the answer."},
+    {"id": "identity", "cue": "general", "title": "Difference of squares", "pose": "presenting", "direction": "Apply the same cut and rotation at a larger offset for the general visual. Label the middle and offset and assemble the identity."},
+    {"id": "try", "cue": "challenge", "title": "Try another pair", "pose": "curious", "direction": "Show a fresh number line and hold for a prediction. Sigma perks up at the reveal."}
+  ],
+  "chimes": {"answer": 523.25, "challenge-answer": 659.25},
+  "review": {
+    "checker": "review_math.py",
+    "samples": [
+      {"name": "Opening equation", "seconds": 0.03},
+      {"name": "Sigma speaking", "cue": "midpoint", "offsetFrames": 16},
+      {"name": "Equal offsets", "cue": "midpoint", "offsetFrames": 24},
+      {"name": "Starting square", "cue": "start-square", "offsetFrames": 26},
+      {"name": "Bottom strip", "cue": "cut-strip", "offsetFrames": 29},
+      {"name": "Removed corner", "cue": "remove-corner", "offsetFrames": 27},
+      {"name": "Strip in motion", "cue": "rotate-strip", "offsetFrames": 32},
+      {"name": "Height 47", "cue": "dimensions", "offsetFrames": 28},
+      {"name": "Rectangle width", "cue": "side-width", "offsetFrames": 23},
+      {"name": "Original area", "cue": "area", "offsetFrames": 24},
+      {"name": "Subtract corner", "cue": "area-removed", "offsetFrames": 23},
+      {"name": "Numerical answer", "cue": "answer", "offsetFrames": 19},
+      {"name": "General identity", "cue": "subtract", "offsetFrames": 25},
+      {"name": "Predict", "cue": "challenge-answer", "offsetFrames": -10},
+      {"name": "Final answer hold", "framesFromEnd": 4}
+    ],
+    "minimumHold": {"cue": "challenge-answer", "seconds": 2.2, "settleFrames": 18}
+  }
+}

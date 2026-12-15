@@ -1,0 +1,3 @@
+Where did the extra square come from? In the missing square puzzle, the two small triangles have slightly different slopes, so the long edge bends. Swap them and the space left for the same two pieces grows from 15 grid squares to 16. That’s the hole.
+
+#ScienceVisualized #MathPuzzle #Geometry #MissingSquare

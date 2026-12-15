@@ -1,0 +1,74 @@
+{
+  "$schema": "../../schemas/episode.schema.json",
+  "schemaVersion": 1,
+  "id": "one-chord-ring",
+  "title": "One Line Measures the Whole Ring",
+  "pipeline": "manim-remotion",
+  "format": {"width": 1080, "height": 1920, "fps": 30, "minSeconds": 60, "maxSeconds": 120},
+  "script": "narration.txt",
+  "captionPhrases": "captions.txt",
+  "socialCaption": "post-caption.txt",
+  "voice": "daniel",
+  "character": "sigma",
+  "manim": {"source": "manim/ring.py", "scene": "OneChordRing", "width": 900, "height": 800},
+  "board": "remotion/Diagram.tsx",
+  "layout": "remotion/Layout.tsx",
+  "math": {
+    "statement": "If a chord of the outer circle of a concentric ring is tangent to the inner circle and has length L, the ring's area is π(L/2)². In the shown case, L = 10 cm and the area is 25π cm².",
+    "assumptions": [
+      "The two circles lie in one plane and have a common center, with radii R > r > 0. The chord endpoints lie on the outer circle and its line is tangent to the inner circle.",
+      "The disk shown at the end is the limiting case r = 0 with the chord length held fixed. Its chord is a diameter."
+    ],
+    "reasoning": [
+      "The radius to the tangency point is perpendicular to the chord. Since the chord endpoints lie at the same distance from the center, this perpendicular bisects the chord.",
+      "The common center, tangency point and one endpoint form a right triangle with legs r and L/2 and hypotenuse R. Therefore R² − r² = (L/2)².",
+      "Subtract the inner disk's area from the outer disk's area to get π(R² − r²) = π(L/2)². For L = 10 cm, this is 25π cm², approximately 78.54 cm².",
+      "With the chord fixed, R = √(r² + (L/2)²) throughout the animation, so shrinking r to zero preserves the shaded area and leaves a disk of radius L/2."
+    ]
+  },
+  "timing": {"leadSeconds": 0.16, "draftTailSeconds": 1.35, "cueFrames": 18, "speechMotion": true},
+  "cues": [
+    {"id": "measure", "phrase": "ten centimeters long"},
+    {"id": "touch", "phrase": "It just touches the hole"},
+    {"id": "reshape", "phrase": "Watch what happens", "minPauseBeforeSeconds": 1.35},
+    {"id": "center", "phrase": "Draw a line from the center"},
+    {"id": "right-angle", "phrase": "at a right angle"},
+    {"id": "half-chord", "phrase": "So each half"},
+    {"id": "outer-radius", "phrase": "Now connect the center"},
+    {"id": "squares", "phrase": "By Pythagoras"},
+    {"id": "subtract", "phrase": "To get the gold area"},
+    {"id": "collapse", "phrase": "Now shrink the hole"},
+    {"id": "disk-radius", "phrase": "five centimeters in radius"},
+    {"id": "result", "phrase": "twenty-five pi square centimeters"}
+  ],
+  "shots": [
+    {"id": "puzzle", "cue": "open", "title": "How much gold?", "pose": "curious", "direction": "Open on the shaded ring and the 10 cm chord. Sigma looks toward the chord."},
+    {"id": "tangent", "cue": "touch", "title": "One point of contact", "pose": "pointing", "direction": "Highlight the point where the chord touches the hole. Sigma looks out for the prediction beat and blinks."},
+    {"id": "invariant", "cue": "reshape", "title": "Same chord, different ring", "pose": "curious", "direction": "Grow the hole and the outer circle as the chord stays in place. Sigma tracks the changing shape and reacts."},
+    {"id": "inner", "cue": "center", "title": "Draw the inner radius", "pose": "pointing", "direction": "Draw the inner radius to the tangent point. Draw the right-angle marker and emphasize the 5 cm half-chord."},
+    {"id": "triangle", "cue": "outer-radius", "title": "Finish the right triangle", "pose": "pointing", "direction": "Connect the center to the chord endpoint and label the outer radius. Use the radius colors in the Pythagorean equation."},
+    {"id": "area", "cue": "subtract", "title": "Find the shaded area", "pose": "presenting", "direction": "Show the outer disk's area less the hole's area, then connect the difference of the squares to the half-chord."},
+    {"id": "disk", "cue": "collapse", "title": "Keep the chord in place", "pose": "pointing", "direction": "Shrink the hole to a point while the chord stays fixed. Its 5 cm half becomes the disk radius."},
+    {"id": "solution", "cue": "result", "title": "25π square centimeters", "pose": "presenting", "direction": "Hold the answer and disk as Sigma perks up and looks back at the viewer."}
+  ],
+  "review": {
+    "samples": [
+      {"name": "Opening question", "seconds": 0.08},
+      {"name": "Sigma speaking", "seconds": 0.34},
+      {"name": "10 cm chord", "cue": "measure", "offsetFrames": 18},
+      {"name": "Tangent point", "cue": "touch", "offsetFrames": 22},
+      {"name": "Prediction pause", "cue": "reshape", "offsetFrames": -17},
+      {"name": "Prediction blink", "cue": "reshape", "offsetFrames": -8},
+      {"name": "Reshaped ring", "cue": "center", "offsetFrames": -12},
+      {"name": "Inner radius", "cue": "center", "offsetFrames": 46},
+      {"name": "Right angle + 5 cm", "cue": "half-chord", "offsetFrames": 36},
+      {"name": "Outer radius", "cue": "outer-radius", "offsetFrames": 24},
+      {"name": "Pythagoras", "cue": "subtract", "offsetFrames": -12},
+      {"name": "Area equation", "cue": "collapse", "offsetFrames": -12},
+      {"name": "Equal-area disk", "cue": "result", "offsetFrames": -10},
+      {"name": "Final answer", "framesFromEnd": 4}
+    ],
+    "minimumHold": {"cue": "result", "seconds": 2.1, "settleFrames": 30},
+    "checker": "review_math.py"
+  }
+}

@@ -1,0 +1,171 @@
+.three-slide {
+  --ink: #070910;
+  --paper: #f1f3fa;
+  --muted: #96a7bf;
+  --row: #b2a4ff;
+  --column: #72eae1;
+  --gold: #ffc568;
+  background: radial-gradient(ellipse at 50% 38%, #0b101d 0%, var(--ink) 62%);
+  color: var(--paper);
+  font-family: 'Inter Display', sans-serif;
+}
+.tsr-brand {
+  position: absolute;
+  left: 87px;
+  top: 151px;
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  color: #c3c9d9;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: .19em;
+}
+.tsr-mark {
+  width: 21px;
+  height: 23px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  align-items: flex-start;
+}
+.tsr-mark i {width: 17px; height: 3px; background: var(--row);}
+.tsr-mark i:nth-child(2) {margin-left: 5px; background: var(--column);}
+.tsr-mark i:nth-child(3) {margin-left: 10px; background: var(--gold);}
+.tsr-head {
+  position: absolute;
+  z-index: 1;
+  margin: 0;
+  left: 82px;
+  right: 72px;
+  top: 254px;
+  font-size: 88px;
+  line-height: .99;
+  font-weight: 800;
+  letter-spacing: -.056em;
+}
+.tsr-head span {display: block;}
+.tsr-head .tsr-emphasis {color: var(--gold);}
+.tsr-head-final {font-size: 81px;}
+.tsr-diagram {
+  position: absolute;
+  overflow: hidden;
+  left: 60px;
+  top: 423px;
+  width: 960px;
+  height: 900px;
+  mask-image: linear-gradient(90deg, transparent, black 9%, black 91%, transparent),
+    linear-gradient(0deg, transparent, black 9%, black 91%, transparent);
+  mask-composite: intersect;
+}
+.tsr-readout {
+  position: absolute;
+  top: 510px;
+  left: 100px;
+  background: #101522;
+  border: 2px solid #252d41;
+  border-radius: 15px;
+  display: flex;
+  align-items: center;
+  padding: 11px 16px;
+  gap: 4px;
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.tsr-readout i {
+  margin: 0 12px 0 2px;
+  border-radius: 50%;
+  width: 12px;
+  height: 12px;
+  background: var(--gold);
+  box-shadow: 0 0 15px #ffc56870;
+}
+.tsr-note {
+  position: absolute;
+  top: 1260px;
+  left: 95px;
+  right: 95px;
+  min-height: 150px;
+}
+.tsr-note-label {
+  color: var(--muted);
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: .035em;
+}
+.tsr-result {
+  display: block;
+  margin-top: 11px;
+  font-size: 77px;
+  font-weight: 700;
+  letter-spacing: -.046em;
+  line-height: 1.13;
+  white-space: nowrap;
+}
+.tsr-map {color: var(--gold); padding: 0 6px;}
+.tsr-row {color: var(--row);}
+.tsr-column {color: var(--column);}
+.tsr-crossed {position: relative;}
+.tsr-crossed i {
+  position: absolute;
+  background: var(--gold);
+  height: 4px;
+  left: 0;
+  right: 0;
+  top: 56%;
+  transform-origin: left;
+}
+.tsr-simplified {color: var(--gold);}
+.tsr-track, .tsr-row-guide, .tsr-restriction {
+  display: flex;
+  align-items: stretch;
+  gap: 16px;
+}
+.tsr-step {
+  min-width: 172px;
+  padding: 15px 24px 16px 21px;
+  display: flex;
+  align-items: center;
+  gap: 19px;
+  color: #91a0b9;
+  border: 2px solid #252d41;
+  border-radius: 12px;
+  background: #0e1420;
+  font-size: 34px;
+  font-weight: 700;
+}
+.tsr-step span {color: var(--row); font-size: 43px; line-height: 1;}
+.tsr-step:nth-child(2) span {color: var(--column);}
+.tsr-step.is-lit {color: var(--paper); border-color: #7e71b9; background: #18192d;}
+.tsr-step:nth-child(2).is-lit {border-color: #4e9c9e; background: #112629;}
+.tsr-restriction {align-items: center; gap: 23px; font-size: 39px;}
+.tsr-restriction span {font-size: 55px; line-height: 1; color: var(--row);}
+.tsr-restriction span + span {color: var(--column);}
+.tsr-row-guide {
+  margin-top: 15px;
+  gap: 35px;
+  font-size: 32px;
+  font-weight: 700;
+}
+.tsr-row-guide b {color: var(--row); margin-right: 7px;}
+.tsr-row-guide span:nth-child(2) b {color: var(--gold);}
+.tsr-caption {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: 1496px;
+  min-height: 140px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: var(--paper);
+  line-height: 1.1;
+  font-weight: 700;
+  text-align: center;
+  white-space: pre;
+}
+.tsr-caption .active-word {color: var(--gold);}

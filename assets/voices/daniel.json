@@ -1,0 +1,9 @@
+{
+  "name": "Daniel",
+  "provider": "elevenlabs",
+  "voiceId": "onwK4e9ZLuTAKqWW03F9",
+  "model": "eleven_v4",
+  "settings": {
+    "stability": 0.5
+  }
+}

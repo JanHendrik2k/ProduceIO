@@ -1,0 +1,93 @@
+{
+  "$schema": "../../schemas/episode.schema.json",
+  "schemaVersion": 1,
+  "id": "three-slide-rotation",
+  "title": "Rotate a Picture in Three Slides",
+  "pipeline": "manim-remotion",
+  "format": {"width": 1080, "height": 1920, "fps": 30, "minSeconds": 60, "maxSeconds": 90},
+  "script": "narration.txt",
+  "voice": "daniel",
+  "character": "mira",
+  "manim": {"source": "manim/geometry.py", "scene": "ThreeSlideRotation", "width": 960, "height": 900},
+  "board": "remotion/Diagram.tsx",
+  "layout": "remotion/Layout.tsx",
+  "math": {
+    "statement": "A 90-degree counterclockwise rotation about the origin is exactly the composition of three shears, horizontal, vertical, then horizontal.",
+    "assumptions": [
+      "Coordinates increase to the right and up. The origin is the fixed center of rotation.",
+      "Each shear uses the coordinates after the preceding shear. Each pixel is represented by its center on the integer lattice."
+    ],
+    "reasoning": [
+      "Translate each row by the negative of its height. The map H takes (x, y) to (x-y, y).",
+      "Translate each column upward by its signed horizontal coordinate. The map V takes (x-y, y) to (x-y, x).",
+      "Apply H again, using the new height x. This sends (x-y, x) to (-y, x).",
+      "The result sends the positive horizontal basis vector to the positive vertical basis vector, and the positive vertical basis vector to the negative horizontal basis vector. It is exactly a counterclockwise quarter turn.",
+      "The gold example follows (3, 1) to (2, 1) to (2, 3) to (-1, 3). Intermediate motion is piecewise axis-aligned."
+    ]
+  },
+  "timing": {"leadSeconds": 0.15, "draftTailSeconds": 1.15, "cueFrames": 14},
+  "cues": [
+    {"id": "restriction", "phrase": "only slide sideways"},
+    {"id": "gold", "phrase": "Watch the gold dot"},
+    {"id": "demo-h", "phrase": "Slide the rows"},
+    {"id": "demo-v", "phrase": "Then the columns"},
+    {"id": "demo-h2", "phrase": "Then the rows again"},
+    {"id": "quarter", "phrase": "perfect quarter turn", "anchor": "last-word"},
+    {"id": "mechanism", "phrase": "Here's the trick"},
+    {"id": "high", "phrase": "The higher a row"},
+    {"id": "low", "phrase": "The lower rows slide right"},
+    {"id": "center", "phrase": "The center stays put"},
+    {"id": "shear", "phrase": "called a shear", "anchor": "last-word"},
+    {"id": "pixel", "phrase": "Now follow one pixel"},
+    {"id": "start", "phrase": "Its coordinates are"},
+    {"id": "first", "phrase": "On the first slide"},
+    {"id": "subtract", "phrase": "subtract y from x"},
+    {"id": "first-result", "phrase": "coordinate is x minus y"},
+    {"id": "second", "phrase": "For the second slide"},
+    {"id": "add", "phrase": "add that new coordinate"},
+    {"id": "expand-y", "phrase": "So we get y plus"},
+    {"id": "cancel-y", "phrase": "The two y's cancel"},
+    {"id": "height", "phrase": "the original x", "anchor": "last-word"},
+    {"id": "last", "phrase": "One last sideways slide"},
+    {"id": "last-move", "phrase": "Subtract that new height"},
+    {"id": "cancel-x", "phrase": "the x's cancel", "anchor": "last-word"},
+    {"id": "land", "phrase": "We land at negative y"},
+    {"id": "angle", "phrase": "ninety degree turn", "anchor": "last-word"},
+    {"id": "every", "phrase": "same calculation works"},
+    {"id": "turned", "phrase": "The picture turned"},
+    {"id": "end", "phrase": "three straight slides", "anchor": "last-word"}
+  ],
+  "shots": [
+    {"id": "hook", "cue": "open", "title": "Can a picture turn\nin straight lines?", "pose": "curious", "direction": "Introduce the pixel arrow and gold dot, then play the three axis-aligned moves in sync with Daniel."},
+    {"id": "mechanism", "cue": "mechanism", "title": "Slide the rows.", "pose": "pointing", "direction": "Isolate three rows. Reveal opposing shifts above and below the stationary center."},
+    {"id": "pixel", "cue": "pixel", "title": "Follow one pixel.", "pose": "pointing", "direction": "Remove the artwork and keep the gold dot over coordinate axes."},
+    {"id": "first", "cue": "first", "title": "First, go sideways.", "pose": "pointing", "direction": "Draw the first horizontal segment and track the updated x-coordinate."},
+    {"id": "second", "cue": "second", "title": "Now go vertical.", "pose": "pointing", "direction": "Move the dot up. Expand the new height and cancel the y terms in place."},
+    {"id": "last", "cue": "last", "title": "Sideways again.", "pose": "pointing", "direction": "Draw the last horizontal segment. Cancel x and reveal the final point."},
+    {"id": "angle", "cue": "angle", "title": "A quarter turn.", "pose": "presenting", "direction": "Overlay the quarter arc about the origin and two equal radial guides."},
+    {"id": "every", "cue": "every", "title": "Three straight slides.\nOne perfect turn.", "pose": "presenting", "direction": "Replay all three shears on the original picture. Hold the turned arrow and 90 degree arc."}
+  ],
+  "chimes": {
+    "demo-h": 349.23, "demo-v": 440, "demo-h2": 523.25,
+    "first-result": 392, "height": 493.88, "land": 587.33,
+    "turned": 659.25
+  },
+  "review": {
+    "samples": [
+      {"name": "Open", "seconds": 0.8},
+      {"name": "First picture slide", "cue": "demo-h", "offsetFrames": 18},
+      {"name": "Second picture slide", "cue": "demo-v", "offsetFrames": 18},
+      {"name": "First quarter turn", "cue": "quarter", "offsetFrames": 12},
+      {"name": "Opposing row shifts", "cue": "low", "offsetFrames": 20},
+      {"name": "Start point", "cue": "start", "offsetFrames": 22},
+      {"name": "First point slide", "cue": "first-result", "offsetFrames": 14},
+      {"name": "Terms cancel", "cue": "cancel-y", "offsetFrames": 19},
+      {"name": "Second point slide", "cue": "height", "offsetFrames": 14},
+      {"name": "Final point", "cue": "land", "offsetFrames": 17},
+      {"name": "Quarter turn proof", "cue": "angle", "offsetFrames": 17},
+      {"name": "Whole picture turned", "cue": "end", "offsetFrames": 18}
+    ],
+    "minimumHold": {"cue": "end", "seconds": 1.8, "settleFrames": 0},
+    "checker": "review_math.py"
+  }
+}

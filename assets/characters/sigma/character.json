@@ -1,0 +1,11 @@
+{
+  "id": "sigma",
+  "name": "Sigma",
+  "sheet": "sheet.png",
+  "prompt": "prompt.md",
+  "poses": {
+    "curious": "poses/curious.png",
+    "pointing": "poses/pointing.png",
+    "presenting": "poses/presenting.png"
+  }
+}

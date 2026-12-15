@@ -1,0 +1,11 @@
+Here are three strings tied to a dot on a circle. The other ends go to the corners of an equilateral triangle. If I slide the dot along this bottom arc, all three lengths change. What stays true about the longest string?
+
+It always equals the other two added together. To see why, stop the dot here. Call it P, and call the corners A, B, and C.
+
+Make a copy of this small triangle and turn it sixty degrees around B. A lands on C, and P lands on a new point. The long string now runs from that new point to C. It kept its length.
+
+The turn makes a little equilateral triangle, so this new segment is as long as the blue string. And the circle gives us this big arc of two hundred and forty degrees. The angle at P is half of that, a hundred and twenty degrees. Add the little triangle’s sixty degrees, and the two pieces make a straight line.
+
+So the long string is the blue length plus the pink length, wherever the dot sits on that arc.
+
+Follow for more!

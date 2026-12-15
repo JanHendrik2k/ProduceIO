@@ -1,0 +1,7 @@
+{
+  "name": "Jessica",
+  "provider": "elevenlabs",
+  "voiceId": "cgSgspJ2msm6clMCkdW9",
+  "model": "eleven_multilingual_v2",
+  "settings": {"speed": 1.02, "stability": 0.44, "similarity_boost": 0.76, "style": 0.2, "use_speaker_boost": true}
+}

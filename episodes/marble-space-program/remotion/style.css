@@ -1,0 +1,158 @@
+.marble-space {
+  background: #080d1c;
+  color: #f3f7ff;
+  font-family: 'Inter Display', sans-serif;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.marble-wash {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 44%, #23274a 0%, #131b36 29%, #080d1c 73%);
+}
+
+.marble-brand {
+  position: absolute;
+  top: 147px;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  color: #c3cde0;
+  font-size: 27px;
+  font-weight: 700;
+  letter-spacing: .015em;
+}
+
+.marble-brand span {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #94f4d4;
+  box-shadow: 0 0 15px #94f4d488;
+}
+
+.marble-title {
+  position: absolute;
+  top: 202px;
+  left: 95px;
+  width: 890px;
+  height: 196px;
+  display: grid;
+  align-content: center;
+  text-align: center;
+  color: #f4f7ff;
+  font-size: 96px;
+  text-shadow: 0 10px 40px #060917aa;
+  font-weight: 800;
+  line-height: .91;
+  letter-spacing: -.058em;
+}
+
+.marble-window {
+  position: absolute;
+  top: 432px;
+  left: 120px;
+  width: 840px;
+  height: 800px;
+  overflow: hidden;
+  background: #080d1c;
+  border-radius: 31px;
+  outline: 1px solid #51688c88;
+  box-shadow: 0 20px 100px #050812bb;
+  transform-origin: center 36%;
+}
+
+.marble-status {
+  position: absolute;
+  top: 23px;
+  left: 30px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 19px;
+  background: #0a1322da;
+  border: 1px solid #5362799e;
+  border-radius: 22px;
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: .074em;
+}
+
+.marble-status-light {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.marble-replay {
+  position: absolute;
+  top: 85px;
+  left: 24px;
+  width: 792px;
+  height: 580px;
+}
+
+.marble-condition {
+  position: absolute;
+  bottom: 39px;
+  width: 100%;
+  text-align: center;
+  color: #c5d7ed;
+  font-size: 23px;
+  font-weight: 700;
+  letter-spacing: .09em;
+}
+
+.marble-svg-measure {
+  font-family: 'Inter Display', sans-serif;
+  font-weight: 800;
+  letter-spacing: -.032em;
+}
+
+.marble-svg-status {
+  font-family: 'Inter Display', sans-serif;
+  font-weight: 800;
+  letter-spacing: .17em;
+}
+
+.marble-sigma {
+  position: absolute;
+  transform: translate(-50%, -50%);
+}
+
+.marble-sigma svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.marble-captions {
+  position: absolute;
+  top: 1410px;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  color: #f4f7ff;
+  font-weight: 700;
+  line-height: 1.08;
+  text-shadow: 0 3px 13px #02050d;
+}
+
+.marble-captions .active-word {
+  color: #94f4d4;
+}
+
+.marble-caption-glow {
+  pointer-events: none;
+  position: absolute;
+  top: 1372px;
+  left: 160px;
+  width: 760px;
+  height: 196px;
+  background: radial-gradient(ellipse, #10182bb3, transparent 71%);
+}

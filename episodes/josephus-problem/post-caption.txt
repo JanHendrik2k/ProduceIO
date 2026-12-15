@@ -1,0 +1,5 @@
+The Josephus problem, with a ring of 13 lights. Keep the first light on, switch off the second, and keep alternating around the circle. Which light is last?
+
+Light 11 wins. The first five switches leave eight lights, and 11 is next in the count. With eight lights, every lap halves the circle and brings the count back to the same starting light.
+
+#ScienceVisualized #JosephusProblem #MathPuzzle #MathExplained

@@ -1,0 +1,1 @@
+One plus three plus five plus seven is sixteen. Why does adding odd numbers make a square? Start with one tile. Add three to make a two by two. Add five, then seven. Each new layer adds a row and a column with one shared corner. So the first N odd numbers add up to N squared.

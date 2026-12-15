@@ -1,0 +1,79 @@
+{
+  "$schema": "../../schemas/episode.schema.json",
+  "schemaVersion": 1,
+  "id": "viviani-theorem",
+  "title": "The Triangle That Keeps Its Total",
+  "pipeline": "manim-remotion",
+  "format": {"width": 1080, "height": 1920, "fps": 30, "minSeconds": 60, "maxSeconds": 120},
+  "script": "narration.txt",
+  "captionPhrases": "captions.txt",
+  "voice": "daniel",
+  "character": "sigma",
+  "manim": {"source": "manim/geometry.py", "scene": "VivianiProof", "width": 900, "height": 800},
+  "board": "remotion/Diagram.tsx",
+  "layout": "remotion/Layout.tsx",
+  "math": {
+    "statement": "The perpendicular distances from any point inside an equilateral triangle to the three sides sum to the altitude of the triangle.",
+    "assumptions": [
+      "The triangle has nonzero side length s and altitude H. The dot can be any interior point, so each perpendicular lands on its corresponding side segment."
+    ],
+    "reasoning": [
+      "Join the dot to the three vertices to partition the original triangle into three triangles with nonoverlapping interiors.",
+      "Each piece takes a different original side as its base, so every base has length s. The heights of the pieces are the three perpendicular distances d₁, d₂, and d₃.",
+      "By additivity of area, (s/2)(d₁ + d₂ + d₃) = (s/2)H. Cancel the positive factor s/2 to get d₁ + d₂ + d₃ = H.",
+      "The identity extends to the boundary by continuity. There the piece whose base contains the dot has zero height, and at a vertex the distance to the opposite side is H."
+    ]
+  },
+  "timing": {"leadSeconds": 0.12, "draftTailSeconds": 2.45, "cueFrames": 14, "speechMotion": true},
+  "cues": [
+    {"id": "equal-sides", "phrase": "The triangle has"},
+    {"id": "distances", "phrase": "Each colored line measures"},
+    {"id": "slide", "phrase": "Now slide the dot down"},
+    {"id": "question", "phrase": "Does the total get bigger"},
+    {"id": "predict", "phrase": "Or stay the same", "anchor": "last-word"},
+    {"id": "reveal", "phrase": "The total stays fixed", "minPauseBeforeSeconds": 1.7},
+    {"id": "stack", "phrase": "Stack the three lengths"},
+    {"id": "height", "phrase": "the height of the triangle"},
+    {"id": "move-again", "phrase": "Move the dot again"},
+    {"id": "why", "phrase": "Here's why"},
+    {"id": "connect", "phrase": "Connect the dot"},
+    {"id": "little", "phrase": "three little triangles"},
+    {"id": "little-heights", "phrase": "Each colored line is"},
+    {"id": "bases", "phrase": "All three bases"},
+    {"id": "each-area", "phrase": "Half the base times"},
+    {"id": "sum-areas", "phrase": "Add the three areas"},
+    {"id": "big-area", "phrase": "For the whole triangle"},
+    {"id": "cancel", "phrase": "Cancel the shared factor"},
+    {"id": "theorem", "phrase": "This is Viviani's theorem"},
+    {"id": "recap", "phrase": "Same total, wherever"}
+  ],
+  "shots": [
+    {"id": "opening", "cue": "open", "title": "Move the dot.", "pose": "pointing", "direction": "Open on the horizontally centered triangle with three colored perpendiculars and the dot already moving."},
+    {"id": "prediction", "cue": "question", "title": "Bigger, smaller, or the same?", "pose": "curious", "direction": "Freeze the dot as Sigma looks at the viewer and blinks during a silent beat."},
+    {"id": "answer", "cue": "reveal", "title": "The total stays fixed.", "pose": "presenting", "direction": "Shift the triangle slightly left while the three distances stack on the right. Move the dot again and keep the stack's top still."},
+    {"id": "proof", "cue": "why", "title": "Why does it work?", "pose": "pointing", "direction": "Join the dot to each corner. Use the matching fills, perpendiculars, and equal bases to explain area."},
+    {"id": "areas", "cue": "sum-areas", "title": "The areas add up.", "pose": "pointing", "direction": "Compare the sum of the three areas to the whole, then cancel their common factor."},
+    {"id": "closing", "cue": "theorem", "title": "Viviani’s theorem", "pose": "presenting", "direction": "Move the dot one last time and hold the stack and final identity."}
+  ],
+  "chimes": {"stack": 392, "cancel": 523.25},
+  "review": {
+    "samples": [
+      {"name": "Opening diagram", "seconds": 0.07},
+      {"name": "Sigma speaks", "cue": "question", "offsetFrames": 12},
+      {"name": "Prediction hold", "cue": "predict", "offsetFrames": 29},
+      {"name": "Sigma blink", "cue": "predict", "offsetFrames": 38},
+      {"name": "Eyes reopen", "cue": "predict", "offsetFrames": 47},
+      {"name": "Stacking pan", "cue": "stack", "offsetFrames": 11},
+      {"name": "Fixed height", "cue": "height", "offsetFrames": 26},
+      {"name": "Second dot position", "cue": "move-again", "offsetFrames": 42},
+      {"name": "Area partition", "cue": "little-heights", "offsetFrames": 22},
+      {"name": "Equal bases", "cue": "bases", "offsetFrames": 26},
+      {"name": "Whole area", "cue": "big-area", "offsetFrames": 30},
+      {"name": "Shared factor", "cue": "cancel", "offsetFrames": 9},
+      {"name": "Cancellation", "cue": "cancel", "offsetFrames": 50},
+      {"name": "Closing identity", "framesFromEnd": 3}
+    ],
+    "minimumHold": {"cue": "recap", "seconds": 2.5, "settleFrames": 50},
+    "checker": "review_math.py"
+  }
+}

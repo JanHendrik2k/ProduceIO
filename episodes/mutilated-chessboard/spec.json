@@ -1,0 +1,82 @@
+{
+  "$schema": "../../schemas/episode.schema.json",
+  "schemaVersion": 1,
+  "id": "mutilated-chessboard",
+  "title": "Can You Tile This Chessboard?",
+  "pipeline": "manim-remotion",
+  "format": {"width": 1080, "height": 1920, "fps": 30, "minSeconds": 60, "maxSeconds": 120},
+  "script": "narration.txt",
+  "captionPhrases": "captions.txt",
+  "voice": "daniel",
+  "character": "sigma",
+  "manim": {"source": "manim/chessboard.py", "scene": "ChessboardProof", "width": 900, "height": 820},
+  "board": "remotion/Diagram.tsx",
+  "layout": "remotion/Layout.tsx",
+  "math": {
+    "statement": "An 8 × 8 chessboard with diagonally opposite corners removed cannot be covered by 31 dominoes. If the two removed corners are at the ends of the same row, the board can be covered by 31 dominoes.",
+    "assumptions": [
+      "Each domino covers two whole squares that share an edge and is placed along a row or column.",
+      "A tiling covers every remaining square exactly once."
+    ],
+    "reasoning": [
+      "Color the board gold and blue according to the parity of the row plus column. Each row has four squares of each color, and any horizontal or vertical step changes the color.",
+      "With zero-based coordinates, the diagonally opposite corners (0,0) and (7,7) both have even parity. Removing them leaves 30 gold and 32 blue squares. The other diagonal also joins two corners of the same color.",
+      "Each domino covers one gold and one blue square in either orientation, so 31 dominoes would require 31 squares of each color. Equivalently, at most 30 dominoes can fit, leaving at least two blue squares uncovered.",
+      "For the comparison, restore (7,7) and remove (0,7) instead. Pair the six contiguous cells of the top row into three horizontal dominoes, and pair each of the seven intact rows into four horizontal dominoes. These 31 dominoes tile the remaining board."
+    ]
+  },
+  "timing": {"leadSeconds": 0.15, "draftTailSeconds": 1.35, "cueFrames": 15, "speechMotion": true},
+  "cues": [
+    {"id": "remove", "phrase": "remove two opposite corners"},
+    {"id": "question", "phrase": "Can thirty-one dominoes"},
+    {"id": "count", "phrase": "Sixty-two squares"},
+    {"id": "try-tiles", "phrase": "Try laying the tiles"},
+    {"id": "turn-try", "phrase": "then turning one"},
+    {"id": "predict", "phrase": "Does a different arrangement"},
+    {"id": "reveal", "phrase": "Here's the clue", "minPauseBeforeSeconds": 1.35},
+    {"id": "corners", "phrase": "Look at the missing corners"},
+    {"id": "across", "phrase": "Lay it across a row"},
+    {"id": "gold-square", "phrase": "covers one gold square"},
+    {"id": "blue-square", "phrase": "and one blue square"},
+    {"id": "down", "phrase": "Turn it down a column"},
+    {"id": "one-each", "phrase": "Every domino uses"},
+    {"id": "full-count", "phrase": "A full board"},
+    {"id": "subtract", "phrase": "We took away two gold squares"},
+    {"id": "pair", "phrase": "Pair each gold with a blue"},
+    {"id": "leftover", "phrase": "At least two blue squares"},
+    {"id": "switch", "phrase": "But move one cut"},
+    {"id": "different", "phrase": "Now the missing corners"},
+    {"id": "tile", "phrase": "Tile each row"},
+    {"id": "close", "phrase": "Same number of squares"}
+  ],
+  "shots": [
+    {"id": "setup", "cue": "open", "title": "Can you tile this chessboard?", "pose": "curious", "direction": "Introduce a neutral 8 × 8 board. Lift away the diagonal corners and let Sigma ask the viewer to predict."},
+    {"id": "attempt", "cue": "count", "title": "Can you tile this chessboard?", "pose": "pointing", "direction": "Show the tempting area count, then place three horizontal tiles and turn a fourth along the edge."},
+    {"id": "coloring", "cue": "reveal", "title": "Watch the colors", "pose": "presenting", "direction": "Clear the tiles and reveal gold and blue squares. Mark both missing corners with gold outlines."},
+    {"id": "invariant", "cue": "across", "title": "What does one tile cover?", "pose": "pointing", "direction": "Test a transparent domino horizontally and vertically. Sigma tracks the demonstration."},
+    {"id": "imbalance", "cue": "full-count", "title": "Count each color", "pose": "pointing", "direction": "Restore the full board for the count, remove the gold corners again and match 30 gold-blue pairs to expose two unmatched blue cells."},
+    {"id": "comparison", "cue": "switch", "title": "Move one cut", "pose": "presenting", "direction": "Move the bottom-right hole to the top-right corner, then reveal a complete horizontal tiling row by row."},
+    {"id": "payoff", "cue": "close", "title": "Same area, different result", "pose": "presenting", "direction": "Compare both 62-square boards side by side, with the false and true tilings visually distinct."}
+  ],
+  "review": {
+    "samples": [
+      {"name": "Opening board", "seconds": 0.15},
+      {"name": "Opposite corners removed", "cue": "count", "offsetFrames": 12},
+      {"name": "Viewer prediction", "cue": "predict", "offsetFrames": 30},
+      {"name": "Sigma blinks", "cue": "reveal", "offsetFrames": -15},
+      {"name": "Eyes reopened", "cue": "reveal", "offsetFrames": -6},
+      {"name": "Sigma speaks", "cue": "reveal", "offsetFrames": 14},
+      {"name": "Same-color holes", "cue": "corners", "offsetFrames": 22},
+      {"name": "Horizontal domino", "cue": "across", "offsetFrames": 30},
+      {"name": "Vertical domino", "cue": "down", "offsetFrames": 30},
+      {"name": "Full color count", "cue": "full-count", "offsetFrames": 24},
+      {"name": "Unequal color counts", "cue": "subtract", "offsetFrames": 30},
+      {"name": "Two uncovered blue squares", "cue": "leftover", "offsetFrames": 25},
+      {"name": "Adjacent corners removed", "cue": "different", "offsetFrames": 19},
+      {"name": "Complete tiling", "cue": "close", "offsetFrames": -8},
+      {"name": "Final comparison", "framesFromEnd": 3}
+    ],
+    "minimumHold": {"cue": "close", "seconds": 2.4, "settleFrames": 24},
+    "checker": "review_math.py"
+  }
+}

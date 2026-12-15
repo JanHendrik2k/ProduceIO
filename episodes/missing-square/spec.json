@@ -1,0 +1,83 @@
+{
+  "$schema": "../../schemas/episode.schema.json",
+  "schemaVersion": 1,
+  "id": "missing-square",
+  "title": "Where Did the Extra Square Come From?",
+  "pipeline": "manim-remotion",
+  "format": {"width": 1080, "height": 1920, "fps": 30, "minSeconds": 60, "maxSeconds": 120},
+  "script": "narration.txt",
+  "captionPhrases": "captions.txt",
+  "socialCaption": "post-caption.txt",
+  "voice": "daniel",
+  "character": "sigma",
+  "manim": {"source": "manim/dissection.py", "scene": "MissingSquare", "width": 900, "height": 820},
+  "board": "remotion/Diagram.tsx",
+  "layout": "remotion/Layout.tsx",
+  "math": {
+    "statement": "The four-piece missing square puzzle has two different outer outlines. The second encloses one additional square unit while the area of the four pieces stays 32 square units.",
+    "assumptions": [
+      "Grid cells are unit squares. The four pieces are rigid and translated without overlap in each settled layout.",
+      "The right triangles have (run, rise) pairs (8, 3) and (5, 2). The stepped pieces occupy 8 and 7 grid cells."
+    ],
+    "reasoning": [
+      "In arrangement A the diagonal joins (0,0) to (8,3) to (13,5). In arrangement B it joins (0,0) to (5,2) to (13,5). The slopes 3/8 and 2/5 differ, so the shared corner positions do not make the two outlines identical.",
+      "In A the triangles leave the rectangle [8,13] × [0,3], with area 5 × 3 = 15. The stepped pieces exactly cover it.",
+      "In B the triangles leave [5,13] × [0,2], with area 8 × 2 = 16. The same stepped pieces cover 15 cells, leaving the cell [10,11] × [0,1] empty.",
+      "The triangles have areas 12 and 5, so the outer outlines have areas 32 and 33 even though each uses the same 32 square units of material."
+    ]
+  },
+  "timing": {"leadSeconds": 0.17, "draftTailSeconds": 2, "cueFrames": 12, "speechMotion": true},
+  "cues": [
+    {"id": "slide", "phrase": "Now slide each piece"},
+    {"id": "size", "phrase": "Still thirteen squares wide"},
+    {"id": "hole", "phrase": "But now there's a hole"},
+    {"id": "question", "phrase": "Where did that extra square"},
+    {"id": "follow-think", "phrase": "square come from?", "anchor": "last-word", "offsetSeconds": 0.9},
+    {"id": "edge", "phrase": "Look at the long edge", "minPauseBeforeSeconds": 2.6},
+    {"id": "coral", "phrase": "The coral piece climbs"},
+    {"id": "coral-run", "phrase": "as it goes eight across"},
+    {"id": "blue", "phrase": "The blue piece climbs"},
+    {"id": "blue-run", "phrase": "as it goes five across"},
+    {"id": "steeper", "phrase": "The blue one is"},
+    {"id": "bend", "phrase": "Put their edges end to end"},
+    {"id": "reverse", "phrase": "Swapping their order"},
+    {"id": "count", "phrase": "Here's where you can count"},
+    {"id": "first", "phrase": "In the first layout"},
+    {"id": "fifteen", "phrase": "That's fifteen squares"},
+    {"id": "second", "phrase": "After the swap"},
+    {"id": "sixteen", "phrase": "That's sixteen"},
+    {"id": "fill", "phrase": "The yellow and purple"},
+    {"id": "empty", "phrase": "so one square"},
+    {"id": "conclude", "phrase": "The same pieces"},
+    {"id": "follow-outro", "phrase": "Follow for more!", "minPauseBeforeSeconds": 1.4}
+  ],
+  "shots": [
+    {"id": "opening", "cue": "open", "title": "Four pieces fill the outline", "pose": "curious", "direction": "Show the complete layout on a dark unit grid from the first frame."},
+    {"id": "shuffle", "cue": "slide", "title": "Slide the four pieces", "pose": "pointing", "direction": "Translate each rigid piece on a distinct track and land in the second layout at the original scale."},
+    {"id": "prediction", "cue": "question", "title": "Where did the extra square come from?", "pose": "curious", "direction": "Hold on the mint-outlined empty cell while Sigma looks at the viewer and the first Follow pop plays."},
+    {"id": "slopes", "cue": "edge", "title": "Compare both slopes", "pose": "pointing", "direction": "Spotlight the sloping edges, then isolate and dimension the original coral and blue triangles."},
+    {"id": "outline", "cue": "bend", "title": "The long edge bends", "pose": "pointing", "direction": "Pair the colored edges in both orders, with the vertical deviation from a straight dashed reference magnified and labeled."},
+    {"id": "count-area", "cue": "count", "title": "Count the open spaces", "pose": "pointing", "direction": "Fade the stepped pieces out and compare the five-by-three and eight-by-two rectangular pockets."},
+    {"id": "solution", "cue": "empty", "title": "One square stays empty", "pose": "presenting", "direction": "Put the yellow and purple pieces back, highlight the one-cell gap and hold the numerical difference."},
+    {"id": "outro", "cue": "follow-outro", "title": "Follow for more", "pose": "presenting", "direction": "Clear the proof and center and enlarge Sigma, who lip-syncs the final line beside the second Follow pop."}
+  ],
+  "chimes": {"follow-think": 987.77, "follow-outro": 987.77},
+  "review": {
+    "checker": "review_math.py",
+    "samples": [
+      {"name": "Opening", "seconds": 0.35},
+      {"name": "Piece shuffle", "cue": "slide", "offsetFrames": 28},
+      {"name": "One-cell hole", "cue": "hole", "offsetFrames": 25},
+      {"name": "Guess + Follow", "cue": "follow-think", "offsetFrames": 8},
+      {"name": "Coral slope", "cue": "coral-run", "offsetFrames": 27},
+      {"name": "Blue slope", "cue": "blue-run", "offsetFrames": 27},
+      {"name": "First bend", "cue": "bend", "offsetFrames": 46},
+      {"name": "Opposite bends", "cue": "reverse", "offsetFrames": 30},
+      {"name": "15-cell pocket", "cue": "fifteen", "offsetFrames": 17},
+      {"name": "16-cell pocket", "cue": "sixteen", "offsetFrames": 16},
+      {"name": "Empty cell", "cue": "empty", "offsetFrames": 22},
+      {"name": "Sigma + Follow", "cue": "follow-outro", "offsetFrames": 14},
+      {"name": "Closing hold", "framesFromEnd": 5}
+    ]
+  }
+}

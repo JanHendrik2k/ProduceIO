@@ -1,0 +1,139 @@
+.party-episode {
+  /* Match the Manim backdrop after its video color conversion. */
+  --party-ink: #091221;
+  --party-paper: #f2f5fc;
+  --party-muted: #9caccb;
+  --party-mint: #7de9c0;
+  --party-gold: #ffc873;
+  background: var(--party-ink);
+  color: var(--party-paper);
+  font-family: 'Inter Display', sans-serif;
+}
+
+.party-brand {
+  position: absolute;
+  top: 125px;
+  width: 100%;
+  text-align: center;
+  color: var(--party-muted);
+  font-size: 29px;
+  font-weight: 700;
+  letter-spacing: .045em;
+}
+
+.party-heading {
+  position: absolute;
+  top: 185px;
+  left: 95px;
+  right: 95px;
+  height: 160px;
+  align-content: center;
+  font-size: 79px;
+  font-weight: 800;
+  line-height: .98;
+  letter-spacing: -.046em;
+  text-align: center;
+}
+
+.party-mint { color: var(--party-mint); }
+.party-gold { color: var(--party-gold); }
+
+.party-sigma {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  aspect-ratio: 160 / 180;
+}
+
+.party-diagram {
+  position: absolute;
+  left: 90px;
+  top: 555px;
+  width: 900px;
+  height: 760px;
+}
+
+.party-readout {
+  position: absolute;
+  top: 1240px;
+  left: 90px;
+  right: 90px;
+  min-height: 105px;
+  align-content: center;
+  text-align: center;
+  color: var(--party-paper);
+  font-size: 45px;
+  font-weight: 700;
+  line-height: 1.14;
+  letter-spacing: -.025em;
+}
+
+.party-hook-key {
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  color: var(--party-muted);
+  font-size: 39px;
+}
+
+.party-corner-note {
+  position: absolute;
+  top: 1147px;
+  left: 90px;
+  right: 90px;
+  color: var(--party-muted);
+  font-size: 38px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.party-key {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  white-space: nowrap;
+}
+
+.party-solid, .party-dash {
+  display: block;
+  width: 48px;
+  border-top: 5px solid currentColor;
+  border-radius: 4px;
+}
+
+.party-dash { border-top-style: dashed; }
+
+.party-key-row, .party-verdict {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 48px;
+}
+
+.party-key-paired {
+  display: grid;
+  margin-inline: 40px;
+  grid-template-columns: 1fr 1fr;
+  justify-items: center;
+}
+
+.party-verdict { color: var(--party-muted); }
+
+.party-captions {
+  position: absolute;
+  top: 1436px;
+  left: 50%;
+  transform: translateX(-50%);
+  min-height: 130px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--party-paper);
+  font-weight: 700;
+  line-height: 1.09;
+  white-space: pre;
+  text-align: center;
+}
+
+.party-captions .active-word { color: var(--party-mint); }

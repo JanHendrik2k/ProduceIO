@@ -1,0 +1,17 @@
+There are twenty-three people in this room. What are the odds that at least two share a birthday?
+
+Think of a day on the calendar. There are hundreds to choose from and only twenty-three people. Would you bet on a match?
+
+It's just over fifty percent. Watch how fast the possibilities pile up.
+
+One person has twenty-two people to compare with. But keep going. Every pair gets a chance to match. That's two hundred fifty-three pairs in this room.
+
+To find the exact odds, let's count the chance that everyone gets a different day. Imagine each birthday is picked independently from the same three hundred sixty-five equally likely days.
+
+The first person can land anywhere. The second has three hundred sixty-four free days. If both birthdays are different, the third has three hundred sixty-three.
+
+By person twenty-three, twenty-two days are taken. Multiply the chances of picking a free day at every step. That gives about forty-nine point three percent with no match.
+
+Everything else has a match. That's fifty point seven percent. In a room of twenty-three, a shared birthday is already more likely than a room full of different ones.
+
+Follow for more!

@@ -1,0 +1,73 @@
+{
+  "$schema": "../../schemas/episode.schema.json",
+  "schemaVersion": 1,
+  "id": "marble-space-program",
+  "title": "This Marble Wants to Go to Space",
+  "pipeline": "manim-remotion",
+  "voice": "daniel",
+  "character": "sigma",
+  "format": {"width": 1080, "height": 1920, "fps": 30, "minSeconds": 21, "maxSeconds": 30},
+  "script": "narration.txt",
+  "soundDesign": "soundtrack.py",
+  "captionPhrases": "captions.txt",
+  "socialCaption": "post-caption.txt",
+  "manim": {"source": "manim/replay.py", "scene": "MarbleReplay", "width": 792, "height": 580},
+  "board": "remotion/Chamber.tsx",
+  "layout": "remotion/Layout.tsx",
+  "math": {
+    "statement": "In the ideal stacked-ball drop, the light ball rebounds to nine times its solo bounce height in the limit of an infinitely large heavy-to-light mass ratio.",
+    "assumptions": [
+      "The balls start from rest and fall vertically through the same distance, reaching speed v. The heavy ball rebounds elastically from the floor just before the elastic ball-to-ball collision. The delay is negligible.",
+      "Ignore drag. Compare rise above each bounce point. Nine is the limiting ratio as M/m approaches infinity. The outer-space scene exaggerates the launch for comedy."
+    ],
+    "reasoning": [
+      "A solo elastic bounce reverses the marble's velocity from −v to +v. Its rise h is v²/(2g).",
+      "Just before the stacked collision, the heavy ball moves upward at +v while the marble moves downward at −v. In the heavy ball's incoming frame the marble approaches at −2v.",
+      "For an elastic one-dimensional collision, relative velocity reverses. As the heavy-to-light mass ratio grows, the heavy ball's speed stays at +v across the collision. The marble's velocity in that frame is then +2v and adding back +v gives +3v in the ground frame.",
+      "The resulting rise is (3v)²/(2g), or 9h. At finite mass ratio the ideal outgoing marble speed is (3M−m)v/(M+m), which approaches 3v from below."
+    ]
+  },
+  "timing": {"leadSeconds": 0.07, "draftTailSeconds": 1.8, "cueFrames": 10, "speechMotion": true},
+  "cues": [
+    {"id": "solo", "phrase": "Solo"},
+    {"id": "stack", "phrase": "Same drop", "minPauseBeforeSeconds": 0.80},
+    {"id": "guess", "phrase": "How high now"},
+    {"id": "follow-mid", "phrase": "Big ball up", "offsetSeconds": -1.75, "minPauseBeforeSeconds": 2.24},
+    {"id": "replay", "phrase": "Marble down", "offsetSeconds": -1.14},
+    {"id": "relative", "phrase": "In the big ball's frame"},
+    {"id": "return", "phrase": "Add the big ball's speed back"},
+    {"id": "launch", "phrase": "Triple launch speed"},
+    {"id": "height", "phrase": "Nine times the height"},
+    {"id": "space", "phrase": "Bro is gone"},
+    {"id": "follow-outro", "phrase": "Follow for more"}
+  ],
+  "shots": [
+    {"id": "hook", "cue": "open", "title": "Can a marble go to space?", "pose": "curious", "direction": "Open on a marble already dropping in a dark launch chamber."},
+    {"id": "control", "cue": "solo", "title": "Marble only", "pose": "pointing", "direction": "The amber marble completes a normal bounce and reaches the 1× height marker."},
+    {"id": "stacked", "cue": "stack", "title": "Add a heavy ball", "pose": "curious", "direction": "Repeat with a much heavier blue ball. Play the drop into a freeze-frame at contact."},
+    {"id": "impact", "cue": "replay", "title": "Impact replay", "pose": "pointing", "direction": "Show both velocity arrows and switch reference frames in the replay."},
+    {"id": "release", "cue": "launch", "title": "Launch", "pose": "presenting", "direction": "Release the freeze and track the marble along a calibrated height ruler."},
+    {"id": "orbit", "cue": "space", "title": "Bro is gone", "pose": "presenting", "direction": "Cut from the measured apex to a deliberately absurd space shot."},
+    {"id": "outro", "cue": "follow-outro", "title": "Follow for more!", "pose": "presenting", "direction": "Center and enlarge Sigma as the Soft Pop lands."}
+  ],
+  "chimes": {"follow-mid": 987.77, "follow-outro": 987.77},
+  "review": {
+    "samples": [
+      {"name": "First frame", "seconds": 0},
+      {"name": "Solo drop", "cue": "solo", "offsetFrames": 12},
+      {"name": "Solo apex", "cue": "solo", "offsetFrames": 43},
+      {"name": "Stacked drop", "cue": "stack", "offsetFrames": 39},
+      {"name": "Floor contact precedes marble contact", "cue": "stack", "offsetFrames": 42},
+      {"name": "First Soft Pop", "cue": "follow-mid", "offsetFrames": 5},
+      {"name": "Ground frame", "cue": "replay", "offsetFrames": 20},
+      {"name": "Relative approach", "cue": "relative", "offsetFrames": 18},
+      {"name": "Relative rebound", "cue": "relative", "offsetFrames": 51},
+      {"name": "Restore ground frame", "cue": "return", "offsetFrames": 30},
+      {"name": "Liftoff", "cue": "launch", "offsetFrames": 11},
+      {"name": "Height comparison", "cue": "height", "offsetFrames": 20},
+      {"name": "Space gag", "cue": "space", "offsetFrames": 13},
+      {"name": "Outro Soft Pop", "cue": "follow-outro", "offsetFrames": 14},
+      {"name": "Final frame", "framesFromEnd": 1}
+    ]
+  }
+}

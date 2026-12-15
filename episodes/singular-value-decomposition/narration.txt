@@ -1,0 +1,11 @@
+This matrix pushes points sideways. The higher the point, the farther it moves. Watch the circle turn into an ellipse. Can you find two arrows that start and finish at right angles?
+
+Start with the longest arrow you can draw from the center of the ellipse. Trace that arrow back to the circle. At its tip, the circle's tangent is at right angles to the arrow.
+
+The matrix carries that tangent to the ellipse. At the farthest point, the tangent is also at right angles to the arrow from the center. So an input arrow parallel to the first tangent lands parallel to the second. There's our pair.
+
+First, line up the two input arrows with the grid. Stretch one and shrink the other. Then turn both arrows into their final positions.
+
+That's singular value decomposition. Read the formula from right to left. The middle matrix holds the two scale factors, called singular values. For other matrices, a turn can include a flip, and a scale can be zero.
+
+Two directions tell you what the whole matrix does. Follow for more!

@@ -1,0 +1,7 @@
+Can a toothpick measure π?
+
+In Buffon’s needle problem, a randomly dropped toothpick crosses a line about 64% of the time when the lines are one toothpick apart. The average crossing count grows with length. A circle one toothpick across is π toothpicks around and crosses a line twice, so one toothpick has a 2/π chance of crossing.
+
+Try it with a sheet of lined paper. Double your throw count and divide by the number of hits to estimate π.
+
+#ScienceVisualized #MathPuzzle #BuffonsNeedle #Probability #Pi

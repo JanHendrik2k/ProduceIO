@@ -1,0 +1,315 @@
+{
+  "$schema": "../../schemas/episode.schema.json",
+  "schemaVersion": 1,
+  "id": "bertrand-paradox",
+  "title": "One Circle, Three Answers",
+  "pipeline": "manim-remotion",
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "minSeconds": 60,
+    "maxSeconds": 90
+  },
+  "voice": "jessica",
+  "character": "mira",
+  "script": "narration.txt",
+  "math": {
+    "statement": "For a random chord of a fixed circle, the probability of exceeding the side length of an inscribed equilateral triangle depends on the sampling rule. The three rules shown give 1/3, 1/2, and 1/4.",
+    "assumptions": [
+      "The circle has radius R > 0. A win is a strict length comparison. Equality at the triangle side has probability zero under all three continuous rules.",
+      "For the rim method the second endpoint is uniform on the circumference. Rotational symmetry allows the first endpoint to be fixed.",
+      "For the radius method, select a direction uniformly and independently of the distance, which is uniform on [0, R]. Through the chosen point draw the perpendicular chord.",
+      "For the disk method, select a midpoint uniformly in area. Almost every midpoint determines a unique chord perpendicular to the radius through it. The center is a measure-zero exception."
+    ],
+    "reasoning": [
+      "A chord of midpoint distance d has length 2√(R² − d²), decreasing in d. The central angle for a triangle side is 120°. Bisect it to get d = R cos 60° = R/2, so the winning criterion is d < R/2.",
+      "With one endpoint pinned at the top, the 120° open arc between the other triangle vertices yields longer chords. The arc ratio is 120°/360° = 1/3.",
+      "With a distance sampled uniformly along a radius, the winning part has length R/2 out of R, giving 1/2.",
+      "With area-uniform midpoints, the winner set has area π(R/2)² out of πR², giving 1/4."
+    ]
+  },
+  "manim": {
+    "source": "manim/geometry.py",
+    "scene": "BertrandGeometry",
+    "width": 960,
+    "height": 890
+  },
+  "board": "remotion/Diagram.tsx",
+  "layout": "remotion/Layout.tsx",
+  "timing": {
+    "leadSeconds": 0.12,
+    "draftTailSeconds": 1,
+    "cueFrames": 14
+  },
+  "cues": [
+    {
+      "id": "draw",
+      "phrase": "Draw a random chord"
+    },
+    {
+      "id": "odds",
+      "phrase": "What are the odds"
+    },
+    {
+      "id": "guess",
+      "phrase": "Make a guess"
+    },
+    {
+      "id": "shortcut",
+      "phrase": "Here's the shortcut"
+    },
+    {
+      "id": "slide",
+      "phrase": "toward the center"
+    },
+    {
+      "id": "angles",
+      "phrase": "The triangle splits"
+    },
+    {
+      "id": "arcs",
+      "phrase": "three arcs of one hundred twenty degrees"
+    },
+    {
+      "id": "bisect",
+      "phrase": "Bisect one angle"
+    },
+    {
+      "id": "cosine",
+      "phrase": "Cosine of sixty"
+    },
+    {
+      "id": "target",
+      "phrase": "winning midpoints"
+    },
+    {
+      "id": "repeat",
+      "phrase": "Try three ways"
+    },
+    {
+      "id": "rim",
+      "phrase": "Pin one endpoint"
+    },
+    {
+      "id": "rim-sweep",
+      "phrase": "uniformly around the rim"
+    },
+    {
+      "id": "rim-arc",
+      "phrase": "Only the arc"
+    },
+    {
+      "id": "third",
+      "phrase": "That's one third",
+      "anchor": "last-word"
+    },
+    {
+      "id": "radius",
+      "phrase": "Now pick a random radius"
+    },
+    {
+      "id": "distance",
+      "phrase": "a uniform distance"
+    },
+    {
+      "id": "right-angle",
+      "phrase": "a right angle to the radius"
+    },
+    {
+      "id": "good-half",
+      "phrase": "Half the possible distances"
+    },
+    {
+      "id": "half",
+      "phrase": "That's one half",
+      "anchor": "last-word"
+    },
+    {
+      "id": "disk",
+      "phrase": "Finally, pick the midpoint"
+    },
+    {
+      "id": "scatter",
+      "phrase": "across the whole disk"
+    },
+    {
+      "id": "area",
+      "phrase": "The target's radius"
+    },
+    {
+      "id": "quarter",
+      "phrase": "its area is one quarter",
+      "anchor": "last-word"
+    },
+    {
+      "id": "compare",
+      "phrase": "Same circle"
+    },
+    {
+      "id": "sampling",
+      "phrase": "because the sampling changes"
+    },
+    {
+      "id": "question",
+      "phrase": "ask what, exactly,"
+    },
+    {
+      "id": "uniform",
+      "phrase": "is uniform",
+      "anchor": "last-word"
+    }
+  ],
+  "shots": [
+    {
+      "id": "hook",
+      "cue": "open",
+      "title": "One circle.\nThree answers.",
+      "pose": "curious",
+      "direction": "Open on one circle and three faint chords. Draw a single chord on the spoken cue."
+    },
+    {
+      "id": "challenge",
+      "cue": "odds",
+      "title": "Would this\nchord win?",
+      "pose": "curious",
+      "direction": "Draw the equal-sided triangle, brighten its reference side, and give the viewer a beat to predict."
+    },
+    {
+      "id": "midpoint",
+      "cue": "shortcut",
+      "title": "Follow the\nmidpoint.",
+      "pose": "pointing",
+      "direction": "Keep the circle stationary. Slide a horizontal chord through the threshold and change its color."
+    },
+    {
+      "id": "geometry",
+      "cue": "angles",
+      "title": "Find the\ncutoff.",
+      "pose": "pointing",
+      "direction": "Trace three equal arcs, then isolate one sector, bisect it, and reveal the half-radius target."
+    },
+    {
+      "id": "rim",
+      "cue": "rim",
+      "title": "Pick an\nendpoint.",
+      "pose": "presenting",
+      "direction": "Pin the top endpoint. Sweep the other point. Highlight the winning 120-degree arc and reveal one third."
+    },
+    {
+      "id": "radius",
+      "cue": "radius",
+      "title": "Pick a\ndistance.",
+      "pose": "pointing",
+      "direction": "Trade the arc for a radius. Show the perpendicular chord and color the inner half of the radius."
+    },
+    {
+      "id": "disk",
+      "cue": "disk",
+      "title": "Pick a\nmidpoint.",
+      "pose": "presenting",
+      "direction": "Fill the disk with uniformly sampled points. Compare the inner disk area to the whole disk."
+    },
+    {
+      "id": "compare",
+      "cue": "compare",
+      "title": "Same circle.\nDifferent odds.",
+      "pose": "presenting",
+      "direction": "Hold the circle and arrange the three answers underneath it, one visual measure per answer."
+    },
+    {
+      "id": "question",
+      "cue": "question",
+      "title": "What exactly\nis uniform?",
+      "pose": "curious",
+      "direction": "Keep the three answers visible for a final beat."
+    }
+  ],
+  "chimes": {
+    "target": 392,
+    "third": 440,
+    "half": 523.25,
+    "quarter": 587.33,
+    "question": 659.25
+  },
+  "review": {
+    "samples": [
+      {
+        "name": "Hook",
+        "cue": "draw",
+        "offsetFrames": 22
+      },
+      {
+        "name": "Prediction",
+        "cue": "guess",
+        "offsetFrames": 13
+      },
+      {
+        "name": "Slide",
+        "cue": "slide",
+        "offsetFrames": 26
+      },
+      {
+        "name": "Three equal arcs",
+        "cue": "arcs",
+        "offsetFrames": 20
+      },
+      {
+        "name": "Bisected angle",
+        "cue": "bisect",
+        "offsetFrames": 18
+      },
+      {
+        "name": "Winning disk",
+        "cue": "target",
+        "offsetFrames": 22
+      },
+      {
+        "name": "Rim",
+        "cue": "rim-arc",
+        "offsetFrames": 20
+      },
+      {
+        "name": "One third",
+        "cue": "third",
+        "offsetFrames": 14
+      },
+      {
+        "name": "Right angle",
+        "cue": "right-angle",
+        "offsetFrames": 20
+      },
+      {
+        "name": "One half",
+        "cue": "half",
+        "offsetFrames": 14
+      },
+      {
+        "name": "Midpoint scatter",
+        "cue": "scatter",
+        "offsetFrames": 27
+      },
+      {
+        "name": "One quarter",
+        "cue": "quarter",
+        "offsetFrames": 14
+      },
+      {
+        "name": "Compare",
+        "cue": "compare",
+        "offsetFrames": 19
+      },
+      {
+        "name": "Final question",
+        "cue": "uniform",
+        "offsetFrames": 13
+      }
+    ],
+    "minimumHold": {
+      "cue": "uniform",
+      "seconds": 2.15,
+      "settleFrames": 0
+    },
+    "checker": "review_math.py"
+  }
+}

@@ -1,0 +1,37 @@
+Thirteen lights sit in a circle.
+Here's the rule.
+Keep light one on,
+switch light two off,
+and repeat clockwise.
+When you come around again,
+skip the lights
+that are already off.
+Which light stays on the longest?
+Start with eight lights,
+and watch what happens.
+The first lap switches off
+every even number.
+Four lights are left.
+And because the lap ends
+with a switch off,
+the next count starts
+on light one again.
+The same thing happens
+when four become two,
+and when two become one.
+So if you can keep halving
+all the way to one,
+the first light in the count wins.
+Back to thirteen.
+To get down to eight,
+switch off five lights.
+That's two, four, six, eight, and ten.
+So the next light we keep is eleven.
+Close up the gaps
+and start the count there.
+It's the same eight-light game,
+with eleven in the first spot.
+And that's why eleven
+is the last light on.
+This is the Josephus problem.
+Follow for more!

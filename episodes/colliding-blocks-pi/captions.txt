@@ -1,0 +1,47 @@
+How many times
+will these blocks collide?
+Count every hit,
+even the wall.
+With equal masses,
+we get three.
+Make the right block
+a hundred times as heavy,
+and we get thirty-one.
+A million times as heavy?
+Three thousand one hundred forty-one.
+Where did pi come from?
+Track both positions
+with one dot.
+Set both coordinates to zero
+when the blocks meet at the wall.
+Stretch each axis
+by the square root
+of its block's mass.
+The wall and the block contact
+become the two sides of a wedge.
+That stretch makes the dot bounce
+like light in a mirror.
+Energy keeps its speed fixed.
+At each hit,
+the motion along the mirror
+stays the same, and
+the perpendicular part reverses.
+Now flip the wedge
+at each bounce.
+The zigzag becomes
+one straight line.
+Each collision crosses
+one more ray.
+The line heads in and then out,
+sweeping half a turn:
+pi radians.
+The wedge angle
+is the arctangent
+of the square root
+of the small mass over the big mass.
+At a million to one,
+that's almost one thousandth
+of a radian.
+Count the rays strictly before pi,
+and there's our
+three thousand one hundred forty-one.

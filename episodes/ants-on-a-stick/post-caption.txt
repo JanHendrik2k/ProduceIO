@@ -1,0 +1,3 @@
+100 ants walk along a 1-meter stick at 1 cm/s and bounce off each other whenever they collide. How long until every ant falls off? At most 100 seconds—because when two identical ants collide, swapping their identities lets each path glide straight across without ever turning around.
+
+#ScienceVisualized #MathPuzzle #Logic #PhysicsPuzzle

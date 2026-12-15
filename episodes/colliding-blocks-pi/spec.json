@@ -1,0 +1,91 @@
+{
+  "$schema": "../../schemas/episode.schema.json",
+  "schemaVersion": 1,
+  "id": "colliding-blocks-pi",
+  "title": "Why Colliding Blocks Calculate π",
+  "pipeline": "manim-remotion",
+  "format": {"width": 1080, "height": 1920, "fps": 30, "minSeconds": 60, "maxSeconds": 90},
+  "script": "narration.txt",
+  "captionPhrases": "captions.txt",
+  "voice": "daniel",
+  "character": "sigma",
+  "manim": {"source": "manim/collisions.py", "scene": "CollidingBlocks", "width": 936, "height": 842},
+  "board": "remotion/Diagram.tsx",
+  "layout": "remotion/Layout.tsx",
+  "math": {
+    "statement": "The number of wall or block collisions is the largest integer N with Nθ < π, where θ = arctan(√(m/M)). For M:m of 1:1, 100:1, 10,000:1, 1,000,000:1, and 100,000,000:1, the counts are 3, 31, 314, 3,141, and 31,415.",
+    "assumptions": [
+      "The wall and the blocks lie in one dimension, the surface is frictionless, and every collision is perfectly elastic.",
+      "The small block of mass m starts at rest with positive clearance from the wall. The separated block of mass M starts to its right and moves toward it.",
+      "For blocks with finite width, measure y from the wall to the small block's left face and x from the wall to the large block's left face minus the small block's width. Thus 0 ≤ y ≤ x."
+    ],
+    "reasoning": [
+      "Scale the positions to X = √M x and Y = √m y. The allowed region is the wedge between Y = 0 and Y = √(m/M) X. Its lower side is wall contact and its upper side is block contact.",
+      "The squared speed X′² + Y′² equals twice the kinetic energy. Wall contact negates Y′ and leaves X′ unchanged. On block contact the momentum √M X′ + √m Y′ fixes the projection of velocity onto the upper side, whose tangent is proportional to (√M, √m). Energy fixes the magnitude of the normal component, and the trajectory must leave the side, so the normal component reverses.",
+      "Reflect the wedge across each successive side to unfold the path. The initial horizontal leftward line has Y > 0. It intersects exactly the rays kθ with 0 < kθ < π. A ray at exactly π is parallel to the path, which accounts for the strict inequality and the equal-mass count of three.",
+      "For the five displayed ratios evaluate N = ceil(π/θ) − 1 and compare with the leading digits of π. In general θ approaches √(m/M) for small ratios m/M. The approximation alone does not prove digit agreement for every power of 100.",
+      "The unfolding proof follows Gregory Galperin's Playing pool with π (2003), DOI 10.1070/RD2003v008n04ABEH000252."
+    ]
+  },
+  "timing": {"leadSeconds": 0.16, "draftTailSeconds": 2.25, "cueFrames": 14, "speechMotion": true},
+  "cues": [
+    {"id": "count", "phrase": "Count every hit"},
+    {"id": "equal", "phrase": "we get three", "anchor": "last-word"},
+    {"id": "hundred", "phrase": "Make the right block"},
+    {"id": "thirty-one", "phrase": "we get thirty-one", "anchor": "last-word"},
+    {"id": "million", "phrase": "A million times"},
+    {"id": "pi-question", "phrase": "Where did pi come from"},
+    {"id": "track", "phrase": "Track both positions"},
+    {"id": "zero", "phrase": "Set both coordinates"},
+    {"id": "stretch", "phrase": "Stretch each axis"},
+    {"id": "wedge", "phrase": "The wall and the block contact"},
+    {"id": "mirror", "phrase": "like light in a mirror"},
+    {"id": "energy", "phrase": "Energy keeps its speed fixed"},
+    {"id": "parallel", "phrase": "At each hit"},
+    {"id": "normal", "phrase": "the perpendicular part reverses"},
+    {"id": "unfold", "phrase": "Now flip the wedge"},
+    {"id": "straight", "phrase": "one straight line"},
+    {"id": "rays", "phrase": "Each collision crosses"},
+    {"id": "half-turn", "phrase": "half a turn"},
+    {"id": "angle", "phrase": "The wedge angle"},
+    {"id": "milli", "phrase": "At a million to one"},
+    {"id": "strict", "phrase": "Count the rays strictly before pi"},
+    {"id": "result", "phrase": "there's our three thousand"}
+  ],
+  "shots": [
+    {"id": "blocks", "cue": "open", "title": "How many collisions?", "pose": "curious", "direction": "Count three physical impacts, then increase the mass. Show the first wall approach, contact, and rebound at each ratio before compressing the subsequent burst."},
+    {"id": "positions", "cue": "track", "title": "Two blocks, one dot", "pose": "pointing", "direction": "Link the two colored blocks to the axes, then stretch the horizontal axis in a readable 9:1 example."},
+    {"id": "reflection", "cue": "wedge", "title": "A wedge of mirrors", "pose": "pointing", "direction": "Color the contact lines and isolate the velocity components in an inset diagram of a block collision."},
+    {"id": "unfold", "cue": "unfold", "title": "Unfold the bounces", "pose": "presenting", "direction": "Open mirrored wedges into a fan, trace the straight path, and connect the crossings to a semicircle."},
+    {"id": "angle", "cue": "angle", "title": "How thin is the wedge?", "pose": "pointing", "direction": "Read the slope from the mass-scaled coordinates and magnify the very narrow million-to-one angle."},
+    {"id": "result", "cue": "result", "title": "The digits of π", "pose": "presenting", "direction": "Land on the five checked ratios and collision counts, highlighting the million-to-one example."}
+  ],
+  "chimes": {"pi-question": 392, "straight": 523.25, "result": 659.25},
+  "review": {
+    "samples": [
+      {"name": "Opening rail", "seconds": 0.03},
+      {"name": "Sigma speaks", "seconds": 0.3},
+      {"name": "Equal masses", "cue": "equal", "offsetFrames": 7},
+      {"name": "100:1 approach", "cue": "hundred", "offsetFrames": 38},
+      {"name": "100:1 contact", "cue": "hundred", "offsetFrames": 42},
+      {"name": "100:1 rebound", "cue": "hundred", "offsetFrames": 46},
+      {"name": "Faster count", "cue": "thirty-one", "offsetFrames": 7},
+      {"name": "1M:1 approach", "cue": "million", "offsetFrames": 38},
+      {"name": "1M:1 contact", "cue": "million", "offsetFrames": 42},
+      {"name": "1M:1 rebound", "cue": "million", "offsetFrames": 46},
+      {"name": "Million to one", "cue": "pi-question", "offsetFrames": 15},
+      {"name": "Sigma blinks", "cue": "pi-question", "offsetFrames": 22},
+      {"name": "Eyes reopened", "cue": "pi-question", "offsetFrames": 29},
+      {"name": "Position axes", "cue": "zero", "offsetFrames": 25},
+      {"name": "Contact wedge", "cue": "mirror", "offsetFrames": 12},
+      {"name": "Velocity reflection", "cue": "normal", "offsetFrames": 18},
+      {"name": "Straight path", "cue": "rays", "offsetFrames": 12},
+      {"name": "Half turn", "cue": "half-turn", "offsetFrames": 35},
+      {"name": "Narrow angle", "cue": "milli", "offsetFrames": 25},
+      {"name": "Strict count", "cue": "strict", "offsetFrames": 24},
+      {"name": "All five counts", "framesFromEnd": 3}
+    ],
+    "minimumHold": {"cue": "result", "seconds": 3.2, "settleFrames": 15},
+    "checker": "review_math.py"
+  }
+}

@@ -1,0 +1,152 @@
+.coin-episode {
+  /* Match the #0a0d12 Manim canvas after decoding the proof clip. */
+  --ink: #060b10;
+  --white: #f4f7fc;
+  --muted: #9eacbf;
+  --blue: #78caff;
+  --gold: #ffd17a;
+  --mint: #a2e8cd;
+  background: var(--ink);
+  color: var(--white);
+  font-family: 'Inter Display', sans-serif;
+}
+
+.coin-brand {
+  position: absolute;
+  top: 155px;
+  width: 100%;
+  color: var(--muted);
+  font-weight: 700;
+  font-size: 25px;
+  line-height: 30px;
+  text-align: center;
+  letter-spacing: .11em;
+}
+
+.coin-heading {
+  position: absolute;
+  top: 221px;
+  left: 80px;
+  width: 920px;
+  font-weight: 800;
+  font-size: 84px;
+  line-height: .96;
+  text-align: center;
+  letter-spacing: -.045em;
+}
+
+.coin-diagram {
+  position: absolute;
+  left: 80px;
+  top: 513px;
+  width: 920px;
+  height: 820px;
+}
+
+.coin-narrator {
+  position: absolute;
+  width: 222px;
+  aspect-ratio: 160 / 180;
+}
+
+.coin-color-blue {color: var(--blue);}
+.coin-color-gold {color: var(--gold);}
+.coin-color-mint {color: var(--mint);}
+
+.coin-opening-labels {
+  position: absolute;
+  left: 304px;
+  top: 1081px;
+  display: grid;
+  width: 472px;
+  grid-template-columns: 1fr 1fr;
+  color: var(--muted);
+  font-size: 31px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.coin-readout {
+  position: absolute;
+  top: 1306px;
+  left: 540px;
+  width: max-content;
+  transform: translateX(-50%);
+  text-align: center;
+}
+
+.coin-count {
+  display: grid;
+  grid-template-columns: 176px 1px 176px;
+  align-items: center;
+  gap: 22px;
+}
+
+.coin-count-divider {
+  height: 76px;
+  background: #334256;
+}
+
+.coin-number {
+  font-size: 73px;
+  font-weight: 800;
+  line-height: 84px;
+  font-variant-numeric: tabular-nums;
+}
+
+.coin-unit {
+  color: var(--muted);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 36px;
+}
+
+.coin-notes,
+.coin-legend {
+  top: 1331px;
+  font-size: 41px;
+  font-weight: 700;
+  line-height: 55px;
+}
+
+.coin-legend {
+  display: grid;
+  grid-template-columns: 212px 58px 212px;
+  align-items: center;
+}
+
+.coin-rim-equals,
+.coin-operator {
+  color: var(--muted);
+}
+
+.coin-total {
+  display: grid;
+  grid-template-columns: 200px 60px 200px 60px 200px;
+  align-items: start;
+}
+
+.coin-operator {
+  font-size: 49px;
+  font-weight: 500;
+  line-height: 84px;
+}
+
+.coin-captions {
+  position: absolute;
+  top: 1485px;
+  left: 540px;
+  display: flex;
+  min-height: 130px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transform: translateX(-50%);
+  color: var(--white);
+  font-weight: 700;
+  line-height: 1.08;
+  text-align: center;
+  white-space: pre;
+}
+
+.coin-captions .active-word {color: var(--mint);}

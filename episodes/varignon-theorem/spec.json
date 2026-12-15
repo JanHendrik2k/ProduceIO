@@ -1,0 +1,88 @@
+{
+  "$schema": "../../schemas/episode.schema.json",
+  "schemaVersion": 1,
+  "id": "varignon-theorem",
+  "title": "This Shape Is Always Half",
+  "pipeline": "manim-remotion",
+  "format": {"width": 1080, "height": 1920, "fps": 30, "minSeconds": 60, "maxSeconds": 120},
+  "script": "narration.txt",
+  "captionPhrases": "captions.txt",
+  "socialCaption": "post-caption.txt",
+  "voice": "daniel",
+  "character": "sigma",
+  "manim": {"source": "manim/geometry.py", "scene": "MidpointProof", "width": 900, "height": 790},
+  "board": "remotion/Diagram.tsx",
+  "layout": "remotion/Layout.tsx",
+  "math": {
+    "statement": "Joining the side midpoints of a convex quadrilateral in order creates a parallelogram of exactly half the original area.",
+    "assumptions": [
+      "The outer polygon ABCD is a strictly convex quadrilateral in cyclic order, so each diagonal divides its full area into two positive-area triangles."
+    ],
+    "reasoning": [
+      "In each triangle formed by diagonal AC, join the midpoints of the two sides that meet at B or D. The new edge is parallel to AC and half its length because it is the image of AC under a scale factor of one half about that corner.",
+      "The same construction with diagonal BD makes the remaining pair of opposite midpoint edges parallel and equal. The midpoint figure is therefore a parallelogram.",
+      "The three midsegments of a triangle divide it into four congruent triangles. Each of the B and D corner pieces is one quarter of its parent triangle. The AC split makes those two parent triangles cover the whole quadrilateral, so the B and D corners total a quarter of the whole.",
+      "Using the BD split gives the same area result for the A and C corners. The four corner triangles and the midpoint parallelogram partition the outer quadrilateral, leaving one half of the whole for the middle."
+    ]
+  },
+  "timing": {"leadSeconds": 0.16, "draftTailSeconds": 1.2, "cueFrames": 14, "speechMotion": true},
+  "cues": [
+    {"id": "midpoints", "phrase": "Mark the midpoint"},
+    {"id": "connect", "phrase": "connect the dots"},
+    {"id": "predict", "phrase": "How much of the original shape"},
+    {"id": "half", "phrase": "Exactly half. Here's why", "minPauseBeforeSeconds": 1.25},
+    {"id": "first-diagonal", "phrase": "Draw the first diagonal"},
+    {"id": "top-triangle", "phrase": "Look at the top one"},
+    {"id": "shrink", "phrase": "Going halfway"},
+    {"id": "scale-triangle", "phrase": "shrinks the triangle"},
+    {"id": "short-edge", "phrase": "The short edge"},
+    {"id": "matching-edge", "phrase": "So does the matching edge"},
+    {"id": "second-diagonal", "phrase": "Draw the other diagonal"},
+    {"id": "parallel-pairs", "phrase": "a second pair"},
+    {"id": "first-quarter", "phrase": "With the first diagonal"},
+    {"id": "four-pieces", "phrase": "each big triangle splits"},
+    {"id": "yellow-corners", "phrase": "One piece from each"},
+    {"id": "yellow-total", "phrase": "a quarter of the whole shape"},
+    {"id": "second-quarter", "phrase": "Switch diagonals"},
+    {"id": "blue-corners", "phrase": "The two blue corners"},
+    {"id": "blue-total", "phrase": "another quarter"},
+    {"id": "subtract", "phrase": "Take away both quarters"},
+    {"id": "middle-left", "phrase": "exactly half is left"},
+    {"id": "drag", "phrase": "Drag a corner"},
+    {"id": "theorem", "phrase": "That's Varignon's theorem"}
+  ],
+  "shots": [
+    {"id": "outline", "cue": "open", "title": "Can you make exactly half?", "pose": "curious", "direction": "Show the crooked outline immediately. Sigma looks at the viewer and then down to the shape."},
+    {"id": "plot", "cue": "midpoints", "title": "Mark the midpoints", "pose": "pointing", "direction": "Place a dot halfway along each of the four sides. Sigma looks from dot to dot."},
+    {"id": "join", "cue": "connect", "title": "Join the dots", "pose": "pointing", "direction": "Connect the dots in order and lightly shade the inner shape mint."},
+    {"id": "ask", "cue": "predict", "title": "How much is in the middle?", "pose": "curious", "direction": "Hold the shape for the guess. Sigma looks out and blinks during the quiet beat."},
+    {"id": "reveal", "cue": "half", "title": "Exactly half", "pose": "presenting", "direction": "Let the mint middle brighten as Sigma perks up."},
+    {"id": "split-ac", "cue": "first-diagonal", "title": "Draw a diagonal", "pose": "pointing", "direction": "Draw the yellow diagonal between opposite vertices and reveal the two parent triangles."},
+    {"id": "scale", "cue": "shrink", "title": "Half the width and height", "pose": "pointing", "direction": "Scale the upper triangle toward its corner. Follow its moving base as it lands on the midpoint segment parallel to the diagonal."},
+    {"id": "split-bd", "cue": "second-diagonal", "title": "Two pairs of parallel sides", "pose": "presenting", "direction": "Switch to the blue diagonal and link it visually to the other two opposite midpoint edges."},
+    {"id": "yellow-corners", "cue": "first-quarter", "title": "The yellow corners", "pose": "pointing", "direction": "Tile each triangle in the first split with four congruent pieces. Highlight one yellow corner piece in each triangle."},
+    {"id": "blue-corners", "cue": "second-quarter", "title": "The blue corners", "pose": "pointing", "direction": "Change the diagonal and repeat the tiling for the blue corner pair."},
+    {"id": "area", "cue": "subtract", "title": "A quarter plus a quarter", "pose": "presenting", "direction": "Show the two corner pairs together. Re-emphasize the mint half remaining in the center."},
+    {"id": "invariant", "cue": "drag", "title": "Still one half", "pose": "pointing", "direction": "Drag a corner while preserving convexity. Update the midpoint figure and all four corner pieces continuously."},
+    {"id": "closing", "cue": "theorem", "title": "Varignon’s theorem", "pose": "presenting", "direction": "Hold the final shape with the half-area result while Sigma looks out."}
+  ],
+  "review": {
+    "samples": [
+      {"name": "Opening shape", "seconds": 1.1},
+      {"name": "Midpoints", "cue": "connect", "offsetFrames": -6},
+      {"name": "Prediction", "cue": "half", "offsetFrames": -20},
+      {"name": "Quiet blink", "cue": "half", "offsetFrames": -11},
+      {"name": "Half revealed", "cue": "half", "offsetFrames": 20},
+      {"name": "First diagonal", "cue": "first-diagonal", "offsetFrames": 36},
+      {"name": "Scaled triangle", "cue": "second-diagonal", "offsetFrames": -20},
+      {"name": "Other parallel edges", "cue": "second-diagonal", "offsetFrames": 48},
+      {"name": "Yellow partition", "cue": "yellow-total", "offsetFrames": 22},
+      {"name": "Blue partition", "cue": "blue-total", "offsetFrames": 22},
+      {"name": "All three regions", "cue": "middle-left", "offsetFrames": 34},
+      {"name": "Moved shape", "cue": "theorem", "offsetFrames": -14},
+      {"name": "Final hold", "framesFromEnd": 4}
+    ],
+    "minimumHold": {"cue": "theorem", "seconds": 2.1, "settleFrames": 16},
+    "checker": "review_math.py"
+  }
+}

@@ -1,0 +1,112 @@
+.pythagorean {
+  --paper: #f0f2ff;
+  --muted: #d0d1e2;
+  --a: #79b9ff;
+  --b: #f5bc69;
+  --c: #83f5c8;
+  color: var(--paper);
+  background: #10131c;
+  font-family: 'Inter Display', sans-serif;
+}
+
+.pythagorean-brand {
+  position: absolute;
+  top: 127px;
+  width: 100%;
+  color: var(--muted);
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: .025em;
+  text-align: center;
+}
+
+.pythagorean-title {
+  position: absolute;
+  top: 183px;
+  left: 80px;
+  width: 920px;
+  height: 158px;
+  display: grid;
+  place-content: center;
+  font-size: 75px;
+  font-weight: 800;
+  letter-spacing: -.054em;
+  line-height: .96;
+  text-align: center;
+}
+
+.pythagorean-hook {
+  font-size: 87px;
+  line-height: .91;
+}
+
+.pythagorean-title em {
+  color: var(--c);
+  font-style: normal;
+}
+
+.pythagorean-diagram {
+  position: absolute;
+  top: 455px;
+  left: 90px;
+  width: 900px;
+  height: 940px;
+  mix-blend-mode: lighten;
+  mask-image: linear-gradient(to right, transparent, #000 12px, #000 calc(100% - 12px), transparent),
+    linear-gradient(to bottom, transparent, #000 12px, #000 calc(100% - 12px), transparent);
+  mask-composite: intersect;
+}
+
+.pythagorean-equation {
+  position: absolute;
+  top: 1288px;
+  width: 100%;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 24px;
+  color: var(--muted);
+  font-size: 102px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -.045em;
+}
+
+.pythagorean-a { color: var(--a); }
+.pythagorean-b { color: var(--b); }
+.pythagorean-c { color: var(--c); }
+
+.pythagorean-sigma {
+  position: absolute;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  aspect-ratio: 160 / 180;
+}
+
+.pythagorean-sigma svg { display: block; }
+
+.pythagorean-outro-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 440px 380px at center, #18313a, transparent);
+  pointer-events: none;
+}
+
+.pythagorean-captions {
+  position: absolute;
+  top: 1467px;
+  left: 50%;
+  min-height: 128px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  transform: translateX(-50%);
+  color: var(--paper);
+  font-weight: 700;
+  line-height: 1.1;
+  text-align: center;
+  white-space: pre;
+  text-shadow: 0 3px 10px #080b13;
+}
+
+.pythagorean-captions .active-word { color: var(--c); }

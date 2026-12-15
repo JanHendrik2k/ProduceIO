@@ -1,0 +1,81 @@
+{
+  "$schema": "../../schemas/episode.schema.json",
+  "schemaVersion": 1,
+  "id": "birthday-paradox",
+  "title": "Would You Bet on a Shared Birthday?",
+  "pipeline": "manim-remotion",
+  "format": {"width": 1080, "height": 1920, "fps": 30, "minSeconds": 60, "maxSeconds": 120},
+  "script": "narration.txt",
+  "captionPhrases": "captions.txt",
+  "socialCaption": "post-caption.txt",
+  "voice": "daniel",
+  "character": "sigma",
+  "manim": {"source": "manim/birthdays.py", "scene": "BirthdayProof", "width": 900, "height": 690},
+  "board": "remotion/Diagram.tsx",
+  "layout": "remotion/Layout.tsx",
+  "math": {
+    "statement": "In a room of 23 people whose birthdays are independent and uniformly distributed on 365 days, the probability that at least two share a birthday is about 50.7 percent.",
+    "assumptions": ["Birthdays are independent. The 365 month/day dates in a non-leap year are equally likely. A shared birthday means the same month and day, with year ignored."],
+    "reasoning": [
+      "There are 23 × 22 ÷ 2 = 253 different unordered pairs, so there are more possible pairs than any one person's 22 comparisons. Pair counting here is intuition. The exact probability uses the complement.",
+      "Conditional on the first k − 1 birthdays all differing, exactly k − 1 days are occupied. Person k has (366 − k) / 365 chance of taking an unused day. In particular the first three factors have numerators 365, 364, and 363, and the twenty-third has numerator 343.",
+      "The chain rule multiplies those conditional chances to give 0.4927027657 for all 23 birthdays being distinct. Subtracting from 1 gives 0.5072972343 for at least one shared birthday. The same calculation for 22 yields 0.4756953077 for a match, so 23 is the first group size over one half."
+    ]
+  },
+  "timing": {"leadSeconds": 0.16, "draftTailSeconds": 1.65, "cueFrames": 14, "speechMotion": true},
+  "cues": [
+    {"id": "question", "phrase": "What are the odds"},
+    {"id": "any-two", "phrase": "at least two share"},
+    {"id": "think-day", "phrase": "Think of a day"},
+    {"id": "predict", "phrase": "Would you bet on a match?"},
+    {"id": "follow-mid", "phrase": "It's just over", "minPauseBeforeSeconds": 2.2, "offsetSeconds": -1.80},
+    {"id": "reveal", "phrase": "fifty percent"},
+    {"id": "one-person", "phrase": "One person has"},
+    {"id": "pairs", "phrase": "But keep going"},
+    {"id": "pair-count", "phrase": "That's two hundred fifty-three"},
+    {"id": "calendar", "phrase": "let's count the chance"},
+    {"id": "assume", "phrase": "Imagine each birthday"},
+    {"id": "first", "phrase": "The first person"},
+    {"id": "second", "phrase": "The second has"},
+    {"id": "third", "phrase": "the third has"},
+    {"id": "last", "phrase": "By person twenty-three"},
+    {"id": "multiply", "phrase": "Multiply the chances"},
+    {"id": "no-match", "phrase": "That gives about"},
+    {"id": "complement", "phrase": "Everything else has a match"},
+    {"id": "answer", "phrase": "That's fifty point seven percent"},
+    {"id": "follow-outro", "phrase": "Follow for more!", "minPauseBeforeSeconds": 0.75}
+  ],
+  "shots": [
+    {"id": "room", "cue": "open", "title": "Any shared birthdays?", "pose": "curious", "direction": "A ring of 23 people opens the question. Sigma looks between the room and the viewer."},
+    {"id": "guess", "cue": "predict", "title": "Would you bet on a match?", "pose": "curious", "direction": "Hold the room for a guess with a blink and a Soft Pop in the silent beat."},
+    {"id": "reveal", "cue": "reveal", "title": "Just over 50%", "pose": "presenting", "direction": "Introduce the rough answer while keeping the group visible."},
+    {"id": "links", "cue": "one-person", "title": "One person, then every pair", "pose": "pointing", "direction": "Light up the 22 links from one person and then bring in the rest of the 253 possible pairs."},
+    {"id": "dates", "cue": "calendar", "title": "What if every birthday is different?", "pose": "pointing", "direction": "Replace the link map with a grid of 365 dates. Mint cells are free and gold cells have been used."},
+    {"id": "free-days", "cue": "first", "title": "Count the free days", "pose": "pointing", "direction": "Mark dates as people arrive. Update the conditional chance from 365 of 365 to 364, 363, and then 343 at the twenty-third person."},
+    {"id": "product", "cue": "multiply", "title": "Multiply the chances", "pose": "pointing", "direction": "Link the preceding fractions in a centered product and show the no-match probability."},
+    {"id": "answer", "cue": "complement", "title": "Everything else is a match", "pose": "presenting", "direction": "Split a 100 percent bar into the no-match and at-least-one-match cases. Hold the exact answer for the recap."},
+    {"id": "closing", "cue": "follow-outro", "title": "Follow for more", "pose": "presenting", "direction": "Fade out the proof, bring a larger speaking Sigma to the center, and cue the final Soft Pop and bling."}
+  ],
+  "chimes": {"follow-mid": 987.77, "follow-outro": 987.77},
+  "review": {
+    "samples": [
+      {"name": "23 people", "seconds": 1.2},
+      {"name": "Example pair", "cue": "any-two", "offsetFrames": 17},
+      {"name": "Prediction", "cue": "follow-mid", "offsetFrames": 10},
+      {"name": "Over half", "cue": "reveal", "offsetFrames": 22},
+      {"name": "22 comparisons", "cue": "pairs", "offsetFrames": -8},
+      {"name": "All 253 pairs", "cue": "pair-count", "offsetFrames": 22},
+      {"name": "365 open dates", "cue": "assume", "offsetFrames": 23},
+      {"name": "One used date", "cue": "second", "offsetFrames": 22},
+      {"name": "Two used dates", "cue": "third", "offsetFrames": 22},
+      {"name": "22 used dates", "cue": "last", "offsetFrames": 27},
+      {"name": "Product", "cue": "multiply", "offsetFrames": 23},
+      {"name": "49.3% no match", "cue": "no-match", "offsetFrames": 27},
+      {"name": "50.7% match", "cue": "answer", "offsetFrames": 28},
+      {"name": "Follow shot", "cue": "follow-outro", "offsetFrames": 14},
+      {"name": "Closing hold", "framesFromEnd": 4}
+    ],
+    "minimumHold": {"cue": "follow-outro", "seconds": 1.55, "settleFrames": 12},
+    "checker": "review_math.py"
+  }
+}

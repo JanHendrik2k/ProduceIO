@@ -1,0 +1,31 @@
+# Local provider credentials
+/elevenlabs
+/buffer.txt
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Environment, working files, rendered media and publication receipts
+/.venv/
+/node_modules/
+/work/
+/outputs/
+/media/
+__pycache__/
+*.py[cod]
+*.tsbuildinfo
+*.zip
+*.sw?
+*~
+.DS_Store
+
+# Private production notes and unused artwork drafts
+/AGENTS.md
+/SPEC.md
+/episodes/*/research.md
+/assets/characters/concepts/*
+!/assets/characters/concepts/minimal-sigma/
+/assets/characters/concepts/minimal-sigma/*
+!/assets/characters/concepts/minimal-sigma/round.svg

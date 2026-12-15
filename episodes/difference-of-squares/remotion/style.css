@@ -1,0 +1,126 @@
+.difference {
+  --ink: #080c11;
+  --white: #f6f8fc;
+  --muted: #a7b5c5;
+  --mint: #75d6bb;
+  --gold: #ffd17a;
+  --coral: #ff897e;
+  background: var(--ink);
+  color: var(--white);
+  font-family: 'Inter Display', sans-serif;
+}
+
+.difference-brand {
+  position: absolute;
+  top: 146px;
+  width: 100%;
+  color: var(--muted);
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-align: center;
+}
+
+.difference-heading {
+  position: absolute;
+  top: 198px;
+  left: 90px;
+  width: 900px;
+  height: 165px;
+  display: grid;
+  place-items: center;
+  font-size: 106px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -.035em;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.difference-title {font-size: 86px;}
+
+.difference-product {
+  display: flex;
+  align-items: center;
+  gap: .16em;
+}
+
+.difference-operator {color: var(--muted);}
+.difference-unknown {color: var(--gold);}
+.difference-value {color: var(--mint);}
+.difference-corner {color: var(--coral);}
+
+.difference-result,
+.difference-exchange {
+  position: relative;
+  display: inline-block;
+  height: 1em;
+  vertical-align: top;
+}
+
+.difference-result > span,
+.difference-exchange > span {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+.difference-sigma {
+  position: absolute;
+  top: 355px;
+  width: 190px;
+  aspect-ratio: 160 / 180;
+  transform: translateX(-50%);
+}
+
+.difference-diagram {
+  position: absolute;
+  left: 90px;
+  top: 520px;
+  width: 900px;
+  height: 770px;
+  mix-blend-mode: lighten;
+  mask-image: linear-gradient(to right, transparent, #000 3%, #000 97%, transparent),
+    linear-gradient(to bottom, transparent, #000 3%, #000 97%, transparent);
+  mask-composite: intersect;
+}
+
+.difference-diagram video,
+.difference-diagram img {display: block;}
+
+.difference-readout {
+  position: absolute;
+  top: 1274px;
+  left: 90px;
+  width: 900px;
+  height: 118px;
+  display: grid;
+  place-items: center;
+  font-size: 66px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -.024em;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.difference-identity {display: flex;}
+.difference-exchange {color: var(--coral);}
+
+.difference-captions {
+  position: absolute;
+  top: 1435px;
+  left: 50%;
+  min-height: 132px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  line-height: 1.08;
+  text-align: center;
+  white-space: pre;
+}
+
+.difference-captions .active-word {color: var(--mint);}

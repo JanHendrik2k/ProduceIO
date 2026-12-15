@@ -1,0 +1,83 @@
+{
+  "$schema": "../../schemas/episode.schema.json",
+  "schemaVersion": 1,
+  "id": "josephus-problem",
+  "title": "Which Light Stays On?",
+  "pipeline": "manim-remotion",
+  "format": {"width": 1080, "height": 1920, "fps": 30, "minSeconds": 60, "maxSeconds": 120},
+  "script": "narration.txt",
+  "captionPhrases": "captions.txt",
+  "socialCaption": "post-caption.txt",
+  "voice": "daniel",
+  "character": "sigma",
+  "manim": {"source": "manim/lights.py", "scene": "LastLight", "width": 900, "height": 900},
+  "board": "remotion/Diagram.tsx",
+  "layout": "remotion/Layout.tsx",
+  "math": {
+    "statement": "In the step-two Josephus game, counting light 1 first and switching off light 2 first, light 11 is the last of thirteen lights still on.",
+    "assumptions": [
+      "Play clockwise, alternating keep and switch off among lit lights only. Continue counting across the top of the ring and stop when one light remains."
+    ],
+    "reasoning": [
+      "A complete lap with an even number of lights turns off the even positions relative to the current count. The next keep returns to the first light, so the halved ring is the same game with the same starting light.",
+      "When the starting count is a power of two, repeated halving keeps the first light in the count until it is alone.",
+      "The first five off actions in the thirteen-light game remove 2, 4, 6, 8, and 10. Eight lights remain and the next keep is light 11, so it wins."
+    ]
+  },
+  "timing": {"leadSeconds": 0.14, "draftTailSeconds": 1.85, "cueFrames": 14, "speechMotion": true},
+  "cues": [
+    {"id": "keep-one", "phrase": "Keep light one"},
+    {"id": "off-two", "phrase": "switch light two off"},
+    {"id": "clockwise", "phrase": "and repeat clockwise"},
+    {"id": "wrap", "phrase": "When you come around again"},
+    {"id": "predict", "phrase": "Which light stays on the longest?"},
+    {"id": "follow-mid", "phrase": "Start with eight", "minPauseBeforeSeconds": 2.13, "offsetSeconds": -1.73},
+    {"id": "eight", "phrase": "and watch what happens", "offsetSeconds": -0.55},
+    {"id": "even", "phrase": "The first lap switches off"},
+    {"id": "four", "phrase": "Four lights are left"},
+    {"id": "return-one", "phrase": "the next count starts"},
+    {"id": "halve-two", "phrase": "when four become two"},
+    {"id": "halve-one", "phrase": "and when two become one"},
+    {"id": "power", "phrase": "So if you can keep halving"},
+    {"id": "first-wins", "phrase": "the first light in the count wins"},
+    {"id": "thirteen", "phrase": "Back to thirteen"},
+    {"id": "trim", "phrase": "To get down to eight"},
+    {"id": "five-switches", "phrase": "That's two, four"},
+    {"id": "next-eleven", "phrase": "So the next light we keep"},
+    {"id": "close-gaps", "phrase": "Close up the gaps"},
+    {"id": "same-game", "phrase": "It's the same eight-light game"},
+    {"id": "prove-winner", "phrase": "And that's why eleven"},
+    {"id": "theorem", "phrase": "This is the Josephus problem"},
+    {"id": "follow-outro", "phrase": "Follow for more!"}
+  ],
+  "shots": [
+    {"id": "hook", "cue": "open", "title": "Which light stays on?", "pose": "curious", "direction": "Show the numbered circle immediately. Sigma looks down toward the starting light."},
+    {"id": "rule", "cue": "keep-one", "title": "Keep one, switch one off", "pose": "pointing", "direction": "Track the alternating keep and off actions with one moving pointer, then show it skip an already dark light."},
+    {"id": "question", "cue": "predict", "title": "Which light stays on?", "pose": "curious", "direction": "Reset the diagram to the full 13-light puzzle and let Sigma look to the viewer, blink, and show Soft Pop in the speech pause."},
+    {"id": "even-lap", "cue": "eight", "title": "Try eight lights", "pose": "pointing", "direction": "Use a fresh eight-light circle. Animate all even numbers going dark, and show the keep action wrap back to light 1."},
+    {"id": "halving", "cue": "halve-two", "title": "Halve the circle", "pose": "pointing", "direction": "Preserve labels and clockwise order as the active lamps compress. Halve again and hold light 1."},
+    {"id": "back-to-puzzle", "cue": "thirteen", "title": "Back to thirteen", "pose": "pointing", "direction": "Restore the opening ring. Track the first five switches and reveal that the cursor is next to keep light 11."},
+    {"id": "same-eight", "cue": "close-gaps", "title": "The same eight-light game", "pose": "presenting", "direction": "Keep original light numbers while the eight surviving lights close up and reorient with 11 at the new start."},
+    {"id": "answer", "cue": "prove-winner", "title": "Light 11 stays on", "pose": "presenting", "direction": "Run the same three halving moves quickly and center the surviving light 11."},
+    {"id": "outro", "cue": "follow-outro", "title": "Follow for more", "pose": "presenting", "direction": "Center and enlarge the lip-synced Sigma and play the Soft Pop beside it."}
+  ],
+  "chimes": {"follow-mid": 987.77, "follow-outro": 987.77},
+  "review": {
+    "samples": [
+      {"name": "Opening ring", "seconds": 0.8},
+      {"name": "First switch", "cue": "off-two", "offsetFrames": 27},
+      {"name": "Wrap skips a dark light", "cue": "wrap", "offsetFrames": 103},
+      {"name": "Prediction pop", "cue": "follow-mid", "offsetFrames": 12},
+      {"name": "Fresh eight lights", "cue": "even", "offsetFrames": -4},
+      {"name": "First four survivors", "cue": "four", "offsetFrames": 14},
+      {"name": "Eight-light winner", "cue": "first-wins", "offsetFrames": 24},
+      {"name": "Next keep is eleven", "cue": "next-eleven", "offsetFrames": 22},
+      {"name": "Eight relaid lights", "cue": "same-game", "offsetFrames": 18},
+      {"name": "Eleven wins", "cue": "theorem", "offsetFrames": 12},
+      {"name": "Outro follow pop", "cue": "follow-outro", "offsetFrames": 11},
+      {"name": "Outro hold", "framesFromEnd": 4}
+    ],
+    "minimumHold": {"cue": "theorem", "seconds": 2.0, "settleFrames": 0},
+    "checker": "review_math.py"
+  }
+}

@@ -1,0 +1,3 @@
+How wide is the mint square? Al-Khwarizmi’s completing-the-square puzzle starts with an area of 39. Split the blue strip and add a 5-by-5 tile to make a square of area 64. Its side is 8, so the mint square’s side is 3. The equation also has a second solution, −13, which can’t represent a length.
+
+#ScienceVisualized #Algebra #CompletingTheSquare #MathPuzzle #QuadraticEquations

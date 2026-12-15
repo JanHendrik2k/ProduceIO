@@ -1,0 +1,7 @@
+Four dots are all you need to find exactly half.
+
+Start with a four-sided shape whose corners all point outward. Mark the halfway point of each side and join the dots in order. You’ll always get a parallelogram with exactly half the original area.
+
+That’s Varignon’s theorem. Each diagonal shows why one pair of opposite corners takes up a quarter of the whole shape. Take away both quarters, and half is left in the middle.
+
+#ScienceVisualized #VarignonsTheorem #VisualMath #Geometry #MathReels

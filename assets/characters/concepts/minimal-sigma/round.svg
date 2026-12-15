@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 180" role="img" aria-label="Rounded mint Sigma with two small eyes">
+  <path id="body" d="M116 57H45l40 39-40 40h71"
+        fill="none" stroke="#75d6bb" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+  <g id="eyes">
+    <g fill="#f6faf5">
+      <circle cx="65" cy="45" r="6.5"/>
+      <circle cx="82" cy="45" r="6.5"/>
+    </g>
+    <g id="pupils" fill="#173137">
+      <circle cx="67" cy="46" r="2.85"/>
+      <circle cx="84" cy="46" r="2.85"/>
+    </g>
+  </g>
+  <path id="mouth" d="M69 57q4.5 4 9 0" fill="none"
+        stroke="#173137" stroke-width="2.4" stroke-linecap="round"/>
+</svg>

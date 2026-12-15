@@ -1,0 +1,35 @@
+Can a toothpick measure pi?
+Draw parallel lines one toothpick apart.
+Drop one
+at a random spot and angle.
+What are the odds it crosses?
+Freeze the angle.
+The lower tip must land
+close enough to reach
+the line above it.
+This green band shows
+all the spots that work.
+Cut the pick in half.
+Half the reach, half the chance.
+At every angle, twice the length
+means twice the average crossings.
+Join pieces into a loop.
+Even though they move together,
+we can add
+their average crossing counts.
+So only the total length matters.
+Add more sides
+to approach a circle one pick across.
+Slide the circle.
+It crosses one line at two points
+unless it just touches.
+Its rim is pi picks long.
+That's two crossings per pi picks.
+Divide by pi.
+One pick crosses at most once.
+So the chance is two over pi.
+About sixty-four percent.
+Try it.
+Double your throws
+and divide by your hits
+to estimate pi.

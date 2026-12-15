@@ -1,0 +1,74 @@
+{
+  "$schema": "../../schemas/episode.schema.json",
+  "schemaVersion": 1,
+  "id": "seven-bridges",
+  "title": "Can You Cross All Seven Bridges?",
+  "pipeline": "manim-remotion",
+  "format": {"width": 1080, "height": 1920, "fps": 30, "minSeconds": 60, "maxSeconds": 120},
+  "script": "narration.txt",
+  "captionPhrases": "captions.txt",
+  "socialCaption": "post-caption.txt",
+  "voice": "daniel",
+  "character": "sigma",
+  "manim": {"source": "manim/bridges.py", "scene": "SevenBridges", "width": 900, "height": 760},
+  "board": "remotion/Diagram.tsx",
+  "layout": "remotion/Layout.tsx",
+  "math": {
+    "statement": "No continuous walk can cross each of the historical seven bridges of Königsberg exactly once, even if its start and finish can be chosen freely.",
+    "assumptions": [
+      "Movement within a land region is unrestricted. Every crossing between regions follows one of the seven undirected bridges.",
+      "Euler's labels give two bridges each from A to B and A to C, and one bridge each from A to D, B to D and C to D."
+    ],
+    "reasoning": [
+      "At each visit between the endpoints of a walk, the arriving and departing crossings form a pair. If every bridge is used exactly once, every incident bridge is counted by one crossing.",
+      "Only the first departure and the last arrival can be unpaired. A region with an odd number of incident bridges must contain exactly one of those two crossings. If both endpoints are in the same region its two unpaired crossings still contribute an even count.",
+      "The bridge counts at A, B, C and D are 5, 3, 3 and 3. Four odd regions cannot fit into at most two endpoints, so the requested walk is impossible."
+    ]
+  },
+  "timing": {"leadSeconds": 0.13, "draftTailSeconds": 1.60, "cueFrames": 12, "speechMotion": true},
+  "cues": [
+    {"id": "attempt", "phrase": "Watch this route"},
+    {"id": "stranded", "phrase": "one bridge left"},
+    {"id": "predict", "phrase": "Would another route"},
+    {"id": "follow-mid", "phrase": "Here's Euler's trick", "offsetSeconds": -1.82, "minPauseBeforeSeconds": 2.35},
+    {"id": "graph", "phrase": "Shrink each piece of land"},
+    {"id": "pair", "phrase": "Every time you come in"},
+    {"id": "depart", "phrase": "go back out"},
+    {"id": "start", "phrase": "At the start"},
+    {"id": "finish", "phrase": "At the finish"},
+    {"id": "count", "phrase": "Now count the bridges"},
+    {"id": "five", "phrase": "Five on the island"},
+    {"id": "three", "phrase": "three on each"},
+    {"id": "odd", "phrase": "four places"},
+    {"id": "impossible", "phrase": "So the walk is impossible"},
+    {"id": "follow-outro", "phrase": "Follow for more", "minPauseBeforeSeconds": 0.9}
+  ],
+  "shots": [
+    {"id": "challenge", "cue": "open", "title": "Can you cross all seven?", "pose": "curious", "direction": "Show an illustrated overhead river map. Sigma looks from the bridges to the viewer."},
+    {"id": "walk", "cue": "attempt", "title": "Try a route", "pose": "pointing", "direction": "Trace six distinct bridges. A single gold bridge remains out of reach."},
+    {"id": "prediction", "cue": "predict", "title": "Would another route work?", "pose": "curious", "direction": "Hold the stranded walk. Sigma looks toward the viewer and blinks during the thinking beat."},
+    {"id": "connections", "cue": "graph", "title": "Keep the connections", "pose": "pointing", "direction": "Shrink the land to dots; retain all seven individually traceable connections."},
+    {"id": "pairing", "cue": "pair", "title": "Arrive and leave", "pose": "pointing", "direction": "Pair one blue incoming crossing with one mint outgoing crossing at the same dot."},
+    {"id": "endpoints", "cue": "start", "title": "The two endpoints", "pose": "presenting", "direction": "Build isolated start and finish examples. Highlight the unmatched crossing in gold."},
+    {"id": "degree", "cue": "count", "title": "Count the bridges", "pose": "pointing", "direction": "Return to the full graph, add the four incident-bridge counts, and emphasize all four odd dots."},
+    {"id": "answer", "cue": "impossible", "title": "Four odd places. Two endpoints.", "pose": "presenting", "direction": "Hold the graph and contrast the four highlighted dots with the two available endpoints."},
+    {"id": "closing", "cue": "follow-outro", "title": "Follow for more", "pose": "presenting", "direction": "Clear the proof and center the enlarged speaking Sigma with the soft pop."}
+  ],
+  "chimes": {"follow-mid": 987.77, "follow-outro": 987.77},
+  "review": {
+    "samples": [
+      {"name": "Opening map", "seconds": 0.5},
+      {"name": "Six crossed, one left", "cue": "stranded", "offsetFrames": 31},
+      {"name": "First Soft Pop", "cue": "follow-mid", "offsetFrames": 14},
+      {"name": "Seven connections", "cue": "graph", "offsetFrames": 25},
+      {"name": "Arrival and departure", "cue": "depart", "offsetFrames": 29},
+      {"name": "Two endpoints", "cue": "finish", "offsetFrames": 27},
+      {"name": "Four odd counts", "cue": "odd", "offsetFrames": 22},
+      {"name": "Verdict", "cue": "impossible", "offsetFrames": 24},
+      {"name": "Speaking outro", "cue": "follow-outro", "offsetFrames": 20},
+      {"name": "Final hold", "framesFromEnd": 3}
+    ],
+    "minimumHold": {"cue": "follow-outro", "seconds": 1.35, "settleFrames": 10},
+    "checker": "review_math.py"
+  }
+}

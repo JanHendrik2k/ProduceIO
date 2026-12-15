@@ -1,0 +1,81 @@
+{
+  "$schema": "../../schemas/episode.schema.json",
+  "schemaVersion": 1,
+  "id": "buffons-needle",
+  "title": "Can a Toothpick Measure π?",
+  "pipeline": "manim-remotion",
+  "format": {"width": 1080, "height": 1920, "fps": 30, "minSeconds": 60, "maxSeconds": 120},
+  "script": "narration.txt",
+  "captionPhrases": "captions.txt",
+  "socialCaption": "post-caption.txt",
+  "voice": "daniel",
+  "character": "sigma",
+  "math": {
+    "statement": "In Buffon's needle problem with line spacing equal to the toothpick length, a random throw crosses a line with probability 2/π.",
+    "assumptions": [
+      "Model the toothpick as a zero-width segment and the floor as infinite parallel lines one unit apart.",
+      "The rigid figure has uniform vertical translation modulo one line spacing and an independent uniform rotation. Tangencies and endpoints exactly on a line have probability zero."
+    ],
+    "reasoning": [
+      "At fixed angle θ, a segment of length ℓ ≤ 1 crosses if its lower endpoint lies within vertical distance ℓ|sin θ| of the next line. The endpoint's height modulo one is uniformly distributed, so the crossing probability is ℓ|sin θ|. Averaging over direction gives cℓ, where c is the unit segment's unknown probability.",
+      "Each side of an inscribed regular polygon in a circle of diameter one is a segment of length at most one. Under random rigid placement each side separately has uniform orientation and vertical offset modulo one. Its mean crossing count is c times its length. By linearity of expectation the polygon's mean count is c times its perimeter. Independence between sides is unnecessary.",
+      "The polygon's vertical width lies between cos(π/n) and one because it contains its incircle and lies in the circle of diameter one. It crosses a line at two points whenever a line passes between its vertical extremes, outside a probability-zero set, so the expected count tends to two as n grows. Its perimeter tends to π.",
+      "Therefore cπ = 2 and c = 2/π ≈ 0.6366. Since a unit toothpick crosses at most once almost surely, its mean count equals its probability of crossing.",
+      "For independent repeated throws, the hit fraction tends to 2/π. Twice the number of throws divided by the nonzero hit count tends to π."
+    ]
+  },
+  "manim": {"source": "manim/needle.py", "scene": "BuffonNeedle", "width": 880, "height": 760},
+  "board": "remotion/Diagram.tsx",
+  "layout": "remotion/Layout.tsx",
+  "timing": {"leadSeconds": 0.17, "draftTailSeconds": 2.3, "cueFrames": 18, "speechMotion": true},
+  "cues": [
+    {"id": "spacing", "phrase": "Draw parallel lines"},
+    {"id": "drop", "phrase": "Drop one"},
+    {"id": "question", "phrase": "What are the odds"},
+    {"id": "angle", "phrase": "Freeze the angle", "minPauseBeforeSeconds": 1.35},
+    {"id": "tip", "phrase": "The lower tip"},
+    {"id": "band", "phrase": "This green band"},
+    {"id": "half", "phrase": "Cut the pick in half", "minPauseBeforeSeconds": 1.0},
+    {"id": "half-chance", "phrase": "Half the reach, half the chance"},
+    {"id": "any-angle", "phrase": "At every angle"},
+    {"id": "scale", "phrase": "twice the length"},
+    {"id": "loop", "phrase": "Join pieces", "minPauseBeforeSeconds": 1.4},
+    {"id": "add", "phrase": "Add their average crossing counts"},
+    {"id": "total", "phrase": "the total length matters"},
+    {"id": "circle", "phrase": "Add more sides"},
+    {"id": "slide", "phrase": "Slide the circle", "minPauseBeforeSeconds": 1.55},
+    {"id": "two", "phrase": "at two points"},
+    {"id": "rim", "phrase": "Its rim is pi picks long"},
+    {"id": "average", "phrase": "two crossings per pi picks"},
+    {"id": "divide", "phrase": "Divide by pi", "minPauseBeforeSeconds": 1.35},
+    {"id": "chance", "phrase": "two over pi"},
+    {"id": "percent", "phrase": "About sixty-four percent"},
+    {"id": "try", "phrase": "Try it", "minPauseBeforeSeconds": 1.4},
+    {"id": "estimate", "phrase": "divide by your hits"},
+    {"id": "final", "phrase": "to estimate pi"}
+  ],
+  "shots": [
+    {"id": "hook", "cue": "open", "title": "Can a Toothpick Measure π?", "pose": "curious", "direction": "Open on the loose toothpick and ruled sheet. Show the line gap and a sample drop. Give viewers a beat to guess the odds."},
+    {"id": "reach", "cue": "angle", "title": "Which landings cross?", "pose": "pointing", "direction": "Hold the angle. Highlight the lower tip, its vertical reach and the matching band of successful landings. Halve the pick and the band together."},
+    {"id": "counts", "cue": "loop", "title": "Add the average crossings", "pose": "pointing", "direction": "Join short segments in a polygon. Color its sides separately and show which ones cross. Refine the polygon into a circle."},
+    {"id": "ring", "cue": "slide", "title": "One circle, two crossings", "pose": "presenting", "direction": "Slide the ring and track two real intersections. Expose its diameter and circumference."},
+    {"id": "answer", "cue": "divide", "title": "What are the odds?", "pose": "presenting", "direction": "Divide two crossings by the circumference in toothpick lengths. Land on about 64 percent."},
+    {"id": "experiment", "cue": "try", "title": "Try Buffon’s needle", "pose": "pointing", "direction": "Return to the paper and show the experiment's estimator with an example."}
+  ],
+  "chimes": {"two": 440, "percent": 554.37},
+  "review": {
+    "samples": [
+      {"name": "Open", "seconds": 0.3},
+      {"name": "One-pick gap", "cue": "spacing", "offsetFrames": 30},
+      {"name": "Full hit band", "cue": "band", "offsetFrames": 26},
+      {"name": "Half hit band", "cue": "half-chance", "offsetFrames": 25},
+      {"name": "Polygon hits", "cue": "add", "offsetFrames": 24},
+      {"name": "Circle hits", "cue": "two", "offsetFrames": 26},
+      {"name": "Circle rim", "cue": "rim", "offsetFrames": 27},
+      {"name": "64% chance", "cue": "percent", "offsetFrames": 22},
+      {"name": "Estimator", "framesFromEnd": 5}
+    ],
+    "minimumHold": {"cue": "final", "seconds": 3.0, "settleFrames": 20},
+    "checker": "review_math.py"
+  }
+}

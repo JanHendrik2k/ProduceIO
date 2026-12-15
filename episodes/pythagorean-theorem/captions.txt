@@ -1,0 +1,61 @@
+Here's a puzzle.
+I've put four identical
+right triangles
+inside a square.
+They leave one hole
+in the middle.
+I can slide just two
+of these triangles
+and turn that hole
+into two squares.
+Before I move them,
+what do you think
+happens to the
+total empty area?
+
+It stays exactly the same.
+The frame doesn't change,
+and the four triangles
+still cover the same
+amount of space.
+
+Now look at
+the first arrangement.
+Call the two legs
+A and B,
+and the long side C.
+The hole is lined
+by four copies
+of that long side.
+At each corner,
+the two sharp angles
+add to ninety degrees,
+because they come from
+opposite ends of
+the same right triangle.
+So the angle left over
+on the straight edge
+is also ninety.
+That makes this a square
+of area C squared.
+
+Now slide
+the top two triangles,
+one at a time.
+The two holes
+left over are squares
+with sides A and B.
+So their areas are
+A squared
+and B squared.
+
+Same frame.
+Same triangles.
+Same empty area.
+That's why
+A squared plus
+B squared equals
+C squared,
+for any right triangle.
+
+Follow for more!

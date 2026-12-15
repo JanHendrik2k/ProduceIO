@@ -1,0 +1,136 @@
+.chessboard-episode {
+  --background: #0b111b;
+  --foreground: #f2f5fa;
+  --muted: #a5b5c8;
+  --gold: #f4c46c;
+  --blue: #6bb8ef;
+  --mint: #75d6bb;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: 'Inter Display', sans-serif;
+}
+
+.chessboard-header {
+  position: absolute;
+  top: 221px;
+  left: 84px;
+  width: 912px;
+  text-align: center;
+}
+
+.chessboard-brand {
+  color: var(--mint);
+  font-size: 29px;
+  line-height: 1.2;
+  letter-spacing: .04em;
+  font-weight: 700;
+}
+
+.chessboard-title {
+  margin-top: 20px;
+  font-size: 62px;
+  line-height: 1.1;
+  letter-spacing: -.045em;
+  font-weight: 800;
+}
+
+.chessboard-narrator {
+  position: absolute;
+  top: 370px;
+  left: 460px;
+  width: 160px;
+  height: 180px;
+}
+
+.chessboard-video {
+  position: absolute;
+  top: 525px;
+  left: 90px;
+  width: 900px;
+  height: 820px;
+}
+
+.chessboard-readout {
+  position: absolute;
+  top: 1303px;
+  left: 90px;
+  width: 900px;
+  min-height: 74px;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 13px;
+  color: var(--foreground);
+  font-size: 45px;
+  line-height: 1.15;
+  letter-spacing: -.025em;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.chessboard-color-count {
+  display: flex;
+  align-items: baseline;
+  gap: 15px;
+}
+
+.chessboard-readout-context {
+  color: var(--muted);
+  padding-right: 24px;
+  font-size: 34px;
+  font-weight: 700;
+}
+
+.chessboard-operator {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.chessboard-gold { color: var(--gold); }
+.chessboard-blue { color: var(--blue); }
+.chessboard-success { color: var(--mint); }
+
+.chessboard-comparison {
+  position: absolute;
+  top: 1139px;
+  left: 138px;
+  width: 804px;
+  display: grid;
+  grid-template-columns: 350px 350px;
+  column-gap: 104px;
+  text-align: center;
+}
+
+.chessboard-comparison-side {
+  color: var(--muted);
+  font-size: 34px;
+  line-height: 1.2;
+  font-weight: 700;
+}
+
+.chessboard-comparison-side strong {
+  display: block;
+  margin-top: 13px;
+  font-size: 48px;
+  line-height: 1.05;
+  letter-spacing: -.025em;
+  font-weight: 800;
+}
+
+.chessboard-captions {
+  position: absolute;
+  top: 1433px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  height: 130px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  white-space: pre;
+  font-weight: 700;
+  line-height: 1.12;
+}
+
+.chessboard-captions .active-word { color: var(--mint); }

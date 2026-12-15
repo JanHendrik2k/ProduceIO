@@ -1,0 +1,34 @@
+This R turns ninety degrees.
+Every pixel takes three straight slides.
+Here's how.
+Slide whole rows.
+Higher rows go farther left.
+Below the center,
+rows slide right.
+Follow the gold pixel.
+It's three right and one up.
+A quarter turn puts it
+one left and three up.
+The last move is sideways.
+So the middle move has to reach
+the target height.
+Call the starting coordinates
+x and y.
+To go from height y to height x,
+we need to add x minus y.
+The column slide adds
+the current horizontal position
+to the height.
+So first we slide across
+to x minus y.
+Now go vertical.
+The y terms cancel,
+and the height is x.
+One last slide.
+Subtract that new height.
+The x terms cancel.
+We land at negative y, x.
+That works for every pixel.
+Now change the distances.
+Same three slides.
+Thirty-seven degrees.

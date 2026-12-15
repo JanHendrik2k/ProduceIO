@@ -1,0 +1,77 @@
+{
+  "$schema": "../../schemas/episode.schema.json",
+  "schemaVersion": 1,
+  "id": "ants-on-a-stick",
+  "title": "How Long Until Every Ant Falls Off?",
+  "pipeline": "manim-remotion",
+  "format": {"width": 1080, "height": 1920, "fps": 30, "minSeconds": 60, "maxSeconds": 120},
+  "script": "narration.txt",
+  "captionPhrases": "captions.txt",
+  "socialCaption": "post-caption.txt",
+  "voice": "daniel",
+  "character": "sigma",
+  "manim": {"source": "manim/ants.py", "scene": "AntsOnAStick", "width": 900, "height": 940},
+  "board": "remotion/Diagram.tsx",
+  "layout": "remotion/Layout.tsx",
+  "math": {
+    "statement": "Placing 100 point-like ants anywhere on a 1-meter stick, each walking left or right at 1 cm/s and reversing instantaneously upon collision, guarantees all ants fall off within at most 100 seconds.",
+    "assumptions": [
+      "The stick spans [0, 100] cm with open ends, each ant moves at constant speed 1 cm/s, and colliding ants are identical point particles that reverse direction instantaneously."
+    ],
+    "reasoning": [
+      "When two identical ants collide head-on and bounce back, the set of occupied positions and velocities is identical to the two ants passing straight through each other.",
+      "Equivalently, attach a distinct colored badge to each ant and swap badges whenever two ants collide. Each badge continues moving at constant velocity ±1 cm/s without ever turning around.",
+      "Because the stick is 100 cm long, the farthest any badge can travel before falling off an end is 100 cm, which takes at most 100 cm / (1 cm/s) = 100 seconds.",
+      "Since every ant carries exactly one badge at all times, once all 100 badges have exited by 100 seconds, zero ants remain on the stick."
+    ]
+  },
+  "timing": {"leadSeconds": 0.16, "draftTailSeconds": 1.85, "cueFrames": 15, "speechMotion": true},
+  "cues": [
+    {"id": "collide", "phrase": "Whenever two ants collide"},
+    {"id": "predict", "phrase": "How long until"},
+    {"id": "follow-pause", "phrase": "falls off?", "anchor": "last-word", "offsetSeconds": 1.08},
+    {"id": "reveal", "phrase": "At most one hundred seconds!", "minPauseBeforeSeconds": 2.45},
+    {"id": "two-ants", "phrase": "Watch just two ants"},
+    {"id": "two-collide", "phrase": "When they collide"},
+    {"id": "replay", "phrase": "Now replay that same crash"},
+    {"id": "badges", "phrase": "Give one a gold badge"},
+    {"id": "swap", "phrase": "have them swap badges!"},
+    {"id": "gold-straight", "phrase": "Gold never turns around"},
+    {"id": "mint-straight", "phrase": "Mint never turns around"},
+    {"id": "bring-back", "phrase": "Now bring back all one hundred ants"},
+    {"id": "swap-all", "phrase": "simply swaps two badges"},
+    {"id": "longest", "phrase": "The longest possible trip"},
+    {"id": "all-gone", "phrase": "all one hundred ants are gone"},
+    {"id": "outro-move", "phrase": "stop tracking individuals", "anchor": "last-word", "offsetSeconds": 0.25},
+    {"id": "follow-outro", "phrase": "Follow for more!", "minPauseBeforeSeconds": 0.75}
+  ],
+  "shots": [
+    {"id": "hook", "cue": "open", "title": "100 ants on a 1 m stick", "pose": "curious", "direction": "Open on a 1-meter stick with ants walking left and right at 1 cm/s, bouncing off each other."},
+    {"id": "prediction", "cue": "predict", "title": "How long until all fall off?", "pose": "curious", "direction": "Show the ? timer while Sigma looks to the viewer and plays the first Soft Pop during the speech pause."},
+    {"id": "answer", "cue": "reveal", "title": "At most 100 seconds!", "pose": "presenting", "direction": "Reveal the 100 s upper bound and watch the last ants clear the stick."},
+    {"id": "two-case", "cue": "two-ants", "title": "Watch just two ants", "pose": "pointing", "direction": "Zoom to two identical ants walking toward each other, colliding, and bouncing back."},
+    {"id": "badge-twist", "cue": "replay", "title": "Give each ant a badge", "pose": "pointing", "direction": "Replay with Gold and Mint badges that swap at impact so each badge glides straight through without turning."},
+    {"id": "back-to-100", "cue": "bring-back", "title": "Back to all 100 ants", "pose": "pointing", "direction": "Restore the full stick with badges swapping on every collision and walking straight to the ends."},
+    {"id": "worst-case", "cue": "longest", "title": "Longest path: 100 cm", "pose": "presenting", "direction": "Highlight the full 100 cm end-to-end trip taking 100 seconds until 0 ants remain."},
+    {"id": "close", "cue": "follow-outro", "title": "Follow for more", "pose": "presenting", "direction": "Center and enlarge the lip-synced Sigma with the second Soft Pop beside it."}
+  ],
+  "chimes": {"follow-pause": 987.77, "follow-outro": 987.77},
+  "review": {
+    "samples": [
+      {"name": "Opening stick", "seconds": 0.8},
+      {"name": "Ants colliding", "cue": "collide", "offsetFrames": 24},
+      {"name": "First Soft Pop", "cue": "follow-pause", "offsetFrames": 10},
+      {"name": "Reveal 100 s", "cue": "reveal", "offsetFrames": 22},
+      {"name": "Two ants bounce", "cue": "two-collide", "offsetFrames": 22},
+      {"name": "Badges swap", "cue": "swap", "offsetFrames": 24},
+      {"name": "Straight badge paths", "cue": "mint-straight", "offsetFrames": 24},
+      {"name": "100 ants with badges", "cue": "swap-all", "offsetFrames": 24},
+      {"name": "Longest 100 cm trip", "cue": "longest", "offsetFrames": 36},
+      {"name": "All ants gone", "cue": "all-gone", "offsetFrames": 24},
+      {"name": "Outro Soft Pop", "cue": "follow-outro", "offsetFrames": 12},
+      {"name": "Final hold", "framesFromEnd": 4}
+    ],
+    "minimumHold": {"cue": "follow-outro", "seconds": 1.70, "settleFrames": 4},
+    "checker": "review_math.py"
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "$schema": "../../schemas/episode.schema.json",
+  "schemaVersion": 1,
+  "id": "singular-value-decomposition",
+  "title": "How a Matrix Hides Two Stretches",
+  "pipeline": "manim-remotion",
+  "format": {"width": 1080, "height": 1920, "fps": 30, "minSeconds": 60, "maxSeconds": 120},
+  "script": "narration.txt",
+  "captionPhrases": "captions.txt",
+  "socialCaption": "post-caption.txt",
+  "voice": "daniel",
+  "character": "sigma",
+  "manim": {"source": "manim/svd.py", "scene": "SingularValues", "width": 900, "height": 760},
+  "board": "remotion/Diagram.tsx",
+  "layout": "remotion/Layout.tsx",
+  "math": {
+    "statement": "Every real 2 × 2 matrix A can be written A = UΣVᵀ, where U and V are orthogonal and Σ is diagonal with nonnegative singular values in descending order. In the plane, the orthogonal factors are turns or reflections.",
+    "assumptions": [
+      "Use the usual Euclidean inner product and unit circle. A rank-one map takes the circle onto a segment, and the zero map sends it to a point.",
+      "The animated example is the shear A(x, y) = (x + y, y), with singular values (√5 + 1)/2 and (√5 − 1)/2."
+    ],
+    "reasoning": [
+      "Choose a unit vector v₁ maximizing ‖Av₁‖, which exists by compactness, and a perpendicular unit vector v₂. The curve A(v₁ cos θ + v₂ sin θ) has tangent Av₂ at θ = 0, so 0 = d/dθ ‖A(v₁ cos θ + v₂ sin θ)‖² at θ = 0 = 2 Av₁·Av₂. Visually the image is enclosed by a circle touching it at Av₁, where the tangent is perpendicular to the radius.",
+      "For every nonzero Avᵢ, define uᵢ = Avᵢ/‖Avᵢ‖, with σᵢ = ‖Avᵢ‖. Complete the output orthonormal basis arbitrarily when an image vector vanishes. The maximal direction gives σ₁ ≥ σ₂, even in the repeated-value case.",
+      "Writing V = [v₁ v₂] and U = [u₁ u₂] gives AV = U diag(σ₁, σ₂), hence A = UΣVᵀ. Replay the example from right to left. Vᵀ lines v₁ and v₂ up with the coordinate axes, Σ scales them by σ₁ and σ₂, and U carries them to the two final axes."
+    ]
+  },
+  "timing": {"leadSeconds": 0.2, "draftTailSeconds": 0.95, "cueFrames": 18, "speechMotion": true},
+  "cues": [
+    {"id": "push", "phrase": "points sideways"},
+    {"id": "ellipse", "phrase": "Watch the circle"},
+    {"id": "question", "phrase": "Can you find two arrows"},
+    {"id": "follow-pause", "phrase": "Start with", "minPauseBeforeSeconds": 2.10, "offsetSeconds": -1.73},
+    {"id": "longest", "phrase": "the longest arrow"},
+    {"id": "input-tangent", "phrase": "Trace that arrow back"},
+    {"id": "circle-tangent", "phrase": "At its tip"},
+    {"id": "mapped-tangent", "phrase": "The matrix carries that tangent"},
+    {"id": "farthest-tangent", "phrase": "At the farthest point"},
+    {"id": "two-axes", "phrase": "So an input arrow parallel"},
+    {"id": "line-up", "phrase": "First, line up"},
+    {"id": "stretch", "phrase": "Stretch one"},
+    {"id": "turn-back", "phrase": "Then turn both arrows"},
+    {"id": "name", "phrase": "That's singular value decomposition"},
+    {"id": "formula", "phrase": "Read the formula"},
+    {"id": "zero", "phrase": "a scale can be zero"},
+    {"id": "outro-setup", "phrase": "Two directions tell you"},
+    {"id": "follow-outro", "phrase": "Follow for more!"}
+  ],
+  "shots": [
+    {"id": "shear", "cue": "open", "title": "A circle turns into an ellipse", "pose": "pointing", "direction": "Sigma follows the sideward push. The input circle and grid deform together."},
+    {"id": "prediction", "cue": "question", "title": "Which right angle survives?", "pose": "curious", "direction": "Hold the ellipse, let Sigma look at the viewer, then time the mint Follow pill to the bling as the viewer thinks."},
+    {"id": "farthest-point", "cue": "longest", "title": "Find the longest arrow", "pose": "pointing", "direction": "Find the major radius and show how the ellipse fits inside a circle with that radius."},
+    {"id": "input", "cue": "input-tangent", "title": "Trace the arrow back", "pose": "pointing", "direction": "Compare the input circle and output ellipse. The input tangent gives the direction at right angles to the first input arrow."},
+    {"id": "output", "cue": "mapped-tangent", "title": "The tangent maps to a tangent", "pose": "pointing", "direction": "Show the output tangent touching the bounding circle at the farthest point and perpendicular to the radius."},
+    {"id": "pair", "cue": "two-axes", "title": "Two axes keep their right angle", "pose": "presenting", "direction": "Show the parallel tangent and origin-based arrows using lavender on each side."},
+    {"id": "replay", "cue": "line-up", "title": "Line up, scale, then turn", "pose": "pointing", "direction": "Apply Vᵀ, Σ, and U to the same marked input and keep the long direction gold and short direction lavender."},
+    {"id": "notation", "cue": "name", "title": "Singular value decomposition", "pose": "presenting", "direction": "Name the factorization and connect the diagonal matrix to the two scale factors. Show the limiting zero scale if the example changes."},
+    {"id": "outro", "cue": "outro-setup", "title": "Follow for more", "pose": "presenting", "direction": "Clear the proof and enlarge Sigma at center. Sync the closing pop and bling to the start of the last spoken line."}
+  ],
+  "chimes": {"follow-pause": 987.77, "follow-outro": 987.77},
+  "review": {
+    "samples": [
+      {"name": "Unit circle", "seconds": 1},
+      {"name": "Tilted ellipse", "cue": "ellipse", "offsetFrames": 45},
+      {"name": "Prediction pop", "cue": "follow-pause", "offsetFrames": 2},
+      {"name": "Farthest radius", "cue": "longest", "offsetFrames": 35},
+      {"name": "Input tangent", "cue": "circle-tangent", "offsetFrames": 33},
+      {"name": "Output tangent", "cue": "farthest-tangent", "offsetFrames": 33},
+      {"name": "Perpendicular pairs", "cue": "two-axes", "offsetFrames": 52},
+      {"name": "Coordinate axes", "cue": "line-up", "offsetFrames": 52},
+      {"name": "Independent scales", "cue": "stretch", "offsetFrames": 38},
+      {"name": "Shear reconstructed", "cue": "turn-back", "offsetFrames": 51},
+      {"name": "SVD formula", "cue": "formula", "offsetFrames": 45},
+      {"name": "Zero scale", "cue": "zero", "offsetFrames": 25},
+      {"name": "Follow outro", "cue": "follow-outro", "offsetFrames": 8},
+      {"name": "Closing hold", "framesFromEnd": 3}
+    ],
+    "minimumHold": {"cue": "follow-outro", "seconds": 1.8, "settleFrames": 0},
+    "checker": "review_math.py"
+  }
+}

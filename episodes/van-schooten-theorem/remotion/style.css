@@ -1,0 +1,83 @@
+.schooten-episode {
+  --paper: #f1f4ff;
+  --mint: #89f7d0;
+  --gold: #ffd279;
+  --blue: #85c8ff;
+  --pink: #ffa4cd;
+  background: #0d1221;
+  color: var(--paper);
+  font-family: 'Inter Display', sans-serif;
+}
+
+.schooten-mint { color: var(--mint); }
+.schooten-gold { color: var(--gold); }
+.schooten-blue { color: var(--blue); }
+.schooten-pink { color: var(--pink); }
+
+.schooten-brand,
+.schooten-heading,
+.schooten-equation {
+  position: absolute;
+  left: 72px;
+  right: 72px;
+  text-align: center;
+}
+
+.schooten-brand {
+  top: 121px;
+  color: #a9b2c5;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: .045em;
+}
+
+.schooten-heading {
+  top: 159px;
+  height: 170px;
+  align-content: center;
+  font-size: 75px;
+  font-weight: 800;
+  line-height: .99;
+  letter-spacing: -.045em;
+}
+
+.schooten-diagram {
+  position: absolute;
+  left: 90px;
+  top: 565px;
+  width: 900px;
+  height: 860px;
+}
+
+.schooten-sigma {
+  position: absolute;
+  transform: translateX(-50%);
+  aspect-ratio: 160 / 180;
+}
+
+.schooten-equation {
+  top: 1425px;
+  font-size: 57px;
+  line-height: 1.02;
+  font-weight: 800;
+  letter-spacing: -.035em;
+  font-variant-numeric: tabular-nums;
+}
+
+.schooten-captions {
+  position: absolute;
+  left: 50%;
+  top: 1524px;
+  min-height: 125px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  line-height: 1.09;
+  text-align: center;
+  white-space: pre;
+}
+
+.schooten-captions .active-word { color: var(--mint); }

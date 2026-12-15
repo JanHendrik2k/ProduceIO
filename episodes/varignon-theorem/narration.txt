@@ -1,0 +1,7 @@
+Can you cut this crooked shape exactly in half just by finding four dots? Mark the midpoint of each side, then connect the dots. How much of the original shape do you think the middle takes up?
+
+Exactly half. Here's why. Draw the first diagonal. It splits the shape into two big triangles. Look at the top one. Going halfway along both sides shrinks the triangle to half its width and half its height. The short edge points the same way as the diagonal. So does the matching edge across from it. Draw the other diagonal and the same trick gives us a second pair of parallel sides.
+
+Now for the area. With the first diagonal, each big triangle splits into four equal pieces. One piece from each makes a yellow corner. Together those corners take up a quarter of the whole shape. Switch diagonals. The two blue corners take up another quarter for the very same reason.
+
+Take away both quarters and exactly half is left in the middle. Drag a corner wherever you like, as long as the shape stays convex. The middle still takes up half. That's Varignon's theorem.

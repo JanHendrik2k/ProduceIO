@@ -1,0 +1,5 @@
+One plus two plus three plus four. What do you get?
+
+Take a guess.
+
+Ten! I'm Sigma. I tell you to add a list. Start at one. Stop at four. Add each number on the way.

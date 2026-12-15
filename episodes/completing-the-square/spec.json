@@ -1,0 +1,88 @@
+{
+  "$schema": "../../schemas/episode.schema.json",
+  "schemaVersion": 1,
+  "id": "completing-the-square",
+  "title": "Can One Tile Solve This Equation?",
+  "pipeline": "manim-remotion",
+  "format": {"width": 1080, "height": 1920, "fps": 30, "minSeconds": 60, "maxSeconds": 120},
+  "script": "narration.txt",
+  "captionPhrases": "captions.txt",
+  "socialCaption": "post-caption.txt",
+  "voice": "daniel",
+  "character": "sigma",
+  "manim": {"source": "manim/tiles.py", "scene": "CompleteTheSquare", "width": 920, "height": 780},
+  "board": "remotion/Diagram.tsx",
+  "layout": "remotion/Layout.tsx",
+  "math": {
+    "statement": "The real solutions of x² + 10x = 39 are x = 3 and x = −13. Exactly one, 3, can be the width of the mint square.",
+    "assumptions": [
+      "The area construction assumes x > 0. The algebraic equation is considered over the reals."
+    ],
+    "reasoning": [
+      "A square of side x and a rectangle ten units wide and x tall form an initial shape of area x² + 10x = 39.",
+      "Cut the blue rectangle into two 5-by-x rectangles. Turn one a quarter turn and move it beneath the mint square. The two blue rectangles and mint square occupy three corners of an (x + 5)-by-(x + 5) square.",
+      "The remaining corner is a 5-by-5 square. Adding it raises the total area from 39 to 64, so the positive outer side is 8 and the mint side is 8 − 5 = 3.",
+      "Adding 25 to both sides in the real-number equation gives (x + 5)² = 64. Therefore x + 5 = 8 or −8, giving x = 3 or −13. Both satisfy the original equation, and only 3 is a physical length."
+    ]
+  },
+  "timing": {"leadSeconds": 0.20, "draftTailSeconds": 1.75, "cueFrames": 12, "speechMotion": true},
+  "cues": [
+    {"id": "unknown", "phrase": "Call its side length x"},
+    {"id": "square-area", "phrase": "The square has area x squared"},
+    {"id": "strip-width", "phrase": "The blue strip is ten units wide"},
+    {"id": "strip-area", "phrase": "so it adds ten x"},
+    {"id": "predict", "phrase": "Can you see how to make"},
+    {"id": "follow-mid", "phrase": "Cut the blue strip", "minPauseBeforeSeconds": 2.15, "offsetSeconds": -1.75},
+    {"id": "split", "phrase": "in half", "anchor": "last-word"},
+    {"id": "turn", "phrase": "Turn one piece"},
+    {"id": "outer-edges", "phrase": "Now both outside edges"},
+    {"id": "hole", "phrase": "there's a hole in the corner"},
+    {"id": "corner-sides", "phrase": "It’s five units wide"},
+    {"id": "add-tile", "phrase": "Fill it with a tile"},
+    {"id": "twenty-five", "phrase": "of area twenty-five"},
+    {"id": "area-39", "phrase": "We started with thirty-nine"},
+    {"id": "area-64", "phrase": "has area sixty-four", "anchor": "last-word"},
+    {"id": "side-8", "phrase": "That makes each side eight"},
+    {"id": "subtract-5", "phrase": "Take away the five"},
+    {"id": "side-3", "phrase": "is three units wide"},
+    {"id": "second-root", "phrase": "The equation has another answer"},
+    {"id": "negative-8", "phrase": "X plus five can also be negative eight"},
+    {"id": "negative-square", "phrase": "because squaring negative eight"},
+    {"id": "negative-13", "phrase": "and you get negative thirteen"},
+    {"id": "only-length", "phrase": "Only three works as a length"},
+    {"id": "recap", "phrase": "That missing corner"},
+    {"id": "method", "phrase": "completing the square"},
+    {"id": "follow-outro", "phrase": "Follow for more", "minPauseBeforeSeconds": 0.9}
+  ],
+  "shots": [
+    {"id": "puzzle", "cue": "open", "title": "How wide is the mint square?", "pose": "curious", "direction": "Open on the mint square sharing an edge with the blue strip. Reveal side and area labels as Sigma reads them."},
+    {"id": "rearrange", "cue": "split", "title": "Cut, turn, and slide", "pose": "pointing", "direction": "Cut the strip in two. Track one half as it rotates beneath the square, and recenter the group."},
+    {"id": "corner", "cue": "hole", "title": "The missing corner", "pose": "curious", "direction": "Highlight the open corner. Place a gold 5-by-5 tile to complete the shape."},
+    {"id": "solve", "cue": "area-39", "title": "Find the side from the area", "pose": "pointing", "direction": "Tie the gold tile to the added 25, the completed area to the side 8, and subtract 5 to reveal 3."},
+    {"id": "both-solutions", "cue": "second-root", "title": "Two algebraic answers", "pose": "presenting", "direction": "Move from lengths to the equation over the reals. Show both roots and identify the positive one as the physical side."},
+    {"id": "summary", "cue": "recap", "title": "Completing the square", "pose": "presenting", "direction": "Recall the corner tile and the physical answer, then recenter and enlarge Sigma for the final spoken line."},
+    {"id": "close", "cue": "follow-outro", "title": "Follow for more", "pose": "presenting", "direction": "Hold centered, enlarged Sigma throughout the spoken line and the Soft Pop."}
+  ],
+  "chimes": {"follow-mid": 987.77, "follow-outro": 987.77},
+  "review": {
+    "checker": "review_math.py",
+    "samples": [
+      {"name": "Opening rectangle", "seconds": 0.03},
+      {"name": "Named areas", "cue": "strip-area", "offsetFrames": 15},
+      {"name": "Prediction prompt", "cue": "follow-mid", "offsetFrames": 4},
+      {"name": "Strip split", "cue": "split", "offsetFrames": 8},
+      {"name": "Moving strip", "cue": "turn", "offsetFrames": 18},
+      {"name": "Open corner", "cue": "corner-sides", "offsetFrames": 18},
+      {"name": "Complete square", "cue": "twenty-five", "offsetFrames": 18},
+      {"name": "Area 64", "cue": "area-64", "offsetFrames": 15},
+      {"name": "Outer side 8", "cue": "side-8", "offsetFrames": 23},
+      {"name": "Side 3", "cue": "side-3", "offsetFrames": 21},
+      {"name": "Negative branch", "cue": "negative-13", "offsetFrames": 18},
+      {"name": "Positive length", "cue": "only-length", "offsetFrames": 17},
+      {"name": "Recap", "cue": "method", "offsetFrames": 18},
+      {"name": "Closing prompt", "cue": "follow-outro", "offsetFrames": 9},
+      {"name": "Final hold", "framesFromEnd": 3}
+    ],
+    "minimumHold": {"cue": "follow-outro", "seconds": 1.66, "settleFrames": 0}
+  }
+}

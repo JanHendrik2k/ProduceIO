@@ -1,0 +1,3 @@
+The birthday paradox asks how likely it is that at least two people in a group share a birthday. With just 23 people, the chance is about 50.7% if birthdays are independent and all 365 dates are equally likely. Every new person has fewer unused dates to pick from. Multiply the chances that everyone picks a different date, then subtract from 100%.
+
+#BirthdayParadox #Probability #MathExplained #ScienceVisualized

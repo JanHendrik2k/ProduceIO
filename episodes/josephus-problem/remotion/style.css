@@ -1,0 +1,125 @@
+.josephus {
+  --ink: #0a111b;
+  --text: #eef5fc;
+  --soft-text: #b7c6d8;
+  --mint: #78e4be;
+  --warm: #ffbc77;
+  background: var(--ink);
+  color: var(--text);
+  font-family: 'Inter Display', sans-serif;
+}
+
+.josephus-brand {
+  position: absolute;
+  top: 147px;
+  width: 100%;
+  color: var(--soft-text);
+  font-size: 27px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-align: center;
+}
+
+.josephus-heading {
+  position: absolute;
+  display: grid;
+  place-content: center;
+  top: 211px;
+  left: 104px;
+  width: 872px;
+  height: 184px;
+  color: var(--text);
+  font-size: 93px;
+  font-weight: 800;
+  letter-spacing: -.055em;
+  line-height: .91;
+  text-align: center;
+}
+
+.josephus-heading-hook > span,
+.josephus-heading-single > span {
+  color: var(--mint);
+}
+
+.josephus-heading-single {
+  color: var(--text);
+  font-size: 75px;
+  white-space: nowrap;
+}
+
+.josephus-diagram {
+  position: absolute;
+  left: 90px;
+  top: 535px;
+  width: 900px;
+  height: 900px;
+  mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent),
+    linear-gradient(to bottom, transparent, #000 4%, #000 96%, transparent);
+  mask-composite: intersect;
+}
+
+.josephus-readout {
+  position: absolute;
+  top: 1391px;
+  left: 98px;
+  width: 884px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 17px;
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.josephus-halving {
+  gap: 0;
+}
+
+.josephus-step {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+  overflow: hidden;
+}
+
+.josephus-arrow { color: var(--soft-text); }
+.josephus-mint { color: var(--mint); }
+.josephus-warm { color: var(--warm); }
+
+.josephus-sigma {
+  position: absolute;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  aspect-ratio: 160 / 180;
+}
+
+.josephus-sigma svg {
+  display: block;
+}
+
+.josephus-outro-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 460px 360px at center, #143038 0, transparent 100%);
+}
+
+.josephus-captions {
+  position: absolute;
+  top: 1473px;
+  left: 50%;
+  min-height: 126px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  transform: translateX(-50%);
+  font-weight: 700;
+  line-height: 1.1;
+  text-align: center;
+  white-space: pre;
+  text-shadow: 0 3px 12px #04080d;
+}
+
+.josephus-captions .active-word { color: var(--mint); }

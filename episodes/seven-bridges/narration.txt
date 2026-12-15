@@ -1,0 +1,13 @@
+Can you cross all seven bridges exactly once? Start anywhere. Finish anywhere. Watch this route cross six bridges, only to get stuck with one bridge left. Would another route work?
+
+Here's Euler's trick. Shrink each piece of land to a dot, and keep every bridge as a line. The connections stay the same.
+
+Every time you come in to a dot in the middle of the walk, you also have to go back out. That's two bridges, one in and one out. Keep visiting, and those bridges keep coming in pairs.
+
+At the start, you leave without arriving. At the finish, you arrive without leaving. Those are the only two chances for an unpaired bridge.
+
+Now count the bridges at every dot. Five on the island, and three on each of the other dots. That's four places with an odd number of bridges. Each needs an unpaired crossing, but your walk has only two ends.
+
+So the walk is impossible. A map, four odd numbers, and a puzzle solved.
+
+Follow for more!

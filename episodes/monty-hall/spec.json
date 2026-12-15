@@ -1,0 +1,119 @@
+{
+  "$schema": "../../schemas/episode.schema.json",
+  "schemaVersion": 1,
+  "id": "monty-hall",
+  "title": "The door you should abandon",
+  "pipeline": "legacy-pillow",
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 24
+  },
+  "voice": "george",
+  "durationSeconds": 90,
+  "sceneSeconds": 6,
+  "math": {
+    "statement": "In the standard Monty Hall problem, always switching wins with probability 2/3.",
+    "assumptions": [
+      "The prize is placed uniformly behind one of the doors.",
+      "The host knows the prize location, always opens an unchosen goat door, and always offers a switch."
+    ],
+    "reasoning": [
+      "Staying wins exactly when the first pick was the prize, which occurs with probability 1/3.",
+      "Switching wins exactly when the first pick was a goat, which occurs with probability 2/3.",
+      "In the 100-door version, the host opens 98 other goat doors. Switching wins with probability 99/100."
+    ]
+  },
+  "scenes": [
+    [
+      "YOUR INTUITION IS WRONG",
+      "One choice could cost you a car.",
+      "You are about to make a choice. And your intuition might cost you a brand new car.",
+      "hook"
+    ],
+    [
+      "PICK A DOOR",
+      "One car. Two goats.",
+      "Three doors. Behind one is a car. Behind the other two are goats. Pick one.",
+      "pick"
+    ],
+    [
+      "LET'S SAY YOU PICK 1",
+      "Your initial chance: one in three.",
+      "Let's say you pick door one. Your chance of choosing the car is one in three.",
+      "choose"
+    ],
+    [
+      "THE HOST KNOWS",
+      "He always reveals a goat.",
+      "The host knows where the car is. He always opens a different door with a goat.",
+      "reveal"
+    ],
+    [
+      "STAY OR SWITCH?",
+      "Lock in your prediction.",
+      "Now he offers you door three instead. Would you stay, or would you switch? Decide now.",
+      "decision"
+    ],
+    [
+      "FEELS LIKE 50 / 50",
+      "Two doors remain. But wait…",
+      "Two doors remain. It feels like a coin toss. But the host did not open a random door.",
+      "coin"
+    ],
+    [
+      "THE SHOCKING ANSWER",
+      "Switching doubles your odds.",
+      "Switching actually doubles your chance of winning. To understand why, rewind to your very first choice.",
+      "odds"
+    ],
+    [
+      "CASE 01",
+      "You picked the car.",
+      "If your first choice was the car, switching loses. This happens one third of the time.",
+      "case1"
+    ],
+    [
+      "CASE 02",
+      "You picked a goat.",
+      "If the car was behind door two, the host must reveal door three. Switching wins.",
+      "case2"
+    ],
+    [
+      "CASE 03",
+      "You picked the other goat.",
+      "If the car was behind door three, the host must reveal door two. Switching wins again.",
+      "case3"
+    ],
+    [
+      "THREE EQUALLY LIKELY WORLDS",
+      "The first choice decides everything.",
+      "There are three equally likely locations for the car. Staying wins once. Switching wins twice.",
+      "table"
+    ],
+    [
+      "NOW IMAGINE 100 DOORS",
+      "One car. Ninety-nine goats.",
+      "Still not convinced? Imagine one hundred doors. You pick one. The host knows where the car is.",
+      "hundred"
+    ],
+    [
+      "98 GOATS DISAPPEAR",
+      "Your original door vs. the survivor.",
+      "He opens ninety-eight doors, all goats. Your original door stays closed, and so does one other.",
+      "collapse"
+    ],
+    [
+      "1% VS 99%",
+      "Which would you choose now?",
+      "Your initial chance was just one percent. Switching captures the other ninety-nine percent. Now the answer feels obvious.",
+      "ninety"
+    ],
+    [
+      "INFORMATION CHANGES THE GAME",
+      "The Monty Hall paradox.",
+      "The host's knowledge changes the game. That's the Monty Hall paradox. Sometimes the smartest move is abandoning your first choice.",
+      "end"
+    ]
+  ]
+}

@@ -1,0 +1,11 @@
+Drop one hundred ants onto a one-meter stick, each walking left or right at one centimeter per second. Whenever two ants collide, they both bounce back. How long until the very last ant falls off?
+
+At most one hundred seconds! No matter how many times they crash, every single ant is gone in a hundred seconds.
+
+Why doesn't all that bouncing slow them down? Watch just two ants. One walks right, and one walks left. When they collide, both turn around.
+
+Now replay that same crash with one tiny twist. Give one a gold badge, and one a mint badge. Whenever two ants bump, have them swap badges! Look at the badges. Gold never turns around. Mint never turns around. Each badge glides straight across at one centimeter per second.
+
+Now bring back all one hundred ants. Every collision on the stick simply swaps two badges. So every badge marches straight to an edge without ever reversing. The longest possible trip is the full one hundred centimeters, which takes one hundred seconds. Since every ant carries a badge, all one hundred ants are gone.
+
+A chaotic tangle turns simple once you stop tracking individuals. Follow for more!

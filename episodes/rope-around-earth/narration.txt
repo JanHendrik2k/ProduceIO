@@ -1,0 +1,9 @@
+Wrap a tight rope around Earth's equator, forty thousand kilometers long. Now splice in just one extra meter, and lift the rope evenly all the way around. How big is the gap? Thin as a hair, or big enough for a cat?
+
+Almost sixteen centimeters! Plenty of room for a cat. Even wilder, add one meter around a basketball, and the gap is still sixteen centimeters.
+
+Why doesn't the size matter? Test it on a square first. Push every side outward by H, rounding the corners at distance H. The four straight edges keep their exact length. Every bit of the extra meter goes into the four corners. Slide those four quarter circles together, and they make one small circle of radius H.
+
+A circle works the exact same way. Its original loop, two pi R, never changes. All the new rope becomes two pi H. Set two pi H equal to one meter, divide by two pi, and H is nearly sixteen centimeters.
+
+Basketball, Earth, or the Sun, one extra meter always buys the exact same lift. Follow for more!

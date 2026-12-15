@@ -1,0 +1,86 @@
+{
+  "$schema": "../../schemas/episode.schema.json",
+  "schemaVersion": 1,
+  "id": "three-slide-rotation-recut",
+  "title": "Three Slides, One Turn",
+  "pipeline": "manim-remotion",
+  "format": {"width": 1080, "height": 1920, "fps": 30, "minSeconds": 60, "maxSeconds": 80},
+  "script": "narration.txt",
+  "captionPhrases": "captions.txt",
+  "voice": "daniel",
+  "character": "mira",
+  "manim": {"source": "manim/geometry.py", "scene": "RotationRecut", "width": 960, "height": 900},
+  "board": "remotion/Diagram.tsx",
+  "layout": "remotion/Layout.tsx",
+  "math": {
+    "statement": "Three alternating horizontal, vertical, and horizontal shears give a counterclockwise quarter turn. Changing their coefficients gives a 37-degree turn.",
+    "assumptions": [
+      "Coordinates increase right and up; the common origin stays fixed.",
+      "The quarter-turn raster demo moves pixel centers by signed integer distances. The 37-degree demo applies the continuous shears to the vector outlines of the same artwork.",
+      "Each shear operates on the coordinates as updated by the preceding shear."
+    ],
+    "reasoning": [
+      "A quarter turn maps (x,y) to (-y,x), as can be seen by turning the two orthogonal component vectors. The target for (3,1) is (-1,3).",
+      "The last shear holds height fixed, so the vertical shear must change the height from y to x. Its coefficient is +1, so it adds the current horizontal coordinate to y. The first shear sets that coordinate to x-y.",
+      "The vertical result is (x-y, y+(x-y))=(x-y,x). The last horizontal shear subtracts the new height x from the horizontal coordinate, leaving (-y,x).",
+      "For 37 degrees, set a=-tan(37°/2) in both horizontal shears and b=sin(37°) in the vertical shear. Multiplying H(a) V(b) H(a) gives diagonals 1+ab=cos(37°) and off-diagonals a(2+ab)=-sin(37°) and b=sin(37°)."
+    ]
+  },
+  "timing": {"leadSeconds": 0.10, "draftTailSeconds": 1.6, "cueFrames": 12},
+  "cues": [
+    {"id": "ninety", "phrase": "ninety degrees"},
+    {"id": "whole", "phrase": "Slide whole rows"},
+    {"id": "higher", "phrase": "Higher rows go"},
+    {"id": "below", "phrase": "Below the center"},
+    {"id": "pixel", "phrase": "Follow the gold pixel"},
+    {"id": "origin", "phrase": "three right and one up"},
+    {"id": "target", "phrase": "A quarter turn puts it"},
+    {"id": "one-left", "phrase": "one left and three up"},
+    {"id": "sideways", "phrase": "The last move is sideways"},
+    {"id": "target-height", "phrase": "reach the target height"},
+    {"id": "variables", "phrase": "starting coordinates x and y"},
+    {"id": "jump", "phrase": "To go from height y"},
+    {"id": "jump-value", "phrase": "we need to add"},
+    {"id": "column", "phrase": "The column slide adds"},
+    {"id": "first-move", "phrase": "first we slide across"},
+    {"id": "vertical", "phrase": "Now go vertical"},
+    {"id": "cancel-y", "phrase": "The y terms cancel"},
+    {"id": "height-x", "phrase": "the height is x", "anchor": "last-word"},
+    {"id": "last", "phrase": "One last slide"},
+    {"id": "last-move", "phrase": "Subtract that new height"},
+    {"id": "cancel-x", "phrase": "The x terms cancel"},
+    {"id": "land", "phrase": "We land at negative y"},
+    {"id": "every", "phrase": "That works for every pixel"},
+    {"id": "change", "phrase": "Now change the distances"},
+    {"id": "same", "phrase": "Same three slides"},
+    {"id": "thirty-seven", "phrase": "Thirty-seven degrees"}
+  ],
+  "shots": [
+    {"id": "hook", "cue": "open", "title": "90° turn.\nStraight slides only.", "pose": "curious", "direction": "Start the pixel R moving at once. Complete three slides within three seconds; compare the turn with the original outline."},
+    {"id": "rows", "cue": "whole", "title": "Slide the rows", "pose": "pointing", "direction": "Highlight and move the upper and lower rows simultaneously around the fixed center row."},
+    {"id": "target", "cue": "pixel", "title": "Where should it land?", "pose": "pointing", "direction": "Match the gold pixel to the graph and show its quarter-turn destination."},
+    {"id": "height", "cue": "sideways", "title": "Aim for the right height", "pose": "curious", "direction": "Highlight the target row. Label the total change in height x−y before carrying out the moves."},
+    {"id": "steps", "cue": "first-move", "title": "Follow the gold pixel", "pose": "pointing", "direction": "Track the three movements. Keep each expression next to the segment it explains."},
+    {"id": "all", "cue": "every", "title": "Same rule for every pixel", "pose": "presenting", "direction": "Replay the original three slides at full scale to connect the point back to the image."},
+    {"id": "final", "cue": "change", "title": "Change the distances", "pose": "presenting", "direction": "Show the continuous vector R with shortened displacements. Complete the 37 degree turn against the fixed reference."}
+  ],
+  "chimes": {"open": 330, "target": 392, "vertical": 440, "land": 523.25, "thirty-seven": 659.25},
+  "review": {
+    "samples": [
+      {"name": "First frame", "seconds": 0},
+      {"name": "Immediate slide", "seconds": 0.43},
+      {"name": "Quarter turn by 3s", "seconds": 2.87},
+      {"name": "Opposing rows", "cue": "below", "offsetFrames": 12},
+      {"name": "Target before proof", "cue": "one-left", "offsetFrames": 20},
+      {"name": "Change in height", "cue": "jump-value", "offsetFrames": 18},
+      {"name": "First step", "cue": "first-move", "offsetFrames": 23},
+      {"name": "Height reached", "cue": "cancel-y", "offsetFrames": 12},
+      {"name": "At the target", "cue": "land", "offsetFrames": 24},
+      {"name": "Full image again", "cue": "every", "offsetFrames": 56},
+      {"name": "Second angle", "cue": "thirty-seven", "offsetFrames": 22},
+      {"name": "Final hold", "framesFromEnd": 3}
+    ],
+    "minimumHold": {"cue": "thirty-seven", "seconds": 1.7, "settleFrames": 12},
+    "checker": "review_math.py"
+  }
+}

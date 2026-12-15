@@ -1,0 +1,39 @@
+This whole shape has an area
+of thirty-nine.
+How wide is the mint square?
+Call its side length x.
+The square has area x squared.
+The blue strip is ten units wide
+and x units tall,
+so it adds ten x.
+Can you see how to make
+one big square?
+Cut the blue strip in half.
+Turn one piece
+and slide it underneath.
+Now both outside edges
+are x plus five,
+but there's a hole in the corner.
+It’s five units wide
+and five units tall.
+Fill it with a tile
+of area twenty-five.
+We started with thirty-nine,
+so our big square
+has area sixty-four.
+That makes each side eight.
+Take away the five we added
+along the edge,
+and the mint square
+is three units wide.
+Here's the surprise.
+The equation has another answer.
+X plus five can also be negative eight,
+because squaring negative eight
+is sixty-four too.
+Subtract five
+and you get negative thirteen.
+Only three works as a length.
+That missing corner is why we call it
+completing the square.
+Follow for more!

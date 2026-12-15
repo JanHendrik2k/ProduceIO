@@ -1,0 +1,7 @@
+Roll one coin around an identical coin without slipping. How many times does it spin?
+
+The coin rotation paradox gives you two spins in one lap. An arrow pointing toward the fixed coin turns once as it goes around. The rolling coin turns once more relative to that arrow as the point of contact traces one full rim on each coin.
+
+Try it with two matching coins and watch what happens halfway around.
+
+#ScienceVisualized #MathPuzzle #Geometry #CoinRotationParadox

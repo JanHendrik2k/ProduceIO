@@ -1,0 +1,82 @@
+{
+  "$schema": "../../schemas/episode.schema.json",
+  "schemaVersion": 1,
+  "id": "pythagorean-theorem",
+  "title": "Can Two Slides Prove Pythagoras?",
+  "pipeline": "manim-remotion",
+  "format": {"width": 1080, "height": 1920, "fps": 30, "minSeconds": 60, "maxSeconds": 120},
+  "script": "narration.txt",
+  "captionPhrases": "captions.txt",
+  "socialCaption": "post-caption.txt",
+  "voice": "daniel",
+  "character": "sigma",
+  "manim": {"source": "manim/dissection.py", "scene": "PythagoreanDissection", "width": 900, "height": 940},
+  "board": "remotion/Diagram.tsx",
+  "layout": "remotion/Layout.tsx",
+  "math": {
+    "statement": "For every nondegenerate Euclidean right triangle with legs a and b and hypotenuse c, a² + b² = c².",
+    "assumptions": [
+      "The leg lengths a and b are positive. The drawn scalene example represents a construction valid also when a = b."
+    ],
+    "reasoning": [
+      "Set s = a + b. In an outer square [0,s] × [0,s], place one copy of the triangle at each corner. In cyclic order, their hypotenuse endpoints on the outer edges are (a,0), (s,a), (b,s), (0,b). The remaining quadrilateral has four sides of length c.",
+      "At each of those edge points, the two adjacent acute angles are the complementary angles of the original right triangle. They use 90° of the straight angle, leaving a 90° interior angle for the hole, so the hole is a square of area c².",
+      "Translate the top-right triangle by (−b,−a) and then the top-left triangle by (a,−b). The translated triangles pair along their hypotenuses with the bottom-left and bottom-right triangles. The pairs fill [0,a] × [0,b] and [a,s] × [0,a].",
+      "The complementary squares are [0,a] × [b,s] and [a,s] × [a,s], of areas a² and b². Both settled arrangements partition the same outer square and contain the same four triangles without interior overlap. Their uncovered areas therefore agree."
+    ]
+  },
+  "timing": {"leadSeconds": 0.16, "draftTailSeconds": 1.8, "cueFrames": 15, "speechMotion": true},
+  "cues": [
+    {"id": "one-hole", "phrase": "They leave one hole"},
+    {"id": "preview", "phrase": "I can slide just two"},
+    {"id": "predict", "phrase": "Before I move them"},
+    {"id": "follow-pause", "phrase": "the total empty area?", "anchor": "last-word", "offsetSeconds": 1.14},
+    {"id": "same-area", "phrase": "It stays exactly the same.", "minPauseBeforeSeconds": 2.35},
+    {"id": "first-arrangement", "phrase": "Now look at the first arrangement."},
+    {"id": "legs", "phrase": "Call the two legs"},
+    {"id": "hypotenuse", "phrase": "and the long side"},
+    {"id": "four-sides", "phrase": "The hole is lined"},
+    {"id": "acute-angles", "phrase": "the two sharp angles"},
+    {"id": "right-angle", "phrase": "So the angle left over"},
+    {"id": "c-area", "phrase": "That makes this a square"},
+    {"id": "slide", "phrase": "Now slide the top two triangles"},
+    {"id": "two-holes", "phrase": "The two holes left over"},
+    {"id": "ab-areas", "phrase": "So their areas are"},
+    {"id": "same-frame", "phrase": "Same frame."},
+    {"id": "same-triangles", "phrase": "Same triangles."},
+    {"id": "compare", "phrase": "Same empty area."},
+    {"id": "equation", "phrase": "That's why"},
+    {"id": "outro-move", "phrase": "for any right triangle", "anchor": "last-word", "offsetSeconds": 0.25},
+    {"id": "follow-outro", "phrase": "Follow for more!", "minPauseBeforeSeconds": 1.05}
+  ],
+  "shots": [
+    {"id": "puzzle", "cue": "open", "title": "Can one hole become two?", "pose": "curious", "direction": "Show four triangles around a single dark opening. Sigma looks down at the pieces, then out at the viewer on the question."},
+    {"id": "prediction", "cue": "predict", "title": "What happens to the empty area?", "pose": "curious", "direction": "Hold the puzzle and bring in the first Soft Pop during the quiet moment."},
+    {"id": "invariant", "cue": "same-area", "title": "The empty area stays the same", "pose": "presenting", "direction": "Briefly emphasize the outer border and the four fixed-area pieces."},
+    {"id": "first", "cue": "first-arrangement", "title": "One opening", "pose": "pointing", "direction": "Label the legs and hypotenuse of one triangle, trace the four long sides, and show the complementary angles and the resulting right angle."},
+    {"id": "c-square", "cue": "c-area", "title": "A square with side c", "pose": "presenting", "direction": "Light up the whole square and label its area c²."},
+    {"id": "slides", "cue": "slide", "title": "Slide two pieces", "pose": "pointing", "direction": "Translate the top-right triangle down-left, then the top-left triangle down-right. Keep the bottom triangles and frame fixed."},
+    {"id": "ab-squares", "cue": "two-holes", "title": "Two smaller squares", "pose": "pointing", "direction": "Highlight the uncovered squares separately. Label their sides before revealing the areas a² and b²."},
+    {"id": "comparison", "cue": "same-frame", "title": "Compare the two arrangements", "pose": "presenting", "direction": "Bring both settled arrangements into a centered comparison and show the matching outer squares and unchanged triangles before equating the openings."},
+    {"id": "result", "cue": "equation", "title": "Pythagorean theorem", "pose": "presenting", "direction": "Hold a² + b² = c² alongside the two arrangements."},
+    {"id": "close", "cue": "follow-outro", "title": "Follow for more", "pose": "presenting", "direction": "Center and enlarge Sigma for the last spoken line and second Soft Pop."}
+  ],
+  "chimes": {"follow-pause": 987.77, "follow-outro": 987.77},
+  "review": {
+    "samples": [
+      {"name": "Opening puzzle", "seconds": 1.0},
+      {"name": "First Soft Pop", "cue": "follow-pause", "offsetFrames": 10},
+      {"name": "Three side labels", "cue": "hypotenuse", "offsetFrames": 20},
+      {"name": "Angles add to 90°", "cue": "acute-angles", "offsetFrames": 137},
+      {"name": "Right angle in gap", "cue": "right-angle", "offsetFrames": 20},
+      {"name": "One square", "cue": "c-area", "offsetFrames": 25},
+      {"name": "First slide", "cue": "slide", "offsetFrames": 31},
+      {"name": "Second slide", "cue": "slide", "offsetFrames": 80},
+      {"name": "Two square holes", "cue": "ab-areas", "offsetFrames": 23},
+      {"name": "Same empty area", "cue": "compare", "offsetFrames": 13},
+      {"name": "The theorem", "cue": "equation", "offsetFrames": 30},
+      {"name": "Outro Soft Pop", "cue": "follow-outro", "offsetFrames": 19},
+      {"name": "Final hold", "framesFromEnd": 4}
+    ]
+  }
+}

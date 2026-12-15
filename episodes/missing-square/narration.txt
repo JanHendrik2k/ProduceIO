@@ -1,0 +1,9 @@
+Watch these four pieces. They fit together in what looks like a triangle. Now slide each piece to a new spot. Same four pieces. Still thirteen squares wide and five squares tall. But now there's a hole. Where did that extra square come from?
+
+Look at the long edge. The coral piece climbs three squares as it goes eight across. The blue piece climbs two as it goes five across. The blue one is a little steeper. Put their edges end to end and you get a tiny bend. Swapping their order bends the edge the other way.
+
+Here's where you can count the difference. In the first layout, the two triangles leave a rectangle that's five across and three tall. That's fifteen squares. After the swap, the rectangle is eight across and two tall. That's sixteen. The yellow and purple pieces still cover fifteen squares, so one square stays empty.
+
+The same pieces kept the same area. The outline just made room for one more.
+
+Follow for more!

@@ -1,0 +1,11 @@
+One hundred lockers stand closed in a hallway. Student one walks by and opens every locker. Student two flips every second locker, closing the evens. Student three flips every third, and so on, all the way to student one hundred. When everyone is done, how many lockers stay open?
+
+Just ten! Look closely at their numbers: one, four, nine, sixteen, twenty-five, all the way to one hundred. Perfect squares! Why do only the squares survive?
+
+Forget the whole hallway, and watch just one locker. Every locker starts closed. One flip opens it. Two closes it. To finish open, a locker must be flipped an odd number of times.
+
+Which students actually touch locker twelve? Only the numbers that divide twelve evenly. Notice how they pair up as rectangles: one by twelve, two by six, and three by four. Every factor brings a partner. Six flips total, an even number, so locker twelve ends closed.
+
+Now try locker sixteen. One by sixteen, two by eight, and four by four, a perfect square! Four pairs with itself, so student four only flips it once. Five factors in total, an odd number, so locker sixteen stays open!
+
+Any number that isn't a square only builds unequal rectangles, so its flips always cancel in pairs. Only square numbers have a lone unpaired factor, leaving ten open lockers out of one hundred. Follow for more!

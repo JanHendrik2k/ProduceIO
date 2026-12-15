@@ -1,0 +1,45 @@
+Move this dot.
+Can you change
+the total length
+of these three lines?
+The triangle has
+three equal sides.
+Each colored line measures
+the shortest distance
+from the dot to one side.
+Now slide the dot down.
+Yellow shrinks,
+but the other two grow.
+Does the total get bigger?
+Smaller?
+Or stay the same?
+The total stays fixed.
+Stack the three lengths
+and you get exactly
+the height of the triangle.
+Move the dot again.
+The colors trade space,
+but the top stays put.
+Here's why.
+Connect the dot
+to the three corners.
+Now you have
+three little triangles.
+Each colored line is
+the height of its own triangle.
+All three bases
+have the same length.
+Half the base times the height
+gives each area.
+Add the three areas,
+and you get the area
+of the whole triangle.
+For the whole triangle,
+it's that same half-base
+times one big height.
+Cancel the shared factor,
+and the three little heights
+add up to the big one.
+This is Viviani's theorem.
+Same total,
+wherever the dot goes.

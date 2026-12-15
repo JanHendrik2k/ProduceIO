@@ -1,0 +1,78 @@
+{
+  "$schema": "../../schemas/episode.schema.json",
+  "schemaVersion": 1,
+  "id": "coin-rotation-paradox",
+  "title": "How Many Times Does the Coin Spin?",
+  "pipeline": "manim-remotion",
+  "format": {"width": 1080, "height": 1920, "fps": 30, "minSeconds": 60, "maxSeconds": 120},
+  "script": "narration.txt",
+  "captionPhrases": "captions.txt",
+  "socialCaption": "post-caption.txt",
+  "voice": "daniel",
+  "character": "sigma",
+  "manim": {"source": "manim/coins.py", "scene": "RollingCoins", "width": 920, "height": 820},
+  "board": "remotion/Diagram.tsx",
+  "layout": "remotion/Layout.tsx",
+  "math": {
+    "statement": "A circular coin rolling once around the outside of a fixed coin of equal radius, without slipping, makes two full turns relative to the table.",
+    "assumptions": [
+      "Both coins are rigid circles with the same positive radius and are drawn in the same plane.",
+      "The center coin is fixed, the moving coin remains externally tangent, and there is no slip at contact.",
+      "A spin is a rotation about the moving coin's own center measured in the fixed frame."
+    ],
+    "reasoning": [
+      "The inward reference arrow rotates through one full turn in the table frame as it follows the moving center around the fixed coin.",
+      "No slip pairs equal arc lengths. The contact advances by one circumference on the fixed rim and therefore traverses one circumference in the moving coin's material coordinates.",
+      "At an orbit angle of θ counterclockwise from the right, contact on a fixed rim of radius r has advanced by rθ. On the moving coin, the contact has therefore receded by θ in body coordinates. The coin's orientation advances by θ relative to the inward reference arrow and by 2θ in the fixed frame.",
+      "The rotations add in the same sense. At half a lap the gold arrow has advanced by one full turn, and at one lap it has advanced by two."
+    ]
+  },
+  "timing": {"leadSeconds": 0.2, "draftTailSeconds": 1.45, "cueFrames": 14, "speechMotion": true},
+  "cues": [
+    {"id": "question", "phrase": "How many times"},
+    {"id": "roll", "phrase": "Watch the gold arrow", "minPauseBeforeSeconds": 1.35},
+    {"id": "move-first", "phrase": "It starts pointing left", "anchor": "last-word"},
+    {"id": "half", "phrase": "Halfway around", "minPauseBeforeSeconds": 1.5},
+    {"id": "second", "phrase": "Keep going"},
+    {"id": "two", "phrase": "two full turns"},
+    {"id": "why", "phrase": "Where does the extra turn come from"},
+    {"id": "reference", "phrase": "Add a blue arrow"},
+    {"id": "reference-roll", "phrase": "Follow it for one lap"},
+    {"id": "compare", "phrase": "Now compare the gold arrow"},
+    {"id": "rims", "phrase": "Without slipping"},
+    {"id": "rim-full", "phrase": "A full blue rim"},
+    {"id": "relative", "phrase": "so gold turns once more"},
+    {"id": "add", "phrase": "Both turns go the same way"},
+    {"id": "first-term", "phrase": "The blue arrow turns once"},
+    {"id": "second-term", "phrase": "adds one more"},
+    {"id": "result", "phrase": "That's two spins in one lap"},
+    {"id": "try", "phrase": "Try it with two matching coins"}
+  ],
+  "shots": [
+    {"id": "predict", "cue": "open", "title": "One lap. How many spins?", "pose": "curious", "direction": "Two matching coins touch side by side. The rolling coin carries a gold orientation mark. Sigma glances from the coins to the viewer during the prediction."},
+    {"id": "count", "cue": "roll", "title": "Follow the gold arrow", "pose": "pointing", "direction": "Center the whole orbit as a dotted guide appears. Roll to the opposite side for one spin, hold, then roll back for the second. Sigma follows the moving coin."},
+    {"id": "reference", "cue": "why", "title": "Where’s the extra turn?", "pose": "curious", "direction": "Add an inward blue reference arrow. Dim the gold pointer for one lap to isolate the blue reference direction."},
+    {"id": "rims", "cue": "compare", "title": "Track the two rims", "pose": "presenting", "direction": "Replay the exact rolling motion with both arrows. Reveal equal-length blue and gold arcs through the single contact point."},
+    {"id": "add", "cue": "add", "title": "The turns add up", "pose": "presenting", "direction": "Remove the swept rims, replay the pair turning in the same direction, and label the two contributions before revealing their sum."},
+    {"id": "close", "cue": "result", "title": "Two spins in one lap", "pose": "presenting", "direction": "End with the starting pose and the visual total. Sigma looks back at the viewer."}
+  ],
+  "chimes": {"half": 440, "two": 554.37, "result": 659.25},
+  "review": {
+    "samples": [
+      {"name": "Opening pair", "seconds": 0.1},
+      {"name": "Sigma speaks", "cue": "question", "offsetFrames": 13},
+      {"name": "Prediction with Sigma", "cue": "question", "offsetFrames": 17},
+      {"name": "Quarter-lap motion", "cue": "move-first", "offsetFrames": 32},
+      {"name": "Half lap, first spin", "cue": "half", "offsetFrames": 14},
+      {"name": "Full lap, second spin", "cue": "two", "offsetFrames": 14},
+      {"name": "Inward blue arrow", "cue": "reference", "offsetFrames": 23},
+      {"name": "Blue reference in motion", "cue": "reference-roll", "offsetFrames": 53},
+      {"name": "Rims sweep together", "cue": "rims", "offsetFrames": 84},
+      {"name": "Equal rims at one lap", "cue": "rim-full", "offsetFrames": 16},
+      {"name": "Two spins in one lap", "cue": "result", "offsetFrames": 23},
+      {"name": "Final reading hold", "framesFromEnd": 3}
+    ],
+    "minimumHold": {"cue": "result", "seconds": 2.7, "settleFrames": 18},
+    "checker": "review_math.py"
+  }
+}

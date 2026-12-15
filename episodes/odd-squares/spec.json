@@ -1,0 +1,180 @@
+{
+  "$schema": "../../schemas/episode.schema.json",
+  "schemaVersion": 1,
+  "id": "odd-squares",
+  "title": "Why odd numbers build squares",
+  "pipeline": "manim-remotion",
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "minSeconds": 15,
+    "maxSeconds": 30
+  },
+  "voice": "jessica",
+  "character": "mira",
+  "script": "narration.txt",
+  "math": {
+    "statement": "The first n positive odd numbers sum to n² for every integer n ≥ 1.",
+    "reasoning": [
+      "Start with a single tile. At layer n, complete the n × n square by adding a row and a column of length n.",
+      "Those two sides share the corner tile, so they add n + n − 1 = 2n − 1 tiles.",
+      "The layers cover the square exactly once. For n = 4, the 1, 3, 5, and 7 tile layers cover all 16 tiles."
+    ]
+  },
+  "manim": {
+    "source": "manim/proof.py",
+    "scene": "OddSquareProof",
+    "width": 944,
+    "height": 700
+  },
+  "board": "remotion/Board.tsx",
+  "timing": {
+    "leadSeconds": 0.2,
+    "draftTailSeconds": 0.8,
+    "cueFrames": 11
+  },
+  "cues": [
+    {
+      "id": "answer",
+      "phrase": "sixteen",
+      "anchor": "last-word"
+    },
+    {
+      "id": "one",
+      "phrase": "one tile",
+      "anchor": "last-word"
+    },
+    {
+      "id": "three",
+      "phrase": "Add three",
+      "anchor": "last-word"
+    },
+    {
+      "id": "five",
+      "phrase": "Add five",
+      "anchor": "last-word"
+    },
+    {
+      "id": "seven",
+      "phrase": "then seven",
+      "anchor": "last-word"
+    },
+    {
+      "id": "row",
+      "phrase": "a row",
+      "anchor": "last-word"
+    },
+    {
+      "id": "column",
+      "phrase": "a column",
+      "anchor": "last-word"
+    },
+    {
+      "id": "corner",
+      "phrase": "shared corner",
+      "anchor": "last-word"
+    },
+    {
+      "id": "restore",
+      "phrase": "So the first N",
+      "anchor": "last-word"
+    },
+    {
+      "id": "formula",
+      "phrase": "N squared",
+      "anchor": "last-word"
+    }
+  ],
+  "shots": [
+    {
+      "id": "hook",
+      "cue": "open",
+      "title": "Why do odd numbers\nmake squares?",
+      "pose": "curious",
+      "direction": "Start on the sum. Reveal sixteen on the word, then let the viewer sit with the question."
+    },
+    {
+      "id": "build",
+      "cue": "one",
+      "title": "Build a square,\none layer at a time.",
+      "pose": "pointing",
+      "direction": "Cut to a fixed four-by-four grid. Add each colored layer at the spoken number. Keep the old layers in view."
+    },
+    {
+      "id": "explain",
+      "cue": "row",
+      "title": "One row.\nOne column.",
+      "pose": "presenting",
+      "direction": "Dim the inner tiles and trace the arms of the newest L as the row and column are spoken. Ring the tile they share."
+    },
+    {
+      "id": "payoff",
+      "cue": "formula",
+      "title": "The first n odds\nmake n squared.",
+      "pose": "presenting",
+      "direction": "Bring back all four colors, reveal the general identity and give the viewer time to read it."
+    }
+  ],
+  "chimes": {
+    "answer": 659.25,
+    "one": 440,
+    "three": 523.25,
+    "five": 659.25,
+    "seven": 783.99,
+    "formula": 880
+  },
+  "review": {
+    "samples": [
+      {
+        "name": "Question",
+        "seconds": 1
+      },
+      {
+        "name": "Answer",
+        "cue": "answer",
+        "offsetFrames": 16
+      },
+      {
+        "name": "1 × 1",
+        "cue": "one",
+        "offsetFrames": 16
+      },
+      {
+        "name": "2 × 2",
+        "cue": "three",
+        "offsetFrames": 16
+      },
+      {
+        "name": "3 × 3",
+        "cue": "five",
+        "offsetFrames": 16
+      },
+      {
+        "name": "4 × 4",
+        "cue": "seven",
+        "offsetFrames": 16
+      },
+      {
+        "name": "Shared corner",
+        "cue": "corner",
+        "offsetFrames": 16
+      },
+      {
+        "name": "Formula",
+        "cue": "formula",
+        "offsetFrames": 16
+      },
+      {
+        "name": "End",
+        "framesFromEnd": 2
+      }
+    ],
+    "minimumHold": {
+      "cue": "formula",
+      "seconds": 2.4,
+      "settleFrames": 11
+    },
+    "checker": "review_math.py"
+  }
+}

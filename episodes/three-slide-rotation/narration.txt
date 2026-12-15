@@ -1,0 +1,11 @@
+Can you turn a picture if every pixel can only slide sideways or straight up and down? Watch the gold dot. Slide the rows. Then the columns. Then the rows again. That's a perfect quarter turn.
+
+Here's the trick. The higher a row is, the farther left it goes. The lower rows slide right. The center stays put. That's called a shear.
+
+Now follow one pixel. Its coordinates are x and y. On the first slide, subtract y from x. The new horizontal coordinate is x minus y.
+
+For the second slide, add that new coordinate to the height. So we get y plus x minus y. The two y's cancel. The height is now the original x.
+
+One last sideways slide. Subtract that new height from x minus y. This time the x's cancel. We land at negative y, x.
+
+That's exactly where a ninety degree turn sends a point. And the same calculation works for every pixel. The picture turned. Every pixel took three straight slides.

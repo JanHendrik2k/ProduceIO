@@ -1,0 +1,93 @@
+.ants {
+  --paper: #f0f2ff;
+  --muted: #d0d1e2;
+  --sky: #79b9ff;
+  --gold: #f5bc69;
+  --mint: #83f5c8;
+  color: var(--paper);
+  background: #10131c;
+  font-family: 'Inter Display', sans-serif;
+}
+
+.ants-brand {
+  position: absolute;
+  top: 127px;
+  width: 100%;
+  color: var(--muted);
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: .025em;
+  text-align: center;
+}
+
+.ants-title {
+  position: absolute;
+  top: 183px;
+  left: 80px;
+  width: 920px;
+  height: 158px;
+  display: grid;
+  place-content: center;
+  font-size: 74px;
+  font-weight: 800;
+  letter-spacing: -.054em;
+  line-height: .96;
+  text-align: center;
+}
+
+.ants-hook {
+  font-size: 78px;
+  line-height: .92;
+}
+
+.ants-title em {
+  color: var(--mint);
+  font-style: normal;
+}
+
+.ants-diagram {
+  position: absolute;
+  top: 455px;
+  left: 90px;
+  width: 900px;
+  height: 940px;
+  mix-blend-mode: lighten;
+  mask-image: linear-gradient(to right, transparent, #000 12px, #000 calc(100% - 12px), transparent),
+    linear-gradient(to bottom, transparent, #000 12px, #000 calc(100% - 12px), transparent);
+  mask-composite: intersect;
+}
+
+.ants-sigma {
+  position: absolute;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  aspect-ratio: 160 / 180;
+}
+
+.ants-sigma svg { display: block; }
+
+.ants-outro-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 440px 380px at center, #18313a, transparent);
+  pointer-events: none;
+}
+
+.ants-captions {
+  position: absolute;
+  top: 1467px;
+  left: 50%;
+  min-height: 128px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  transform: translateX(-50%);
+  color: var(--paper);
+  font-weight: 700;
+  line-height: 1.1;
+  text-align: center;
+  white-space: pre;
+  text-shadow: 0 3px 10px #080b13;
+}
+
+.ants-captions .active-word { color: var(--mint); }

@@ -1,0 +1,9 @@
+How much gold is in this flat ring? You get one measurement. This straight line is ten centimeters long, from one edge of the ring to the other. It just touches the hole, and both circles share a center. Can you find the shaded area?
+
+Watch what happens if I make the hole bigger. The ring gets thinner, but that same line still fits. Somehow, there's exactly as much gold.
+
+Draw a line from the center to the point where the chord touches the hole. It meets the chord at a right angle, halfway along it. So each half is five centimeters. Now connect the center to one end of the chord. That's the outer radius.
+
+By Pythagoras, the outer radius squared minus the inner radius squared is five squared. To get the gold area, subtract the area of the hole from the area of the outer circle. That's pi times the same difference.
+
+Now shrink the hole all the way. The area stays the same, and we're left with a solid disk five centimeters in radius. That's twenty-five pi square centimeters. One line was all we needed.

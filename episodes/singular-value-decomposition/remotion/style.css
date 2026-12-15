@@ -1,0 +1,134 @@
+.svd-episode {
+  --white: #f6faf5;
+  --muted: #a7b2bf;
+  --mint: #75d6bb;
+  background: #0a0d12;
+  color: var(--white);
+  font-family: 'Inter Display', sans-serif;
+}
+
+.svd-brand {
+  position: absolute;
+  top: 130px;
+  width: 100%;
+  color: var(--mint);
+  font-size: 29px;
+  font-weight: 700;
+  letter-spacing: .035em;
+  text-align: center;
+}
+
+.svd-title {
+  position: absolute;
+  top: 186px;
+  left: 70px;
+  right: 70px;
+  margin: 0;
+  font-size: 85px;
+  font-weight: 800;
+  line-height: .99;
+  letter-spacing: -.054em;
+  text-align: center;
+}
+
+.svd-mint { color: var(--mint); }
+
+.svd-sigma {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  aspect-ratio: 160 / 180;
+}
+
+.svd-diagram {
+  position: absolute;
+  top: 500px;
+  left: 90px;
+  width: 900px;
+  height: 760px;
+  mix-blend-mode: lighten;
+}
+
+.svd-diagram-labels {
+  position: absolute;
+  top: 1256px;
+  left: 115px;
+  width: 800px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  color: var(--muted);
+  font-size: 38px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.svd-factor-steps,
+.svd-formula {
+  position: absolute;
+  left: 70px;
+  right: 70px;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  color: var(--muted);
+  font-weight: 700;
+  text-align: center;
+}
+
+.svd-factor-steps {
+  top: 1257px;
+  font-size: 47px;
+  white-space: nowrap;
+}
+
+.svd-step-arrow { margin: 0 24px; }
+.svd-factor-current { color: var(--mint); }
+
+.svd-formula {
+  top: 1236px;
+  gap: 36px;
+  color: var(--white);
+  font-size: 83px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.svd-formula-factor { min-width: 106px; }
+.svd-formula-factor span { display: block; }
+.svd-formula-factor sup { font-size: .53em; }
+
+.svd-formula-factor small {
+  display: block;
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.svd-zero-scale {
+  position: absolute;
+  top: 1382px;
+  width: 100%;
+  color: #b7abf5;
+  font-size: 36px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.svd-captions {
+  position: absolute;
+  top: 1450px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  min-height: 126px;
+  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+  font-weight: 700;
+  line-height: 1.12;
+  text-align: center;
+  white-space: pre;
+}
+
+.svd-captions .active-word { color: var(--mint); }

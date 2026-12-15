@@ -1,0 +1,45 @@
+Can you multiply
+forty-seven by fifty-three
+in your head?
+Both numbers are
+three steps from fifty.
+Watch what those three steps
+let us do.
+Start with a square,
+fifty units on each side.
+Slice a strip three units tall
+off the bottom.
+See the three-by-three
+corner? Set that
+little square aside.
+Turn the rest of the strip
+and slide it against
+the right edge.
+The height is still forty-seven.
+The width went from fifty
+to fifty-three.
+There’s our rectangle.
+We started with twenty-five
+hundred square units
+and took away nine.
+So forty-seven times fifty-three
+is two thousand four hundred
+and ninety-one.
+This is called
+the difference of squares.
+Whenever two numbers sit
+the same distance
+from a middle number,
+the same cut works.
+Square the middle number,
+then subtract the square
+of the distance.
+Try ninety-eight times
+one hundred and two.
+Both numbers are two steps
+from a hundred.
+How much would you cut away?
+Four.
+So the answer is
+nine thousand
+nine hundred and ninety-six.

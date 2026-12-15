@@ -1,0 +1,9 @@
+Put six people at a party. Some pairs have met before, and some haven't. Can you arrange it so there's no trio where everyone knows each other or everyone is a stranger to each other?
+
+Let's draw it. Mint means they've met. Gold means they haven't. Pick any guest. They have five connections. With only two colors, at least three of those lines share a color. Say it's mint.
+
+Look at the three people at the other ends. If any two of them know each other, their mint line closes a triangle with our first guest. Otherwise, all three lines between them are gold. That's a triangle of strangers. If we started with three gold lines, the same trick works with the colors swapped.
+
+What about five people? Seat them around a table, and let each guest know only their two neighbors. The mint lines make a pentagon. The gold lines make a star. Neither has a triangle. So six is the smallest party that guarantees a trio of mutual acquaintances or mutual strangers.
+
+Follow for more!
